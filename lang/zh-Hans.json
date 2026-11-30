@@ -2531,6 +2531,7 @@
     "Nothing was installed. Use the buttons in the bar at the top or \"Check for updates and install\" when you are ready.": "未安装任何内容。准备好后，请使用顶部栏中的按钮或“检查并安装更新”。",
     "Everything is up to date. Nothing was installed.": "一切都是最新的。未安装任何内容。",
     "Looking for new server code ...": "正在查找新的服务器代码 ...",
+    "GitHub asks AFK Realm to slow down: waiting {0} seconds before it goes on ...": "GitHub 要求 AFK Realm 放慢速度：等待 {0} 秒后继续 ...",
     "Looking for new versions of the game client, CoA Custom and the modules ...": "正在查找游戏客户端、CoA Custom 和模块的新版本 ...",
     "Server code: {0}": "服务器代码：{0}",
     "Game client program (AFK64.exe, {0})": "游戏客户端程序（AFK64.exe，{0}）",

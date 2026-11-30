@@ -2531,6 +2531,7 @@
     "Nothing was installed. Use the buttons in the bar at the top or \"Check for updates and install\" when you are ready.": "Nada foi instalado. Use os botões na barra superior ou \"Procurar atualizações e instalar\" quando quiser.",
     "Everything is up to date. Nothing was installed.": "Tudo está atualizado. Nada foi instalado.",
     "Looking for new server code ...": "Procurando novo código do servidor ...",
+    "GitHub asks AFK Realm to slow down: waiting {0} seconds before it goes on ...": "O GitHub pede ao AFK Realm para ir mais devagar: aguardando {0} segundos antes de continuar ...",
     "Looking for new versions of the game client, CoA Custom and the modules ...": "Procurando novas versões do cliente do jogo, do CoA Custom e dos módulos ...",
     "Server code: {0}": "Código do servidor: {0}",
     "Game client program (AFK64.exe, {0})": "Programa do cliente do jogo (AFK64.exe, {0})",

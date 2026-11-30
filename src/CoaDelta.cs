@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Threading;
 
 namespace CoAInstaller
 {
@@ -32,12 +33,16 @@ namespace CoAInstaller
         const string StateFile = ".afk-coa-custom-files.txt";
         // a ZIP of which this share or more is needed is downloaded whole; so is one with very many changed files
         const double WholeShare = 0.6;
-        const int WholeCount = 300;
+        // room for a file's local header past its name, so that header and data come in one request
+        const int HeaderRoom = 1024;
+        [ThreadStatic] static Action<string, int, int> throttleReport;
+        const int WholeCount = 100;
 
         /// <summary>Brings raceFolder up to the release's files. Returns how many files were written.</summary>
         internal static int Update(CoaCustom.Release release, string raceFolder, string downloads, Action<string, int, int> report)
         {
             var state = new FileState(Path.Combine(raceFolder, StateFile));
+            throttleReport = report;
             try
             {
                 // the files of all ZIPs; a later ZIP wins, as extracting them in order did
@@ -103,6 +108,7 @@ namespace CoAInstaller
             }
             finally
             {
+                throttleReport = null;
                 state.Save();
             }
         }
@@ -152,7 +158,7 @@ namespace CoAInstaller
             }
         }
 
-        static HttpWebResponse Request(CoaCustom.Asset asset, long from, long to)
+        static HttpWebResponse RequestOnce(CoaCustom.Asset asset, long from, long to)
         {
             try { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; } catch { }
             var req = (HttpWebRequest)WebRequest.Create(asset.Url);
@@ -170,6 +176,15 @@ namespace CoAInstaller
                 throw new RangeNotSupported();
             }
             return resp;
+        }
+
+        static HttpWebResponse Request(CoaCustom.Asset asset, long from, long to)
+        {
+            for (int waited = 0; ; waited++)
+            {
+                try { return RequestOnce(asset, from, to); }
+                catch (Exception ex) when (CoaCustom.WaitIfThrottled(ex, waited, throttleReport)) { }
+            }
         }
 
         /// <summary>The files of a ZIP from its central directory (ZIP64 included).</summary>
@@ -237,22 +252,27 @@ namespace CoAInstaller
             {
                 try
                 {
-                    byte[] local = Range(asset, e.Offset, e.Offset + 29);
-                    if (U32(local, 0) != 0x04034b50) throw new InvalidOperationException(L.F("{0} is not a ZIP file.", asset.Name));
-                    long data = e.Offset + 30 + U16(local, 26) + U16(local, 28);
                     if (e.Compressed == 0)
                     {
                         Write(new MemoryStream(new byte[0]), e.Size, e.Crc, raceFolder, rel, state, null);
                         return;
                     }
-                    using (var resp = Request(asset, data, data + e.Compressed - 1))
-                    using (var raw = resp.GetResponseStream())
-                    using (Stream plain = e.Method == 8 ? (Stream)new DeflateStream(raw, CompressionMode.Decompress) : raw)
+                    // header and data in one request: GitHub answers 429 to too many small ones
+                    long end = e.Offset + 30 + Encoding.UTF8.GetByteCount(e.Name) + HeaderRoom + e.Compressed - 1;
+                    if (asset.Size > 0) end = Math.Min(end, asset.Size - 1);
+                    using (var resp = Request(asset, e.Offset, end))
+                    using (var body = resp.GetResponseStream())
                     {
-                        Action<long> progress = report == null ? null : new Action<long>(n =>
-                            report(L.F("Updating {0} ({1}/{2}) ...", Path.GetFileName(rel), number, total),
-                                (int)Math.Min(int.MaxValue, n), e.Size > int.MaxValue ? 0 : (int)e.Size));
-                        Write(plain, e.Size, e.Crc, raceFolder, rel, state, progress);
+                        byte[] local = ReadExactly(body, 30, asset.Name);
+                        if (U32(local, 0) != 0x04034b50) throw new InvalidOperationException(L.F("{0} is not a ZIP file.", asset.Name));
+                        long skip = U16(local, 26) + U16(local, 28);
+                        if (e.Offset + 30 + skip + e.Compressed - 1 > end)
+                        {
+                            FetchInTwo(asset, e, rel, raceFolder, state, report, number, total);
+                            return;
+                        }
+                        ReadExactly(body, (int)skip, asset.Name);
+                        WriteEntry(new LimitedStream(body, e.Compressed), e, rel, raceFolder, state, report, number, total);
                     }
                     return;
                 }
@@ -262,6 +282,62 @@ namespace CoAInstaller
                     if (attempt >= 2) throw;
                 }
             }
+        }
+
+        /// <summary>The old way for a local header longer than HeaderRoom: the header first, then the data.</summary>
+        static void FetchInTwo(CoaCustom.Asset asset, Entry e, string rel, string raceFolder, FileState state,
+            Action<string, int, int> report, int number, int total)
+        {
+            byte[] local = Range(asset, e.Offset, e.Offset + 29);
+            long data = e.Offset + 30 + U16(local, 26) + U16(local, 28);
+            using (var resp = Request(asset, data, data + e.Compressed - 1))
+            using (var raw = resp.GetResponseStream())
+                WriteEntry(raw, e, rel, raceFolder, state, report, number, total);
+        }
+
+        static byte[] ReadExactly(Stream stream, int count, string name)
+        {
+            var data = new byte[count];
+            int at = 0, n;
+            while (at < count && (n = stream.Read(data, at, count - at)) > 0) at += n;
+            if (at != count) throw new IOException(L.F("The download of {0} was cut off.", name));
+            return data;
+        }
+
+        static void WriteEntry(Stream raw, Entry e, string rel, string raceFolder, FileState state,
+            Action<string, int, int> report, int number, int total)
+        {
+            using (Stream plain = e.Method == 8 ? (Stream)new DeflateStream(raw, CompressionMode.Decompress, true) : raw)
+            {
+                Action<long> progress = report == null ? null : new Action<long>(n =>
+                    report(L.F("Updating {0} ({1}/{2}) ...", Path.GetFileName(rel), number, total),
+                        (int)Math.Min(int.MaxValue, n), e.Size > int.MaxValue ? 0 : (int)e.Size));
+                Write(plain, e.Size, e.Crc, raceFolder, rel, state, progress);
+            }
+        }
+
+        /// <summary>Reads at most length bytes of a stream: the rest of a range request belongs to the next file.</summary>
+        sealed class LimitedStream : Stream
+        {
+            readonly Stream inner;
+            long left;
+            public LimitedStream(Stream inner, long length) { this.inner = inner; left = length; }
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                if (left <= 0) return 0;
+                int n = inner.Read(buffer, offset, (int)Math.Min(count, left));
+                left -= n;
+                return n;
+            }
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => throw new NotSupportedException();
+            public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+            public override void SetLength(long value) => throw new NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
         }
 
         // ---------------------------------------------------------------------------------------- writing

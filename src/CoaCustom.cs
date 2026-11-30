@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using System.Web.Script.Serialization;
 
 namespace CoAInstaller
@@ -36,7 +37,31 @@ namespace CoAInstaller
             public string Version { get { return Tag.StartsWith("coa-custom-", StringComparison.OrdinalIgnoreCase) ? Tag.Substring("coa-custom-".Length) : Tag; } }
         }
 
+        /// <summary>GitHub answers 429 (or 503) when a release is fetched in many quick requests: wait as long as it
+        /// asks (Retry-After) or 15, 30, 60, 120 seconds, up to six times, and say so. False: not throttled, or enough.</summary>
+        internal static bool WaitIfThrottled(Exception ex, int waited, Action<string, int, int> report)
+        {
+            var resp = (ex as WebException)?.Response as HttpWebResponse;
+            if (resp == null || waited >= 6) return false;
+            int code = (int)resp.StatusCode;
+            if (code != 429 && code != 503) return false;
+            if (!int.TryParse(resp.Headers["Retry-After"], out int seconds) || seconds <= 0) seconds = 15 << Math.Min(waited, 3);
+            seconds = Math.Min(seconds, 300);
+            report?.Invoke(L.F("GitHub asks AFK Realm to slow down: waiting {0} seconds before it goes on ...", seconds), 0, 0);
+            Thread.Sleep(seconds * 1000);
+            return true;
+        }
+
         static string Get(string url, int timeout = 30000)
+        {
+            for (int waited = 0; ; waited++)
+            {
+                try { return GetOnce(url, timeout); }
+                catch (Exception ex) when (WaitIfThrottled(ex, waited, null)) { }
+            }
+        }
+
+        static string GetOnce(string url, int timeout)
         {
             try { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; } catch { }
             var req = (HttpWebRequest)WebRequest.Create(url);
@@ -236,6 +261,7 @@ namespace CoAInstaller
                 File.Delete(part);
                 have = 0;
             }
+            int waited = 0;
             for (int attempt = 0; attempt < 3; attempt++)
             {
                 try
@@ -284,9 +310,10 @@ namespace CoAInstaller
                     File.Move(part, target);
                     return;
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    if (attempt == 2) throw;
+                    if (WaitIfThrottled(ex, waited++, report)) attempt--;
+                    else if (attempt == 2) throw;
                     have = File.Exists(part) ? new FileInfo(part).Length : 0;
                 }
             }

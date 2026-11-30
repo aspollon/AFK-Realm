@@ -1,3 +1,7 @@
+# AFK Realm 1.3.86
+
+- **Fix:** downloading or updating CoA Custom could stop with "(429) Too Many Requests". AFK now asks GitHub for fewer, larger pieces, and if GitHub still says "slow down", it waits and carries on by itself.
+
 # AFK Realm 1.3.85
 
 - **New: "Only check for updates"** (Maintenance > Updates). Looks for new versions of everything (AFK Realm, server code, the game client and its program, CoA Custom, modules) without installing anything, and shows a list of what it found.

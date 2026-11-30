@@ -2812,6 +2812,7 @@
     "Nothing was installed. Use the buttons in the bar at the top or \"Check for updates and install\" when you are ready.": "",
     "Everything is up to date. Nothing was installed.": "",
     "Looking for new server code ...": "",
+    "GitHub asks AFK Realm to slow down: waiting {0} seconds before it goes on ...": "",
     "Looking for new versions of the game client, CoA Custom and the modules ...": "",
     "Server code: {0}": "",
     "Game client program (AFK64.exe, {0})": "",

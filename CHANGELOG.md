@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.86
+
+- **CoA Custom downloads no longer fail with "(429) Too Many Requests".** An update of CoA Custom fetches only the files that changed, each by a range request to the GitHub release, and a large release could make GitHub refuse further requests. Each changed file now takes one request instead of two, a ZIP with more than 100 changed files is downloaded whole, and when GitHub answers 429 or 503 AFK Realm waits as long as GitHub asks (or 15, 30, 60, 120 seconds) and goes on, saying so in the progress line, instead of giving up after three quick tries.
+
 ## 1.3.85
 
 - **"Only check for updates".** Maintenance > Updates has a new button that looks for every kind of update at once (AFK Realm, server code, module patches that would not fit, the game client program, the game client, CoA Custom, missing modules and races) without installing anything, and lists what it found, or says that everything is up to date. The bar at the top shows the same news afterwards, to install when you are ready.
