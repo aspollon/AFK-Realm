@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.87
+
+- **CoA Custom 2.0.7's new races and racials.** The Quillboar (108) starts like the Tauren, the Satyr (117) like the Blood Elf and the Tortollan (126) like the Dwarf. The Harpy's new Take Wing uses the Kyrian hover script (the server patch afk-1.9.8-racials knows the Harpy by name and learns, cools down and binds her own copy, 15000565). Before each start, after `race_looks.sql`, `67_murloc_player_display.sql` runs too, so the Murloc keeps its player model that wears armor; `68_starter_kit.sql` (Travel Permit and Vanity Collection Sync for the vanilla classes) runs once like the other world content. The racial rows and the Quillboar/Tortollan scripts come with mod-custom-races.
+
 ## 1.3.86
 
 - **CoA Custom downloads no longer fail with "(429) Too Many Requests".** An update of CoA Custom fetches only the files that changed, each by a range request to the GitHub release, and a large release could make GitHub refuse further requests. Each changed file now takes one request instead of two, a ZIP with more than 100 changed files is downloaded whole, and when GitHub answers 429 or 503 AFK Realm waits as long as GitHub asks (or 15, 30, 60, 120 seconds) and goes on, saying so in the progress line, instead of giving up after three quick tries.

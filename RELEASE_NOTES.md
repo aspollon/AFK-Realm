@@ -1,3 +1,7 @@
+# AFK Realm 1.3.87
+
+- **New:** CoA Custom 2.0.7: the Tortollan, Satyr and Quillboar get their start areas, the Harpy can fly with her new Take Wing, and the Murloc keeps its new armor-wearing model. Update mod-custom-races too, it brings the new racials.
+
 # AFK Realm 1.3.86
 
 - **Fix:** downloading or updating CoA Custom could stop with "(429) Too Many Requests". AFK now asks GitHub for fewer, larger pieces, and if GitHub still says "slow down", it waits and carries on by itself.

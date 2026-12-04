@@ -659,7 +659,8 @@ namespace CoAInstaller
 
         // The base race CoA Custom gives its races: its RACIAL table for the first 31 races and a
         // same-faction stock race for the Esteria races above them. 2.0.3: the Sureki (86) start like the
-        // Night Elf, the Snagtooth (94) like the Gnome (64_sureki_start.sql, 62_snagtooth.sql).
+        // Night Elf, the Snagtooth (94) like the Gnome (64_sureki_start.sql, 62_snagtooth.sql). 2.0.7: the Quillboar (108) like
+        // the Tauren, the Satyr (117) like the Blood Elf, the Tortollan (126) like the Dwarf (65_tsq_races.sql).
         static readonly Dictionary<int, string> CoaBaseByRace = new Dictionary<int, string>
         {
             { 9, "Orc" }, { 12, "Troll" }, { 13, "NightElf" }, { 14, "Human" }, { 15, "Dwarf" },
@@ -674,7 +675,7 @@ namespace CoAInstaller
             { 79, "Human" }, { 82, "Human" }, { 83, "Orc" }, { 86, "NightElf" }, { 87, "Orc" }, { 90, "Undead" }, { 94, "Gnome" },
             { 97, "Human" }, { 98, "Orc" }, { 99, "Human" }, { 100, "Human" }, { 101, "Undead" },
             { 102, "Tauren" }, { 103, "Human" }, { 104, "Orc" }, { 106, "Orc" }, { 107, "Draenei" },
-            { 109, "Human" }, { 110, "Human" }, { 112, "Orc" },
+            { 108, "Tauren" }, { 109, "Human" }, { 110, "Human" }, { 112, "Orc" }, { 117, "BloodElf" }, { 126, "Dwarf" },
         };
 
         /// <summary>
@@ -1082,6 +1083,10 @@ namespace CoAInstaller
             if (File.Exists(sql))
             {
                 MySql.RunFile(inst, login, "acore_world", sql);
+                // 2.0.7: the Murloc wears its player model; race_looks.sql still brings back its NPC looks
+                string murloc = Path.Combine(inst.Root, "CoA-Custom", "sql", "67_murloc_player_display.sql");
+                if (File.Exists(murloc))
+                    MySql.RunFile(inst, login, "acore_world", murloc);
                 return;
             }
             MySql.Query(inst, login,

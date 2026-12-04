@@ -29,7 +29,7 @@ new file mode 100644
 index 00000000..ffd4308d
 --- /dev/null
 +++ b/src/server/coa/EsteriaRacials/kyrian_hover.cpp
-@@ -0,0 +1,268 @@
+@@ -0,0 +1,278 @@
 +#include "DBCStores.h"
 +#include <string_view>
 +#include "DataMap.h"
@@ -39,6 +39,7 @@ index 00000000..ffd4308d
 +#include "SpellAuraEffects.h"
 +#include "SpellAuras.h"
 +#include "SpellInfo.h"
++#include "SpellMgr.h"
 +#include "SpellScript.h"
 +#include "WorldPacket.h"
 +
@@ -46,14 +47,22 @@ index 00000000..ffd4308d
 +{
 +    using namespace KyrianHover;
 +
-+    // Kyrian, and the races that borrow its hover (CoA Custom 1.9.9 Qiraji: Swarm Flight), found by their client name.
++    bool NamedRace(Player const* player, std::string_view name)
++    {
++        ChrRacesEntry const* entry = sChrRacesStore.LookupEntry(player->getRace(true));
++        return entry && entry->name[0] && std::string_view(entry->name[0]).find(name) != std::string_view::npos;
++    }
++
++    // Kyrian, and the races that borrow its hover (1.9.9 Qiraji: Swarm Flight, 2.0.7 Harpy: Take Wing), found by name.
 +    bool Hovers(Player const* player)
 +    {
-+        uint8 const race = player->getRace(true);
-+        if (race == Race)
-+            return true;
-+        ChrRacesEntry const* entry = sChrRacesStore.LookupEntry(race);
-+        return entry && entry->name[0] && std::string_view(entry->name[0]).find("Qiraji") != std::string_view::npos;
++        return player->getRace(true) == Race || NamedRace(player, "Qiraji") || NamedRace(player, "Harpy");
++    }
++
++    // the Harpy casts her own copy of the hover (CoA Custom 2.0.7), when the server has its row
++    uint32 AbilityOf(Player const* player)
++    {
++        return NamedRace(player, "Harpy") && sSpellMgr->GetSpellInfo(HarpyAbility) ? HarpyAbility : Ability;
 +    }
 +
 +    struct HoverData final : DataMap::Base
@@ -98,9 +107,10 @@ index 00000000..ffd4308d
 +        if (player->IsAlive() && IsGrounded(player) && !player->IsInWater()
 +            && !player->IsMounted() && !player->GetVehicle() && !player->IsInFlight())
 +            player->HandleEmoteCommand(EMOTE_ONESHOT_LAND);
-+        player->AddSpellCooldown(Ability, 0, Cooldown, true);
++        uint32 const ability = AbilityOf(player);
++        player->AddSpellCooldown(ability, 0, Cooldown, true);
 +        WorldPacket packet;
-+        player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, Ability, Cooldown);
++        player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, ability, Cooldown);
 +        player->SendDirectMessage(&packet);
 +    }
 +
@@ -143,7 +153,7 @@ index 00000000..ffd4308d
 +        if (!Hovers(player))
 +            return;
 +
-+        player->learnSpell(Ability);
++        player->learnSpell(AbilityOf(player));
 +        // A saved wings aura without runtime state indicates an interrupted session.
 +        // End that activation instead of granting a fresh combat allowance on reconnect.
 +        if (player->HasAura(Wings) || player->HasAura(Descent))
@@ -926,7 +936,7 @@ new file mode 100644
 index 00000000..5fe34585
 --- /dev/null
 +++ b/src/server/shared/KyrianHover.h
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,73 @@
 +#ifndef ACORE_KYRIAN_HOVER_H
 +#define ACORE_KYRIAN_HOVER_H
 +
@@ -941,6 +951,7 @@ index 00000000..5fe34585
 +
 +    constexpr std::uint8_t Race = 107;
 +    constexpr std::uint32_t Ability = 111100;
++    constexpr std::uint32_t HarpyAbility = 15000565;
 +    constexpr std::uint32_t Wings = 111101;
 +    constexpr std::uint32_t StunImmunity = 111102;
 +    constexpr std::uint32_t Descent = 111103;

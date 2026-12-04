@@ -20,7 +20,7 @@ namespace CoAInstaller
         // 45_/46_ are kept free for the Fading Island spawns, which come from the repack's world database, not the CoA core.
         static readonly string[] Content =
         {
-            "21_", "22_", "30_", "41_", "42_", "43_", "44_", "45_", "46_", "50_", "51_", "52_", "61_",
+            "21_", "22_", "30_", "41_", "42_", "43_", "44_", "45_", "46_", "50_", "51_", "52_", "61_", "68_",
         };
 
         const string Journal = "acore_world.afk_content_sql";

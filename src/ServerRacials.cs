@@ -42,6 +42,7 @@ namespace CoAInstaller
         static readonly Dictionary<uint, uint[]> ScriptHelpers = new Dictionary<uint, uint[]>
         {
             { 111100, new[] { 111101u, 111103u, 111109u, 111111u, 111112u, 111113u } }, // Kyrian Hover / Charge
+            { 15000565, new[] { 111101u, 111103u, 111109u, 111111u, 111112u, 111113u } }, // Harpy Take Wing (2.0.7): Kyrian's hover
             { 111200, new[] { 111205u, 111207u, 111210u, 111211u, 111212u } },           // Venthyr Feast / Hover / Bat
             { 15000934, new[] { 15000935u } },                                           // Fungarian Sporebloom: its pulse
         };
@@ -57,6 +58,7 @@ namespace CoAInstaller
         static readonly Dictionary<uint, string> ScriptBindings = new Dictionary<uint, string>
         {
             { 111100, "spell_kyrian_hover" },
+            { 15000565, "spell_kyrian_hover" },    // 2.0.7 Harpy: Take Wing
             { 111101, "spell_kyrian_hover_wings" },
             { 111110, "spell_kyrian_ascendant_charge" },
             { 111200, "spell_venthyr_crimson_feast" },
