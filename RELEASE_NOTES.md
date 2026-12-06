@@ -1,3 +1,7 @@
+# AFK Realm 1.3.88
+
+- **New module: Hearth & Home.** Pitch a camp anywhere in the open world, furnish it, rest by the fire and travel home. Install it under Modules > Modules by AFK Realm; its add-on comes into your game by itself. The first step towards player housing.
+
 # AFK Realm 1.3.87
 
 - **New:** CoA Custom 2.0.7: the Tortollan, Satyr and Quillboar get their start areas, the Harpy can fly with her new Take Wing, and the Murloc keeps its new armor-wearing model. Update mod-custom-races too, it brings the new racials.

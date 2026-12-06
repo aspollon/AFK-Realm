@@ -2816,7 +2816,8 @@
     "Looking for new versions of the game client, CoA Custom and the modules ...": "",
     "Server code: {0}": "",
     "Game client program (AFK64.exe, {0})": "",
-    "{0} {1}": ""
+    "{0} {1}": "",
+    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": ""
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "",
   "{0}: the pack's shaders stay ({1})": "",

@@ -2535,7 +2535,8 @@
     "Looking for new versions of the game client, CoA Custom and the modules ...": "正在查找游戏客户端、CoA Custom 和模块的新版本 ...",
     "Server code: {0}": "服务器代码：{0}",
     "Game client program (AFK64.exe, {0})": "游戏客户端程序（AFK64.exe，{0}）",
-    "{0} {1}": "{0} {1}"
+    "{0} {1}": "{0} {1}",
+    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": "在开放世界任意地点扎营：在喜欢的地方搭帐篷、布置营地、在篝火旁休息并传送回家——迈向玩家住房的第一步。自带插件。"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} 是误存的：它只是把模块的补丁又撤掉了。它已被搁置，不再参与构建。"
 }

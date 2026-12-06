@@ -2535,7 +2535,8 @@
     "Looking for new versions of the game client, CoA Custom and the modules ...": "Поиск новых версий игрового клиента, CoA Custom и модулей ...",
     "Server code: {0}": "Код сервера: {0}",
     "Game client program (AFK64.exe, {0})": "Программа игрового клиента (AFK64.exe, {0})",
-    "{0} {1}": "{0} {1}"
+    "{0} {1}": "{0} {1}",
+    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": "Лагеря где угодно в открытом мире: ставьте палатку там, где нравится, обустраивайте её, отдыхайте у костра и возвращайтесь домой – первый шаг к жилью игроков. Поставляется со своим аддоном."
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} был сохранён по ошибке: он лишь снова убирал патчи модулей. Он отложен и больше не входит в сборку."
 }

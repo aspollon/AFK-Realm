@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.88
+
+- **New module: Hearth & Home (mod-hearth-and-home).** Modules by AFK Realm list it. Players pitch a camp anywhere in the open world with its add-on HearthAndHome (`/camp` or the minimap button), furnish it from about 40 pieces of camp gear, arrange them, rest by the fire like at an inn and travel home every 30 minutes. Camps are phased, so only players nearby see them; they live in the characters database. AFK Realm hands the add-on out like those of the other modules. First of six steps towards player housing.
+
 ## 1.3.87
 
 - **CoA Custom 2.0.7's new races and racials.** The Quillboar (108) starts like the Tauren, the Satyr (117) like the Blood Elf and the Tortollan (126) like the Dwarf. The Harpy's new Take Wing uses the Kyrian hover script (the server patch afk-1.9.8-racials knows the Harpy by name and learns, cools down and binds her own copy, 15000565). Before each start, after `race_looks.sql`, `67_murloc_player_display.sql` runs too, so the Murloc keeps its player model that wears armor; `68_starter_kit.sql` (Travel Permit and Vanity Collection Sync for the vanilla classes) runs once like the other world content. The racial rows and the Quillboar/Tortollan scripts come with mod-custom-races.

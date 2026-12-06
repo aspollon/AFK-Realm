@@ -3008,7 +3008,8 @@
     "Looking for new versions of the game client, CoA Custom and the modules ...": "Suche nach neuen Versionen des Spielclients, von CoA Custom und der Module ...",
     "Server code: {0}": "Server-Code: {0}",
     "Game client program (AFK64.exe, {0})": "Spielclient-Programm (AFK64.exe, {0})",
-    "{0} {1}": "{0} {1}"
+    "{0} {1}": "{0} {1}",
+    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": "Camps überall in der offenen Welt: Zelt aufschlagen, wo es dir gefällt, einrichten, am Feuer rasten und heimreisen – der erste Schritt zum Housing. Bringt sein eigenes Add-on mit."
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "{0}: Eine Datei ließ sich nicht lesen, die Shader des Pakets bleiben ({1})",
   "{0}: the pack's shaders stay ({1})": "{0}: Die Shader des Pakets bleiben ({1})",
