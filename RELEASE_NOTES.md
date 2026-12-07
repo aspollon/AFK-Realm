@@ -1,3 +1,7 @@
+# AFK Realm 1.3.92
+
+- **White Ethereal?** CoA Custom 2.0.7 got a late fix part (Client 23). AFK Realm now notices such parts and offers the update; after it, rebuild the client pack so your players get it too.
+
 # AFK Realm 1.3.91
 
 - **AFK Client clears the game's cache after updates**, so no old item or quest data hangs around. Rebuild the client pack once so your players get the new launcher.

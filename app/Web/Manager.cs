@@ -527,6 +527,8 @@ namespace CoAInstaller.Web
                     installedCoa = CoaCustom.Installed(inst, RaceFolderForUpdate(inst));
                     if (CoaCustom.IsUpdate(coaVersion, installedCoa))
                         coaNews = L.F("CoA Custom update available: {0} (installed {1}) — click to update", coaVersion, installedCoa);
+                    else if (CoaCustom.HasNewParts(release, RaceFolderForUpdate(inst)))
+                        coaNews = L.F("CoA Custom {0} got new or fixed files since your download — click to update", coaVersion);
                 }
                 catch { }
                 // CoA Custom is installed, but the race settings name no race (the file was deleted or made again from

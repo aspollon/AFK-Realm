@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.92
+
+- **CoA Custom: parts added later are noticed.** il added Client 23 to 2.0.7 after its release (it carries RetailMountIcons.csv, without which every retail model such as the Ethereal stays white). AFK Realm only compared version numbers, so a 2.0.7 downloaded before that never got it. It now remembers the release's ZIPs at each download and shows "CoA Custom 2.0.7 got new or fixed files" when one is added or replaced; the update fetches only what changed.
+
 ## 1.3.91
 
 - **AFK Client clears the game's Cache after an update.** When an update downloaded or removed files, the launcher deletes the game's Cache folder before the start, so the game forgets old item, creature and quest values; the status line says so. (Suggested by CRASH.)

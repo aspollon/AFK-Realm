@@ -20,6 +20,8 @@ namespace CoAInstaller
     {
         public const string Repo = "ilusixn/CustomRacesCoa";
         const string VersionFile = ".afk-coa-custom-version";
+        // The release's ZIP names at the last download: a part added later under the same tag (2.0.7's Client 23) is news.
+        const string PartsFile = ".afk-coa-custom-parts";
         static readonly object cacheLock = new object();
         static Release cached;
         static DateTime cachedAt;
@@ -187,6 +189,24 @@ namespace CoAInstaller
             return best;
         }
 
+        /// <summary>
+        /// The installed release gained or changed ZIPs since this folder was downloaded (il re-uploads parts under the same
+        /// tag). A folder downloaded before the parts were recorded counts as changed once, so it fetches what it lacks.
+        /// </summary>
+        public static bool HasNewParts(Release release, string raceFolder)
+        {
+            try
+            {
+                if (release == null || string.IsNullOrEmpty(raceFolder) || !string.Equals(Installed(raceFolder), release.Version, StringComparison.OrdinalIgnoreCase))
+                    return false;
+                string file = Path.Combine(raceFolder, PartsFile);
+                if (!File.Exists(file)) return true;
+                var known = new HashSet<string>(File.ReadAllLines(file).Select(l => l.Trim()).Where(l => l.Length > 0), StringComparer.OrdinalIgnoreCase);
+                return release.Assets.Any(a => !known.Contains(a.Name + "\t" + a.Size));
+            }
+            catch { return false; }
+        }
+
         /// <summary>A newer release than the installed version: "1.9.6-x64" is the same as "1.9.6".</summary>
         public static bool IsUpdate(string latest, string installed)
         {
@@ -340,6 +360,7 @@ namespace CoAInstaller
             try { if (File.Exists(marker)) File.Delete(marker); } catch { }
             int written = CoaDelta.Update(release, raceFolder, downloads, report);
             File.WriteAllText(marker, release.Version, new UTF8Encoding(false));
+            try { File.WriteAllLines(Path.Combine(raceFolder, PartsFile), release.Assets.Select(a => a.Name + "\t" + a.Size), new UTF8Encoding(false)); } catch { }
             if (report != null) report(L.F("CoA Custom {0}: {1} files updated, the rest was already up to date.", release.Version, written), 1, 1);
             try { if (!Directory.EnumerateFileSystemEntries(downloads).Any()) Directory.Delete(downloads); } catch { }
             return release.Version;
