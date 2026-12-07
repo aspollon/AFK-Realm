@@ -13,6 +13,7 @@ export async function clientDialog(reason) {
   const sharedBtn = secondary(T('Add-ons for your players …'), () => sharedAddons());
   const voicesBtn = secondary(T('Voices …'), () => import('./voices.js').then(x => x.voicesDialog(folder.value.trim())));
   const hdBtn = secondary(T('HD pack …'), () => import('./hd.js').then(x => x.hdDialog(folder.value.trim())));
+  const repairBtn = secondary(T('Repair graphics …'), () => repairGraphics());
   let look = null, checked = null;
 
   async function refresh(value) {
@@ -53,6 +54,13 @@ export async function clientDialog(reason) {
   async function install() {
     const j = await runProgress(() => post('/api/client/install', { folder: folder.value.trim(), clearCache: clearCache.checked }), T('Installing into your game …'));
     await refresh(folder.value.trim());
+    if (j && j.ok) await alert(j.message);
+  }
+
+  // Flickering, black or red ground after an update: the newest exe and the Vulkan shaders made again on this PC.
+  async function repairGraphics() {
+    if (!await confirm(T('Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files and clears the game\'s cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.'))) return;
+    const j = await runProgress(() => post('/api/client/repair-graphics', { folder: folder.value.trim() }), T('Repairing the graphics …'));
     if (j && j.ok) await alert(j.message);
   }
 
@@ -116,7 +124,7 @@ export async function clientDialog(reason) {
   refresh();
   await dialog({
     title: meta.product + ' – ' + T('Game client'), icon: 'client', wide: true, body,
-    left: [installBtn, exportBtn, sharedBtn, voicesBtn, hdBtn],
+    left: [installBtn, exportBtn, sharedBtn, voicesBtn, hdBtn, repairBtn],
     buttons: [{ text: T('Close'), value: null }]
   });
 }

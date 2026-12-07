@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.90
+
+- **Game client > Repair graphics.** One button for flickering, black or red textures after an update: on a CoA server it fetches the newest AFK64.exe, then translates the Vulkan shaders again from the game folder's own archives (also when nothing looks out of date) and clears the game's cache. Meant for players who play on the server PC itself and never install the client pack.
+
 ## 1.3.89
 
 - **Add-ons for your players: module add-ons can be held back.** They were always handed out; now they can be unticked like those of the CoA Custom package, with a confirmation, so GM and developer tools (AzerCoreOps, the Dev Menu) or a library a module brings (Ace3) stay in the owner's game only. Unticked add-ons are left out of the registration page's client pack, the AFK Client and the complete CoA player ZIP, which until now also ignored the unticked CoA Custom add-ons.

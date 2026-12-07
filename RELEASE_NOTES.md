@@ -1,3 +1,7 @@
+# AFK Realm 1.3.90
+
+- **Repair graphics.** Flickering, black or red textures after an update? Game client > Repair graphics fetches the newest client exe, translates the Vulkan shaders again on your PC and clears the game's cache.
+
 # AFK Realm 1.3.89
 
 - **Keep module add-ons from your players.** Under Game client > Add-ons for your players you can now untick add-ons that modules bring, such as GM or developer tools. They stay in your own game; players no longer get them with the client pack, the AFK Client or the CoA player ZIP.

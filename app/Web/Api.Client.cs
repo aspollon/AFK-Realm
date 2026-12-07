@@ -188,6 +188,36 @@ namespace CoAInstaller.Web
                 }, (job, error) => Manager.CheckClient(false)).Snapshot();
             });
 
+            // "Repair graphics": the newest AFK64.exe and the Vulkan shaders translated again from this game's own archives.
+            Post(app, "/api/client/repair-graphics", a =>
+            {
+                var inst = Inst;
+                string client = ClientAddons.GameRoot(a.Str("folder") ?? ClientAddons.ClientFolder ?? "");
+                if (client == null) throw new UserError(L.T("This is not a game folder: it needs a \"Data\" folder with the game's .MPQ archives."));
+                if (ClientAddons.ClientRunning(client))
+                    throw new UserError(L.T("The game or its launcher is running from this folder. Please close it first."));
+                return Jobs.Run(L.T("Repairing the graphics …"), (job, st) =>
+                {
+                    Action<string, long, long> report = (t, x, y) => { job.Status = t; job.Sub = y > 0 ? (double)x / y : -1; job.Changed(false); };
+                    var done = new List<string>();
+                    ClientShaders.Reset(client);
+                    if (inst.IsCoa)
+                    {
+                        st(L.T("Fetching the newest AFK64.exe …"));
+                        try { string exe = ClientVoices.EnsureNewestExe(client, report, CoaClientExe.Afk); if (exe != null) done.Add(exe); }
+                        catch (Exception e) { done.Add(L.F("The newest AFK64.exe could not be fetched ({0}); the one in the game folder stays.", e.Message)); }
+                    }
+                    string shaders = ClientShaders.Ensure(client, report);
+                    if (shaders != null) done.Add(shaders);
+                    if (ClientShaders.Missing(client)) done.Add(L.T("Some shaders could not be translated; the details are in the log."));
+                    string cache = Os.Resolve(client, "Cache");
+                    if (Directory.Exists(cache)) { try { Directory.Delete(cache, true); done.Add(L.T("the client's cache cleared")); } catch { } }
+                    job.Message = done.Count > 0
+                        ? L.T("Done:") + "\n\n" + string.Join("\n", done)
+                        : L.T("Done: the exe was current and the shaders were translated again; nothing else was missing.");
+                }).Snapshot();
+            });
+
             Post(app, "/api/client/export", a =>
             {
                 var inst = Inst;
