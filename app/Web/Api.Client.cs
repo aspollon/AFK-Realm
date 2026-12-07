@@ -133,7 +133,7 @@ namespace CoAInstaller.Web
                 var chosen = ClientAddons.SharedNames(inst);
                 var withheld = ClientAddons.WithheldNames(inst);
                 var fromModules = ClientAddons.Find(inst, client).Select(x => x.Name).ToList();
-                // The CoA Custom package's add-ons go out unless unticked; the owner's own only when ticked.
+                // Module and CoA Custom add-ons go out unless unticked; the owner's own only when ticked.
                 var fromPackage = inst.IsCoa ? CoaSetup.PackageAddonNames() : new List<string>();
                 var names = ClientAddons.OwnAddonFolders(client).Union(fromPackage, StringComparer.OrdinalIgnoreCase)
                     .OrderBy(n => n, StringComparer.OrdinalIgnoreCase);
@@ -147,7 +147,7 @@ namespace CoAInstaller.Web
                         return new
                         {
                             name = n, module, package,
-                            chosen = package ? !withheld.Contains(n) : chosen.Contains(n, StringComparer.OrdinalIgnoreCase)
+                            chosen = module || package ? !withheld.Contains(n) : chosen.Contains(n, StringComparer.OrdinalIgnoreCase)
                         };
                     }).ToArray()
                 };

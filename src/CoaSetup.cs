@@ -128,9 +128,10 @@ namespace CoAInstaller
             using (var zip = ZipFile.Open(file, ZipArchiveMode.Create))
             {
                 var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                bool nativeSupported = AddPackageClientToZip(zip, package, client, taken, progress);
-                // Add-ons from installed modules belong in the same ZIP as the CoA package.
-                var moduleAddonFiles = ClientAddons.Find(inst, client)
+                var withheld = ClientAddons.WithheldNames(inst);
+                bool nativeSupported = AddPackageClientToZip(zip, package, client, taken, progress, withheld);
+                // Add-ons from installed modules belong in the same ZIP as the CoA package, unless the owner withheld them.
+                var moduleAddonFiles = ClientAddons.Find(inst, client).Where(a => !withheld.Contains(a.Name))
                     .SelectMany(a => Directory.GetFiles(a.Source, "*", SearchOption.AllDirectories).Select(path => new { Addon = a, Path = path }))
                     .ToList();
                 int done = 0;

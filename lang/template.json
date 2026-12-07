@@ -2817,7 +2817,10 @@
     "Server code: {0}": "",
     "Game client program (AFK64.exe, {0})": "",
     "{0} {1}": "",
-    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": ""
+    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": "",
+    "The add-ons ticked here are handed out to your players: in the client pack of the registration page and by the AFK Client, which keeps them up to date. Add-ons of the installed modules and of the CoA Custom package go out unless you untick them; unticked ones stay in your own game only. Blizzard's own interface parts are not listed.": "",
+    "Keep these add-ons away from your players?\n\n{0}\n\nA module installed them. That is right for GM and developer tools, but if a module needs one for its own features, your players lose them. Your own game keeps them either way.": "",
+    "{0} add-on(s) of modules or CoA Custom stay in your own game only.": ""
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "",
   "{0}: the pack's shaders stay ({1})": "",

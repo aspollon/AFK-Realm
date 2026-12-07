@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.89
+
+- **Add-ons for your players: module add-ons can be held back.** They were always handed out; now they can be unticked like those of the CoA Custom package, with a confirmation, so GM and developer tools (AzerCoreOps, the Dev Menu) or a library a module brings (Ace3) stay in the owner's game only. Unticked add-ons are left out of the registration page's client pack, the AFK Client and the complete CoA player ZIP, which until now also ignored the unticked CoA Custom add-ons.
+
 ## 1.3.88
 
 - **New module: Hearth & Home (mod-hearth-and-home).** Modules by AFK Realm list it. Players pitch a camp anywhere in the open world with its add-on HearthAndHome (`/camp` or the minimap button), furnish it from about 40 pieces of camp gear, arrange them, rest by the fire like at an inn and travel home every 30 minutes. Camps are phased, so only players nearby see them; they live in the characters database. AFK Realm hands the add-on out like those of the other modules. First of six steps towards player housing.

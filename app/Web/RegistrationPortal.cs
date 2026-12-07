@@ -672,9 +672,12 @@ namespace CoAInstaller.Web
             {
                 progress(L.F("AFK64.exe could not be fetched ({0}); the exe already in the game folder is used.", e.Message), 0, 0);
             }
+            var withheld = ClientAddons.WithheldNames(inst);
             var addons = ClientAddons.Find(inst, client);
             // the add-ons of his own game the owner hands out (Game client > Add-ons for your players)
             addons.AddRange(ClientAddons.Shared(inst, client, addons));
+            // module add-ons the owner keeps to himself (GM and developer tools)
+            addons.RemoveAll(a => withheld.Contains(a.Name));
             var patch = ClientPatch.Collect(inst);
             if (addons.Count == 0 && patch.Empty)
                 throw new InvalidOperationException(L.T("None of the installed modules brings an add-on or a client patch for the game client."));

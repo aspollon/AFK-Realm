@@ -2536,7 +2536,10 @@
     "Server code: {0}": "服务器代码：{0}",
     "Game client program (AFK64.exe, {0})": "游戏客户端程序（AFK64.exe，{0}）",
     "{0} {1}": "{0} {1}",
-    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": "在开放世界任意地点扎营：在喜欢的地方搭帐篷、布置营地、在篝火旁休息并传送回家——迈向玩家住房的第一步。自带插件。"
+    "Camps anywhere in the open world: pitch a tent where you like, furnish it, rest by the fire and travel home - the first step towards player housing. Brings its own add-on.": "在开放世界任意地点扎营：在喜欢的地方搭帐篷、布置营地、在篝火旁休息并传送回家——迈向玩家住房的第一步。自带插件。",
+    "The add-ons ticked here are handed out to your players: in the client pack of the registration page and by the AFK Client, which keeps them up to date. Add-ons of the installed modules and of the CoA Custom package go out unless you untick them; unticked ones stay in your own game only. Blizzard's own interface parts are not listed.": "勾选的插件会分发给你的玩家：通过注册页面的客户端包以及 AFK Client（它会保持插件为最新）。已安装模块和 CoA Custom 包的插件默认分发，除非你取消勾选；取消勾选的只保留在你自己的游戏中。暴雪自带的界面部分不在列表中。",
+    "Keep these add-ons away from your players?\n\n{0}\n\nA module installed them. That is right for GM and developer tools, but if a module needs one for its own features, your players lose them. Your own game keeps them either way.": "不将这些插件分发给你的玩家？\n\n{0}\n\n它们由模块安装。对于 GM 和开发工具来说这样做是对的，但如果某个模块的功能需要其中之一，你的玩家将失去这些功能。你自己的游戏无论如何都会保留它们。",
+    "{0} add-on(s) of modules or CoA Custom stay in your own game only.": "{0} 个来自模块或 CoA Custom 的插件只保留在你自己的游戏中。"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} 是误存的：它只是把模块的补丁又撤掉了。它已被搁置，不再参与构建。"
 }

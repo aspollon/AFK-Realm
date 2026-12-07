@@ -1,3 +1,7 @@
+# AFK Realm 1.3.89
+
+- **Keep module add-ons from your players.** Under Game client > Add-ons for your players you can now untick add-ons that modules bring, such as GM or developer tools. They stay in your own game; players no longer get them with the client pack, the AFK Client or the CoA player ZIP.
+
 # AFK Realm 1.3.88
 
 - **New module: Hearth & Home.** Pitch a camp anywhere in the open world, furnish it, rest by the fire and travel home. Install it under Modules > Modules by AFK Realm; its add-on comes into your game by itself. The first step towards player housing.
