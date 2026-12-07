@@ -230,7 +230,8 @@ internal sealed class MainForm : Form
             SetStatus(result.Downloaded == 0
                 ? "Everything is up to date."
                 : "Client updated: " + result.Downloaded + " files, " + FormatBytes(result.Bytes) +
-                  (result.Removed > 0 ? ", " + result.Removed + " old files removed" : "") + ".", "ok");
+                  (result.Removed > 0 ? ", " + result.Removed + " old files removed" : "") +
+                  (result.CacheCleared ? ", game cache cleared" : "") + ".", "ok");
             if (result.Kept > 0) _detail = result.Kept + " of your own files kept (Repair puts the server's back).";
             if (result.Kept == 0) _detail = "";
             if (result.Shaders != null) _detail = (_detail.Length > 0 ? _detail + " " : "") + result.Shaders;

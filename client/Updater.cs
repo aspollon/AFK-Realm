@@ -147,6 +147,17 @@ internal static class Updater
             catch { }
         }
 
+        // New game data or a new exe: the game's Cache keeps old item, creature and quest values, so it goes.
+        if (result.Downloaded > 0 || result.Removed > 0)
+        {
+            try
+            {
+                string cache = Path.Combine(gameFolder, "Cache");
+                if (Directory.Exists(cache)) { Directory.Delete(cache, true); result.CacheCleared = true; }
+            }
+            catch { }
+        }
+
         if (state != null) HdSwitches.Apply(gameFolder, state);
         // The CoA package's CoAVolFog.ini has Overlay=0; on a Lumenveil client that switches the in-game settings
         // window and Ctrl+F7 (and the other keys) off. Keep the choice's keys working after an update.

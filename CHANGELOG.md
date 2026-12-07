@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.91
+
+- **AFK Client clears the game's Cache after an update.** When an update downloaded or removed files, the launcher deletes the game's Cache folder before the start, so the game forgets old item, creature and quest values; the status line says so. (Suggested by CRASH.)
+
 ## 1.3.90
 
 - **Game client > Repair graphics.** One button for flickering, black or red textures after an update: on a CoA server it fetches the newest AFK64.exe, then translates the Vulkan shaders again from the game folder's own archives (also when nothing looks out of date) and clears the game's cache. Meant for players who play on the server PC itself and never install the client pack.

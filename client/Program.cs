@@ -131,4 +131,5 @@ internal sealed class UpdateResult
     public long Bytes { get; set; }
     public bool Changed { get; set; }
     public string Shaders { get; set; }
+    public bool CacheCleared { get; set; }
 }

@@ -1,3 +1,7 @@
+# AFK Realm 1.3.91
+
+- **AFK Client clears the game's cache after updates**, so no old item or quest data hangs around. Rebuild the client pack once so your players get the new launcher.
+
 # AFK Realm 1.3.90
 
 - **Repair graphics.** Flickering, black or red textures after an update? Game client > Repair graphics fetches the newest client exe, translates the Vulkan shaders again on your PC and clears the game's cache.
