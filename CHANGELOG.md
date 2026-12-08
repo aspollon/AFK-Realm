@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.94
+
+- **Database → Quick tweaks:** a new tab with small, vetted changes to the server's data, each with a short description. Before a tweak changes a row, AFK Realm keeps the statement that puts it back (`afk_modules.tweak_undo`), so **Reset** restores the original exactly; active tweaks are applied again before every worldserver start, so updates do not undo them. The first three: one [SERVER] in announcements instead of two, the greeting after login (message of the day, or none), and bigger stacks for consumables, reagents and trade goods (20 to 1000). More can be added on request. (Idea: Feles Noctis.)
+- The CoA Custom update hint of 1.3.92 is translated.
+
 ## 1.3.93
 
 - **Authserver starts again after the latest CoA update.** CoA added hardware-ID bans that are switched on by default but need a secret key (`HWID.Secret`); without it the authserver stops right after "Added realm". AFK Realm now switches `HWID.Enabled` to 0 in authserver.conf and worldserver.conf when no secret of at least 32 characters is set, at the update and before every start. An admin who sets a secret keeps HWID on. (Reported by Matias1020.)

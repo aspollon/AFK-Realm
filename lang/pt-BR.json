@@ -2547,7 +2547,25 @@
     "Some shaders could not be translated; the details are in the log.": "Alguns shaders não puderam ser traduzidos; os detalhes estão no log.",
     "Done: the exe was current and the shaders were translated again; nothing else was missing.": "Pronto: o exe estava atualizado e os shaders foram traduzidos de novo; não faltava mais nada.",
     "The newest AFK64.exe could not be fetched ({0}); the one in the game folder stays.": "Não foi possível baixar o AFK64.exe mais recente ({0}); fica o da pasta do jogo.",
-    "The game or its launcher is running from this folder. Please close it first.": "O jogo ou seu launcher está rodando a partir desta pasta. Feche-o primeiro."
+    "The game or its launcher is running from this folder. Please close it first.": "O jogo ou seu launcher está rodando a partir desta pasta. Feche-o primeiro.",
+    "Quick tweaks": "Ajustes rápidos",
+    "Bigger stacks": "Pilhas maiores",
+    "Greeting after login": "Saudação após o login",
+    "One [SERVER] in announcements": "Um só [SERVER] nos anúncios",
+    "Turn on": "Ativar",
+    "Change": "Alterar",
+    "Reset": "Restaurar",
+    "on": "ligado",
+    "Changing …": "Alterando …",
+    "(empty: no greeting)": "(vazio: sem saudação)",
+    "Enter a number from {0} to {1}.": "Digite um número de {0} a {1}.",
+    "This tweak does not exist (any more).": "Este ajuste não existe (mais).",
+    "The database refused the change; nothing was written.": "O banco de dados recusou a alteração; nada foi gravado.",
+    "Small, tested changes to the server's data. Each one keeps the original values and \"Reset\" puts them back exactly. They work without \"Allow changes\", show after the next start of the worldserver and stay on through updates.": "Pequenas alterações testadas nos dados do servidor. Cada uma guarda os valores originais e \"Restaurar\" os devolve exatamente. Funcionam sem \"Permitir alterações\", valem a partir do próximo início do worldserver e continuam ativas após atualizações.",
+    "Announcements (.announce, AFK's restart warnings) show [SERVER] twice: the core adds its own [SERVER] and the game client adds another. This removes the core's one.": "Os anúncios (.announce, avisos de reinício do AFK) mostram [SERVER] duas vezes: o núcleo coloca seu próprio [SERVER] e o cliente do jogo outro. Isto remove o do núcleo.",
+    "The message players see in the chat right after logging in (the message of the day). Leave the box empty for no greeting; a line break is written as @.": "A mensagem que os jogadores veem no chat logo após entrar (mensagem do dia). Deixe o campo vazio para não ter saudação; uma quebra de linha é escrita como @.",
+    "Potions, elixirs, food, drink, bandages and other consumables, reagents and trade goods (cloth, herbs, ore, leather and so on) stack up to this number. Items that do not stack stay as they are. Players see the new size once their game cache is cleared (the AFK Client does that after an update).": "Poções, elixires, comida, bebida, ataduras e outros consumíveis, reagentes e mercadorias (tecido, ervas, minério, couro etc.) empilham até este número. Itens que não empilham ficam como estão. Os jogadores veem o novo tamanho quando o cache do jogo é limpo (o AFK Client faz isso após uma atualização).",
+    "CoA Custom {0} got new or fixed files since your download — click to update": "CoA Custom {0} tem arquivos novos ou corrigidos desde o seu download — clique para atualizar"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} foi salvo por engano: ele só removia de novo os patches dos módulos. Foi deixado de lado e não entra mais na compilação."
 }

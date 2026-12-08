@@ -2547,7 +2547,25 @@
     "Some shaders could not be translated; the details are in the log.": "Некоторые шейдеры перевести не удалось; подробности в журнале.",
     "Done: the exe was current and the shaders were translated again; nothing else was missing.": "Готово: exe был актуален, шейдеры переведены заново; больше ничего не отсутствовало.",
     "The newest AFK64.exe could not be fetched ({0}); the one in the game folder stays.": "Не удалось загрузить новейший AFK64.exe ({0}); остаётся тот, что в папке игры.",
-    "The game or its launcher is running from this folder. Please close it first.": "Игра или её лаунчер запущены из этой папки. Сначала закройте их."
+    "The game or its launcher is running from this folder. Please close it first.": "Игра или её лаунчер запущены из этой папки. Сначала закройте их.",
+    "Quick tweaks": "Быстрые настройки",
+    "Bigger stacks": "Большие стопки",
+    "Greeting after login": "Приветствие после входа",
+    "One [SERVER] in announcements": "Один [SERVER] в объявлениях",
+    "Turn on": "Включить",
+    "Change": "Изменить",
+    "Reset": "Сбросить",
+    "on": "вкл.",
+    "Changing …": "Изменение …",
+    "(empty: no greeting)": "(пусто: без приветствия)",
+    "Enter a number from {0} to {1}.": "Введите число от {0} до {1}.",
+    "This tweak does not exist (any more).": "Такой настройки нет (больше).",
+    "The database refused the change; nothing was written.": "База данных отклонила изменение; ничего не записано.",
+    "Small, tested changes to the server's data. Each one keeps the original values and \"Reset\" puts them back exactly. They work without \"Allow changes\", show after the next start of the worldserver and stay on through updates.": "Небольшие проверенные изменения данных сервера. Каждое сохраняет исходные значения, и «Сбросить» точно возвращает их. Работают без «Разрешить изменения», действуют после следующего запуска worldserver и остаются включёнными после обновлений.",
+    "Announcements (.announce, AFK's restart warnings) show [SERVER] twice: the core adds its own [SERVER] and the game client adds another. This removes the core's one.": "Объявления (.announce, предупреждения AFK о перезапуске) показывают [SERVER] дважды: ядро добавляет свой [SERVER], а игровой клиент — ещё один. Это убирает тот, что от ядра.",
+    "The message players see in the chat right after logging in (the message of the day). Leave the box empty for no greeting; a line break is written as @.": "Сообщение, которое игроки видят в чате сразу после входа (сообщение дня). Оставьте поле пустым, чтобы не было приветствия; перенос строки пишется как @.",
+    "Potions, elixirs, food, drink, bandages and other consumables, reagents and trade goods (cloth, herbs, ore, leather and so on) stack up to this number. Items that do not stack stay as they are. Players see the new size once their game cache is cleared (the AFK Client does that after an update).": "Зелья, эликсиры, еда, напитки, бинты и другие расходники, реагенты и хозяйственные товары (ткань, травы, руда, кожа и т. д.) складываются до этого числа. Предметы, которые не складываются, остаются как есть. Игроки увидят новый размер после очистки кэша игры (AFK Client делает это после обновления).",
+    "CoA Custom {0} got new or fixed files since your download — click to update": "В CoA Custom {0} появились новые или исправленные файлы с момента вашей загрузки — нажмите, чтобы обновить"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} был сохранён по ошибке: он лишь снова убирал патчи модулей. Он отложен и больше не входит в сборку."
 }

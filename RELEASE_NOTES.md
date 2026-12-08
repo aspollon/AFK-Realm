@@ -1,3 +1,7 @@
+# AFK Realm 1.3.94
+
+- **New: Database → Quick tweaks.** Small, tested changes with one click, each with a description and a Reset button that brings back the original values: just one [SERVER] in announcements, your own greeting after login, and bigger item stacks (potions, food, reagents, cloth, herbs, ore …). Tell us on Discord which little things you'd like added!
+
 # AFK Realm 1.3.93
 
 - **Authserver won't start after the CoA update ("HWID.Secret is missing")?** Fixed: AFK Realm switches the new HWID bans off when no secret is set. Just start the server again.

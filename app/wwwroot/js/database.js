@@ -102,12 +102,46 @@ export async function databaseEditor() {
   const resultBox = h('div.list.dbgrid', { style: { flex: '1', minHeight: '0' } });
   const sqlPane = h('div.dbpane', { style: { display: 'none' } }, sql, h('div.row', { style: { alignItems: 'center' } }, runBtn, resultPick), resultBox, sqlHint);
 
+  // ---- the quick tweaks tab: vetted changes, each with its original kept for "Reset"
+  const tweakBox = h('div', { style: { flex: '1', minHeight: '0', overflow: 'auto', display: 'flex', flexDirection: 'column', gap: '10px' } });
+  const tweakPane = h('div.dbpane', { style: { display: 'none' } },
+    h('div.small.muted', {}, T('Small, tested changes to the server\'s data. Each one keeps the original values and "Reset" puts them back exactly. They work without "Allow changes", show after the next start of the worldserver and stay on through updates.')),
+    tweakBox);
+  let tweaksRead = false;
+  function showTweaks(r) {
+    replace(tweakBox, r.tweaks.map(t => {
+      const box = t.input ? input(t.value || '', { type: t.input === 'number' ? 'number' : 'text', min: t.min || undefined, max: t.max || undefined,
+        style: { width: t.input === 'number' ? '110px' : '420px' }, placeholder: t.input === 'text' ? T('(empty: no greeting)') : '' }) : null;
+      const set = primary(t.on ? (t.input ? T('Change') : T('On')) : T('Turn on'), () => tweak('/api/tweaks/set', { id: t.id, value: box ? box.value : '' }));
+      if (t.on && !t.input) set.disabled = true;
+      const reset = secondary(T('Reset'), () => tweak('/api/tweaks/reset', { id: t.id }));
+      reset.disabled = !t.on;
+      return h('div.card', { style: { padding: '10px 12px' } },
+        h('div.row', { style: { alignItems: 'center' } }, h('b', {}, t.name), h('span.small', { class: t.on ? 'ok' : 'muted' }, t.on ? T('on') : T('off'))),
+        h('div.small.muted', { style: { margin: '4px 0 8px' } }, t.about),
+        h('div.row', { style: { alignItems: 'center' } }, box, set, reset));
+    }));
+  }
+  async function loadTweaks() {
+    try { showTweaks(await get('/api/tweaks')); tweaksRead = true; }
+    catch (e) { replace(tweakBox, h('div.warn', {}, e.message)); }
+  }
+  async function tweak(path, body) {
+    try { showTweaks(await busyWith(T('Changing …'), () => post(path, body))); }
+    catch (e) { alert(e.message); }
+  }
+
   let sqlShown = false;
-  const tabBar = tabs([T('Table'), 'SQL'], i => { sqlShown = i === 1; tablePane.style.display = sqlShown ? 'none' : 'flex'; sqlPane.style.display = sqlShown ? 'flex' : 'none'; if (sqlShown) sql.focus(); });
+  const tabBar = tabs([T('Table'), 'SQL', T('Quick tweaks')], i => {
+    sqlShown = i === 1;
+    tablePane.style.display = i === 0 ? 'flex' : 'none'; sqlPane.style.display = i === 1 ? 'flex' : 'none'; tweakPane.style.display = i === 2 ? 'flex' : 'none';
+    if (sqlShown) sql.focus();
+    if (i === 2 && !tweaksRead) loadTweaks();
+  });
   const hint = () => sqlShown ? sqlHint : tableHint;
 
   const note = h('div.small.muted', {}, T('The worldserver reads most world tables only when it starts. A change shows in the game after a restart of the server, or after the matching ".reload …" command in Game master tools (for example "reload creature_template 1234"). Characters that are online are written back by the server: change those while they are logged out.'));
-  const right = h('div', { style: { display: 'flex', flexDirection: 'column', flex: '1', minWidth: '0', minHeight: '0' } }, tabBar, tablePane, sqlPane, note);
+  const right = h('div', { style: { display: 'flex', flexDirection: 'column', flex: '1', minWidth: '0', minHeight: '0' } }, tabBar, tablePane, sqlPane, tweakPane, note);
 
   // ---- state helpers
   const hasKey = () => columns.some(c => c.key);

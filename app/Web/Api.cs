@@ -87,6 +87,7 @@ namespace CoAInstaller.Web
             MapAccounts(app);
             MapGameMaster(app);
             MapDatabase(app);
+            MapTweaks(app);
             MapBackups(app);
             MapModules(app);
             MapPresets(app);

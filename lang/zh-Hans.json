@@ -2547,7 +2547,25 @@
     "Some shaders could not be translated; the details are in the log.": "部分着色器无法翻译；详情见日志。",
     "Done: the exe was current and the shaders were translated again; nothing else was missing.": "完成：exe 已是最新，着色器已重新翻译；没有其他缺失。",
     "The newest AFK64.exe could not be fetched ({0}); the one in the game folder stays.": "无法获取最新的 AFK64.exe（{0}）；保留游戏文件夹中的版本。",
-    "The game or its launcher is running from this folder. Please close it first.": "游戏或其启动器正在从此文件夹运行。请先关闭。"
+    "The game or its launcher is running from this folder. Please close it first.": "游戏或其启动器正在从此文件夹运行。请先关闭。",
+    "Quick tweaks": "快速调整",
+    "Bigger stacks": "更大的堆叠",
+    "Greeting after login": "登录后的欢迎语",
+    "One [SERVER] in announcements": "公告中只显示一个 [SERVER]",
+    "Turn on": "开启",
+    "Change": "更改",
+    "Reset": "还原",
+    "on": "开",
+    "Changing …": "正在更改 …",
+    "(empty: no greeting)": "（留空：无欢迎语）",
+    "Enter a number from {0} to {1}.": "请输入 {0} 到 {1} 之间的数字。",
+    "This tweak does not exist (any more).": "此调整不存在（或已移除）。",
+    "The database refused the change; nothing was written.": "数据库拒绝了更改；未写入任何内容。",
+    "Small, tested changes to the server's data. Each one keeps the original values and \"Reset\" puts them back exactly. They work without \"Allow changes\", show after the next start of the worldserver and stay on through updates.": "对服务器数据的小型、经过测试的更改。每项都会保存原始值，“还原”可完全恢复。无需“允许更改”即可使用，在下次启动 worldserver 后生效，并在更新后保持开启。",
+    "Announcements (.announce, AFK's restart warnings) show [SERVER] twice: the core adds its own [SERVER] and the game client adds another. This removes the core's one.": "公告（.announce、AFK 的重启警告）会显示两次 [SERVER]：核心加了自己的 [SERVER]，游戏客户端又加了一个。此项去掉核心加的那个。",
+    "The message players see in the chat right after logging in (the message of the day). Leave the box empty for no greeting; a line break is written as @.": "玩家登录后立即在聊天中看到的消息（每日消息）。留空则不显示欢迎语；换行写作 @。",
+    "Potions, elixirs, food, drink, bandages and other consumables, reagents and trade goods (cloth, herbs, ore, leather and so on) stack up to this number. Items that do not stack stay as they are. Players see the new size once their game cache is cleared (the AFK Client does that after an update).": "药水、药剂、食物、饮料、绷带等消耗品，以及材料和商品（布料、草药、矿石、皮革等）可堆叠到此数量。不可堆叠的物品保持不变。玩家清空游戏缓存后才能看到新的堆叠数（AFK Client 会在更新后清空）。",
+    "CoA Custom {0} got new or fixed files since your download — click to update": "CoA Custom {0} 自你下载后有新的或修复的文件 — 点击更新"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} 是误存的：它只是把模块的补丁又撤掉了。它已被搁置，不再参与构建。"
 }
