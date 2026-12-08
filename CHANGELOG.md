@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.93
+
+- **Authserver starts again after the latest CoA update.** CoA added hardware-ID bans that are switched on by default but need a secret key (`HWID.Secret`); without it the authserver stops right after "Added realm". AFK Realm now switches `HWID.Enabled` to 0 in authserver.conf and worldserver.conf when no secret of at least 32 characters is set, at the update and before every start. An admin who sets a secret keeps HWID on. (Reported by Matias1020.)
+
 ## 1.3.92
 
 - **CoA Custom: parts added later are noticed.** il added Client 23 to 2.0.7 after its release (it carries RetailMountIcons.csv, without which every retail model such as the Ethereal stays white). AFK Realm only compared version numbers, so a 2.0.7 downloaded before that never got it. It now remembers the release's ZIPs at each download and shows "CoA Custom 2.0.7 got new or fixed files" when one is added or replaced; the update fetches only what changed.

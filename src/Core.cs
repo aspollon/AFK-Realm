@@ -611,11 +611,25 @@ namespace CoAInstaller
             catch (Exception ex) { Console.WriteLine("  my.ini -> " + ex.Message); }
         }
 
+        // CoA's template enables HWID bans without a secret, and the authserver then refuses to start.
+        void HwidOffWithoutSecret()
+        {
+            try
+            {
+                if (Conf.Get(inst.AuthConf, "HWID.Enabled") != "1") return;
+                if ((Conf.Get(inst.AuthConf, "HWID.Secret") ?? "").Length >= 32) return;
+                Conf.Set(inst.AuthConf, "HWID.Enabled", "0");
+                if (Conf.Get(inst.WorldConf, "HWID.Enabled") == "1") Conf.Set(inst.WorldConf, "HWID.Enabled", "0");
+            }
+            catch (Exception ex) { Console.WriteLine("  HWID -> " + ex.Message); }
+        }
+
         public void StartAuth(Action<string> status)
         {
             if (Auth != null) return;
             if (World == null) ResetRealmFlags();
             status(L.T("Starting the authserver ..."));
+            HwidOffWithoutSecret();
             var p = StartConsole(inst.AuthExe, inst.AuthConf);
             WaitReady(p, AuthPort, 120, "authserver", Path.Combine(inst.ServerDir, "Auth.log"));
         }

@@ -1830,6 +1830,14 @@ function Set-ServerConfig([string]$Password) {
     }
     Set-ConfigValue $auth 'LoginDatabaseInfo' (& $connection 'acore_auth')
     Set-ConfigValue $auth 'MySQLExecutable' $mysql
+    # CoA's template enables HWID bans without a secret, so the authserver refuses to start.
+    # A home server has no use for them; an admin who sets a secret keeps his choice.
+    $secret = "$(Get-ConfigValue $auth 'HWID.Secret')".Trim('"', ' ')
+    if ((Get-ConfigValue $auth 'HWID.Enabled') -eq '1' -and $secret.Length -lt 32) {
+        Set-ConfigValue $auth 'HWID.Enabled' '0'
+        if ((Get-ConfigValue $world 'HWID.Enabled') -eq '1') { Set-ConfigValue $world 'HWID.Enabled' '0' }
+        Write-Log 'HWID bans switched off (HWID.Enabled = 0): CoA enables them without a secret, and the authserver would not start.'
+    }
     Set-ConfigValue $world 'LoginDatabaseInfo' (& $connection 'acore_auth')
     Set-ConfigValue $world 'WorldDatabaseInfo' (& $connection 'acore_world')
     Set-ConfigValue $world 'CharacterDatabaseInfo' (& $connection 'acore_characters')

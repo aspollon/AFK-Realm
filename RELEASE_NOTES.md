@@ -1,3 +1,7 @@
+# AFK Realm 1.3.93
+
+- **Authserver won't start after the CoA update ("HWID.Secret is missing")?** Fixed: AFK Realm switches the new HWID bans off when no secret is set. Just start the server again.
+
 # AFK Realm 1.3.92
 
 - **White Ethereal?** CoA Custom 2.0.7 got a late fix part (Client 23). AFK Realm now notices such parts and offers the update; after it, rebuild the client pack so your players get it too.
