@@ -2541,7 +2541,7 @@
     "Keep these add-ons away from your players?\n\n{0}\n\nA module installed them. That is right for GM and developer tools, but if a module needs one for its own features, your players lose them. Your own game keeps them either way.": "不将这些插件分发给你的玩家？\n\n{0}\n\n它们由模块安装。对于 GM 和开发工具来说这样做是对的，但如果某个模块的功能需要其中之一，你的玩家将失去这些功能。你自己的游戏无论如何都会保留它们。",
     "{0} add-on(s) of modules or CoA Custom stay in your own game only.": "{0} 个来自模块或 CoA Custom 的插件只保留在你自己的游戏中。",
     "Repair graphics …": "修复图形 …",
-    "Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files and clears the game's cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.": "修复此游戏文件夹的图形？\n\n如果服务器运行 CoA，将获取最新的 AFK64.exe，从你自己的游戏文件重新翻译 Vulkan 着色器，并清空游戏缓存。可解决更新后纹理闪烁、发黑或发红的问题。游戏必须关闭；需要一两分钟。",
+    "Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files, leaves the HD pack's own shaders out (unless you keep them on the HD page) and clears the game's cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.": "修复此游戏文件夹的图形？\n\n如果服务器运行 CoA，将获取最新的 AFK64.exe，从你自己的游戏文件重新翻译 Vulkan 着色器，并清空游戏缓存。可解决更新后纹理闪烁、发黑或发红的问题。游戏必须关闭；需要一两分钟。 HD 材质包自带的着色器会被移除（除非你在 HD 页面选择保留）。",
     "Repairing the graphics …": "正在修复图形 …",
     "Fetching the newest AFK64.exe …": "正在获取最新的 AFK64.exe …",
     "Some shaders could not be translated; the details are in the log.": "部分着色器无法翻译；详情见日志。",

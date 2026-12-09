@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.97
+
+- **Repair graphics leaves the HD pack's own shaders out too** (unless "Keep the pack's own shaders" is on), so a pack installed before 1.3.96 stops flickering with one click; the confirmation says so.
+
 ## 1.3.96
 
 - **HD pack: its own shaders are left out by default.** Feles Noctis confirmed that the red, green and blue flicker on Lumenveil and LuxVelum goes away without the pack's `.bls` shaders, which sit in `patch-ZXA.MPQ` and, in the newer pack, `patch-ZXE-HD.MPQ`; they flicker even with every version translated (1.3.95 found nothing missing). "Install / apply" now marks them deleted in both archives' hash tables, in place (`MpqArchive.Hide`): the game uses its stock shaders, fonts, textures and models stay. A new switch "Keep the pack's own shaders" (off) brings them back by copying the two archives from the pack again. Why the pack's shaders draw wrongly through AFK64.exe's Vulkan device is not found yet.

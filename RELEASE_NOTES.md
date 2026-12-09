@@ -1,3 +1,7 @@
+# AFK Realm 1.3.97
+
+- **Repair graphics now also removes the flickering HD pack shaders.** Server owners: Game client → **Repair graphics**, then build the player pack again. Players get the fixed HD files through the launcher.
+
 # AFK Realm 1.3.96
 
 - **HD pack flicker fixed for real:** the pack's own shaders caused it, so AFK now leaves them out (textures, models and fonts stay). Server owners: Game client → HD pack → **Install / apply** once, then build the player pack again; players get two updated HD files through the launcher. If you want the shaders back anyway, there's a switch for it.

@@ -2822,7 +2822,7 @@
     "Keep these add-ons away from your players?\n\n{0}\n\nA module installed them. That is right for GM and developer tools, but if a module needs one for its own features, your players lose them. Your own game keeps them either way.": "",
     "{0} add-on(s) of modules or CoA Custom stay in your own game only.": "",
     "Repair graphics …": "",
-    "Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files and clears the game's cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.": "",
+    "Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files, leaves the HD pack's own shaders out (unless you keep them on the HD page) and clears the game's cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.": "",
     "Repairing the graphics …": "",
     "Fetching the newest AFK64.exe …": "",
     "Some shaders could not be translated; the details are in the log.": "",

@@ -59,7 +59,7 @@ export async function clientDialog(reason) {
 
   // Flickering, black or red ground after an update: the newest exe and the Vulkan shaders made again on this PC.
   async function repairGraphics() {
-    if (!await confirm(T('Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files and clears the game\'s cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.'))) return;
+    if (!await confirm(T('Repair the graphics of this game folder?\n\nThis fetches the newest AFK64.exe when the server runs CoA, translates the Vulkan shaders again from your own game files, leaves the HD pack\'s own shaders out (unless you keep them on the HD page) and clears the game\'s cache. It helps against flickering, black or red textures after an update. The game must be closed; it takes a minute or two.'))) return;
     const j = await runProgress(() => post('/api/client/repair-graphics', { folder: folder.value.trim() }), T('Repairing the graphics …'));
     if (j && j.ok) await alert(j.message);
   }

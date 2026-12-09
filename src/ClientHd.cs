@@ -222,7 +222,7 @@ namespace CoAInstaller
         /// flickering red, green and blue with them on Lumenveil and LuxVelum. Fonts, textures and models stay. Null when
         /// there were none left.
         /// </summary>
-        static string StripPackShaders(string client)
+        public static string StripPackShaders(string client)
         {
             int dropped = 0;
             foreach (string name in ShaderArchives)

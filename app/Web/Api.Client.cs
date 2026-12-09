@@ -207,6 +207,12 @@ namespace CoAInstaller.Web
                         try { string exe = ClientVoices.EnsureNewestExe(client, report, CoaClientExe.Afk); if (exe != null) done.Add(exe); }
                         catch (Exception e) { done.Add(L.F("The newest AFK64.exe could not be fetched ({0}); the one in the game folder stays.", e.Message)); }
                     }
+                    // an HD pack installed before 1.3.96 still has its own shaders, which flicker
+                    if (!ClientHd.Load().PackShaders)
+                    {
+                        string stripped = ClientHd.StripPackShaders(client);
+                        if (stripped != null) done.Add(stripped);
+                    }
                     string shaders = ClientShaders.Ensure(client, report);
                     if (shaders != null) done.Add(shaders);
                     if (ClientShaders.Missing(client)) done.Add(L.T("Some shaders could not be translated; the details are in the log."));
