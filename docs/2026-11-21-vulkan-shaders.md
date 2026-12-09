@@ -56,3 +56,18 @@ because Mado's FSR overlays (`manifest-m2/m3/m4.txt`) pin its SHA-256. The trans
 recognises that set and writes the records the player's client adds to `manifest-coa.txt` and `index-coa.txt` in Mado's
 layout (`p[16]`, vertex classes 64/256/1000, pixel c13+ from `v[64 + (N - 13)]`). AFK Client and AFK Realm translate
 into every set the game folder has.
+
+## 2026-12-09: every copy, not only the winner
+
+The newer Ultra-HD pack keeps `.bls` shaders in both `patch-ZZA` and `patch-ZZE` (here `patch-ZXA.MPQ` and
+`patch-ZXE-HD.MPQ`). `archive.enumerate_records` translated one copy per name: the last archive holding it in
+its own order (stock order, then extra patches alphabetically). AFK64.exe orders `-HD` archives by its own rule,
+so with HD on players could load the other copy, find no module for its md5 and see the ground flicker red, green
+and blue on Lumenveil and LuxVelum (CRASH: off with the HD flag; Feles: the .bls in both archives). Azeroth
+Remastered's set was not affected the same way.
+
+Translator `coa64-2026-12-09` keeps the resolved records and then adds every other copy of every listed `.bls`
+from every archive and profile (folded by md5 as before; the device looks modules up by md5 only). Refused
+records are now printed with their names and give exit code 1, so AFK reports them. Unverified against the pack
+itself (Google Drive is out of reach here); confirm with a player who saw the flicker. Port back to CoA64
+`Tools/VulkanShaders`.

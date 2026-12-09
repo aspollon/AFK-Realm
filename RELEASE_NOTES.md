@@ -1,3 +1,7 @@
+# AFK Realm 1.3.95
+
+- **HD pack flickering in colours with Lumenveil or LuxVelum?** Hopefully fixed: AFK now translates every version of the HD pack's shaders, not just one. On the first game start after the update it translates once more (a minute or two). Rebuild the client pack so your players get the new launcher, and tell us on Discord whether it's gone.
+
 # AFK Realm 1.3.94
 
 - **New: Database → Quick tweaks.** Small, tested changes with one click, each with a description and a Reset button that brings back the original values: just one [SERVER] in announcements, your own greeting after login, and bigger item stacks (potions, food, reagents, cloth, herbs, ore …). Tell us on Discord which little things you'd like added!

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.95
+
+- **HD pack flicker on Lumenveil and LuxVelum (red, green, blue, magenta when the camera turns).** The newer Ultra-HD pack keeps `.bls` shaders in both `patch-ZXA.MPQ` and `patch-ZXE-HD.MPQ`. The shader translator gave each shader a Vulkan module only for the copy it took to be the load order's winner (alphabetical); when AFK64.exe loaded the other copy, its md5 had no module and the geometry flickered. The translator (`coa64-2026-12-09`) now also translates every other copy any archive holds, so the load order no longer matters; it translates again once on the next start. Shaders it refuses are now named in the log and reported like failures. `docs/2026-11-21-vulkan-shaders.md`. Reported by CRASH and Feles Noctis.
+
 ## 1.3.94
 
 - **Database → Quick tweaks:** a new tab with small, vetted changes to the server's data, each with a short description. Before a tweak changes a row, AFK Realm keeps the statement that puts it back (`afk_modules.tweak_undo`), so **Reset** restores the original exactly; active tweaks are applied again before every worldserver start, so updates do not undo them. The first three: one [SERVER] in announcements instead of two, the greeting after login (message of the day, or none), and bigger stacks for consumables, reagents and trade goods (20 to 1000). More can be added on request. (Idea: Feles Noctis.)
