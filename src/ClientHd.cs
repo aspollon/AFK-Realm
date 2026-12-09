@@ -24,6 +24,8 @@ namespace CoAInstaller
         {
             public bool World = true, Orcs = false, Shaders = true, Cursor = false, Blood = false, Effects = true, Sounds = true;
             public bool Lux = true, Addons = true;
+            // The pack's .bls shaders flicker under AFK64.exe's Vulkan device on Lumenveil and LuxVelum (Feles, 9 Dec).
+            public bool PackShaders = false;
             public string Pack = "";
             // Visuals.txt: -1 = follow the LuxVelum switch, else 0 none, 1 Lumenveil, 2 LuxVelum.
             public int Visuals = -1;
@@ -207,35 +209,54 @@ namespace CoAInstaller
             return pack;
         }
 
-        /// <summary>
-        /// The fallback when ClientShaders could not translate the pack's shaders (patch-ZZA, shaders\...): without
-        /// Vulkan modules, AFK64.exe draws the ground and buildings flickering red, green and blue or black. They leave
-        /// the archive; its fonts stay. Reinstalling the pack (switch off and on) brings them back. Null when there were none.
-        /// </summary>
-        static string StripPackShaders(string archive)
+        // The pack's archives that hold .bls shaders (shaders\...): patch-ZZA, and since the newer pack patch-ZZE too.
+        static readonly string[] ShaderArchives = { "patch-ZXA.MPQ", "patch-ZXE-HD.MPQ" };
+
+        static List<string> PackShaderNames(MpqArchive mpq)
         {
-            if (!File.Exists(archive)) return null;
-            var keep = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+            return mpq.Names().Where(n => n.StartsWith("shaders\\", StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        /// <summary>
+        /// Leaves the pack's .bls shaders out of its archives, in place: AFK64.exe draws the ground and buildings
+        /// flickering red, green and blue with them on Lumenveil and LuxVelum. Fonts, textures and models stay. Null when
+        /// there were none left.
+        /// </summary>
+        static string StripPackShaders(string client)
+        {
             int dropped = 0;
-            try
+            foreach (string name in ShaderArchives)
             {
-                using (var mpq = new MpqArchive(archive))
-                    foreach (string name in mpq.Names())
-                    {
-                        if (name.StartsWith("shaders\\", StringComparison.OrdinalIgnoreCase)) { dropped++; continue; }
-                        if (name.StartsWith("(")) continue;
-                        byte[] bytes = mpq.Read(name);
-                        if (bytes == null) return L.F("{0}: a file could not be read, the pack's shaders stay ({1})", Path.GetFileName(archive), name);
-                        keep[name] = bytes;
-                    }
+                string archive = Find(Data(client), name);
+                if (archive == null) continue;
+                try
+                {
+                    List<string> names;
+                    using (var mpq = new MpqArchive(archive)) names = PackShaderNames(mpq).Where(mpq.Contains).ToList();
+                    if (names.Count > 0) dropped += MpqArchive.Hide(archive, names);
+                }
+                catch (Exception e) { return L.F("{0}: the pack's shaders stay ({1})", name, e.Message); }
             }
-            catch (Exception e) { return L.F("{0}: the pack's shaders stay ({1})", Path.GetFileName(archive), e.Message); }
-            if (dropped == 0) return null;
-            string tmp = archive + ".new";
-            MpqArchive.Write(tmp, keep);
-            File.Delete(archive);
-            File.Move(tmp, archive);
-            return L.F("{0}: the pack's {1} shaders left out (they flicker under AFK64.exe), its fonts kept", Path.GetFileName(archive), dropped);
+            return dropped == 0 ? null : L.F("HD pack: its {0} shaders left out (they flicker under Lumenveil and LuxVelum), textures and models kept", dropped);
+        }
+
+        /// <summary>Archives whose shaders an earlier install left out: copied again from the pack when they are wanted.</summary>
+        static string RestorePackShaders(string client, string packData, Action<string, long, long> report)
+        {
+            var done = new List<string>();
+            foreach (var a in Archives.Where(x => ShaderArchives.Contains(x[1], StringComparer.OrdinalIgnoreCase)))
+            {
+                string archive = Find(Data(client), a[1]);
+                if (archive == null) continue;
+                bool stripped;
+                try { using (var mpq = new MpqArchive(archive)) stripped = PackShaderNames(mpq).Any(n => !mpq.Contains(n)); }
+                catch { continue; }
+                string source = Find(packData, a[0]);
+                if (!stripped || source == null) continue;
+                Copy(source, archive, report);
+                done.Add(a[1]);
+            }
+            return done.Count == 0 ? null : L.F("HD pack shaders back in {0}", string.Join(", ", done));
         }
 
         static string Data(string client) { return Path.Combine(client, "Data"); }
@@ -334,14 +355,21 @@ namespace CoAInstaller
             // LuxVelum, when switched on, needs the same exe as its host; a failed download only leaves a note.
             try { string exe = ClientVoices.EnsureNewestExe(client, report, CoaClientExe.Afk); if (exe != null) done.Add(exe); }
             catch (Exception e) { if (o.Lux) done.Add(L.F("The newest AFK64.exe could not be fetched ({0}); LuxVelum waits for it.", e.Message)); }
-            // AFK64.exe needs Vulkan modules for the pack's shaders; when they could not be translated, the pack's
-            // shaders leave patch-ZXA instead (they would flicker), and the next install tries again.
+            // Off by default: the pack's shaders flicker under AFK64.exe even translated. On, they need Vulkan modules;
+            // when those could not be made, the shaders leave again and the next install tries again.
+            if (o.PackShaders)
+            {
+                string back = RestorePackShaders(client, packData, report);
+                if (back != null) done.Add(back);
+            }
+            string stripped = o.PackShaders ? null : StripPackShaders(client);
+            if (stripped != null) done.Add(stripped);
             string translated = ClientShaders.Ensure(client, report);
             if (translated != null) done.Add(translated);
-            if (ClientShaders.Missing(client))
+            if (o.PackShaders && ClientShaders.Missing(client))
             {
-                string stripped = StripPackShaders(Path.Combine(Data(client), "patch-ZXA.MPQ"));
-                if (stripped != null) done.Add(stripped);
+                string fallback = StripPackShaders(client);
+                if (fallback != null) done.Add(fallback);
             }
             done.AddRange(InstallLux(client, pack, o, report));
             int visuals = o.Visuals >= ClientVisuals.Stock ? o.Visuals

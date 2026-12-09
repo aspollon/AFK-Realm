@@ -27,7 +27,7 @@ namespace CoAInstaller.Web
             {
                 client, ready = client != null, state, warnings, page = ClientHd.PackPage,
                 pack = found ?? (zips != null ? zips[0] : o.Pack ?? ""), packFound = found != null || zips != null, installed = s.Installed,
-                o.World, o.Orcs, o.Shaders, o.Cursor, o.Blood, o.Effects, o.Sounds, o.Lux, o.Addons,
+                o.World, o.Orcs, o.Shaders, o.Cursor, o.Blood, o.Effects, o.Sounds, o.Lux, o.Addons, packShaders = o.PackShaders,
                 visuals = client != null ? ClientVisuals.Read(client) : ClientVisuals.Lumenveil
             };
         }
@@ -37,7 +37,7 @@ namespace CoAInstaller.Web
             var o = ClientHd.Load();
             o.World = a.Bool("world", o.World); o.Orcs = a.Bool("orcs", o.Orcs); o.Shaders = a.Bool("shaders", o.Shaders);
             o.Cursor = a.Bool("cursor", o.Cursor); o.Blood = a.Bool("blood", o.Blood); o.Effects = a.Bool("effects", o.Effects);
-            o.Sounds = a.Bool("sounds", o.Sounds); o.Lux = a.Bool("lux", o.Lux); o.Addons = a.Bool("addons", o.Addons);
+            o.Sounds = a.Bool("sounds", o.Sounds); o.PackShaders = a.Bool("packShaders", o.PackShaders); o.Lux = a.Bool("lux", o.Lux); o.Addons = a.Bool("addons", o.Addons);
             o.Pack = (a.Str("pack") ?? o.Pack ?? "").Trim();
             o.Visuals = a.Int("visuals", -1);
             if (o.Visuals >= ClientVisuals.Stock && o.Visuals <= ClientVisuals.AzerothRemastered) o.Lux = o.Visuals == ClientVisuals.LuxVelum;

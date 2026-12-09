@@ -285,6 +285,63 @@ namespace CoAInstaller
 
         public void Dispose() { stream.Dispose(); }
 
+        /// <summary>Marks the named files deleted in the archive's hash table, in place: the game and the shader
+        /// translator then find them nowhere, and nothing else moves. Copying the archive again brings them back.</summary>
+        public static int Hide(string path, ICollection<string> names)
+        {
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.ReadWrite))
+            {
+                var r = new BinaryReader(fs);
+                long start = -1;
+                for (long at = 0; at + 32 <= fs.Length && at < 0x10000000; at += 0x200)
+                {
+                    fs.Position = at;
+                    if (r.ReadUInt32() == 0x1A51504D) { start = at; break; }
+                }
+                if (start < 0) throw new InvalidDataException(L.F("{0} is not an MPQ archive.", System.IO.Path.GetFileName(path)));
+                uint headerSize = r.ReadUInt32();
+                r.ReadUInt32();
+                ushort format = r.ReadUInt16();
+                r.ReadUInt16();
+                long hashPos = r.ReadUInt32();
+                r.ReadUInt32();
+                uint hashCount = r.ReadUInt32();
+                if (format >= 1 && headerSize >= 44) { r.ReadInt64(); hashPos |= (long)r.ReadUInt16() << 32; }
+                if (hashCount == 0 || (hashCount & (hashCount - 1)) != 0) return 0;
+
+                uint key = MpqCrypt.Hash("(hash table)", MpqCrypt.FileKey);
+                fs.Position = start + hashPos;
+                var bytes = r.ReadBytes((int)(hashCount * 16));
+                var table = new uint[hashCount * 4];
+                Buffer.BlockCopy(bytes, 0, table, 0, bytes.Length);
+                MpqCrypt.Decrypt(table, key);
+                int hidden = 0;
+                foreach (string name in names)
+                {
+                    uint a = MpqCrypt.Hash(name, MpqCrypt.HashA), b = MpqCrypt.Hash(name, MpqCrypt.HashB);
+                    uint first = MpqCrypt.Hash(name, MpqCrypt.TableOffset) & (hashCount - 1);
+                    for (uint i = first; ; i = (i + 1) & (hashCount - 1))
+                    {
+                        if (table[i * 4 + 3] == 0xFFFFFFFF) break;
+                        if (table[i * 4] == a && table[i * 4 + 1] == b && table[i * 4 + 3] != 0xFFFFFFFE)
+                        {
+                            // a deleted entry keeps the probe chain going, unlike an empty one
+                            table[i * 4] = table[i * 4 + 1] = table[i * 4 + 2] = 0xFFFFFFFF;
+                            table[i * 4 + 3] = 0xFFFFFFFE;
+                            hidden++;
+                        }
+                        if (((i + 1) & (hashCount - 1)) == first) break;
+                    }
+                }
+                if (hidden == 0) return 0;
+                MpqCrypt.Encrypt(table, key);
+                Buffer.BlockCopy(table, 0, bytes, 0, bytes.Length);
+                fs.Position = start + hashPos;
+                fs.Write(bytes, 0, bytes.Length);
+                return hidden;
+            }
+        }
+
         /// <summary>A file as the archive holds it, compressed the way the game's own archives are: in sectors of 4096
         /// bytes (the sector size the writers put in the header), each one zlib-compressed where that makes it smaller,
         /// behind a table of where each sector begins. A file that would not get smaller is stored whole. Stored whole,

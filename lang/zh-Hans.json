@@ -2565,7 +2565,10 @@
     "Announcements (.announce, AFK's restart warnings) show [SERVER] twice: the core adds its own [SERVER] and the game client adds another. This removes the core's one.": "公告（.announce、AFK 的重启警告）会显示两次 [SERVER]：核心加了自己的 [SERVER]，游戏客户端又加了一个。此项去掉核心加的那个。",
     "The message players see in the chat right after logging in (the message of the day). Leave the box empty for no greeting; a line break is written as @.": "玩家登录后立即在聊天中看到的消息（每日消息）。留空则不显示欢迎语；换行写作 @。",
     "Potions, elixirs, food, drink, bandages and other consumables, reagents and trade goods (cloth, herbs, ore, leather and so on) stack up to this number. Items that do not stack stay as they are. Players see the new size once their game cache is cleared (the AFK Client does that after an update).": "药水、药剂、食物、饮料、绷带等消耗品，以及材料和商品（布料、草药、矿石、皮革等）可堆叠到此数量。不可堆叠的物品保持不变。玩家清空游戏缓存后才能看到新的堆叠数（AFK Client 会在更新后清空）。",
-    "CoA Custom {0} got new or fixed files since your download — click to update": "CoA Custom {0} 自你下载后有新的或修复的文件 — 点击更新"
+    "CoA Custom {0} got new or fixed files since your download — click to update": "CoA Custom {0} 自你下载后有新的或修复的文件 — 点击更新",
+    "Keep the pack's own shaders (they make the ground flicker red, green and blue with Lumenveil and LuxVelum; off leaves them out, textures and models stay)": "保留材质包自带的着色器（在 Lumenveil 和 LuxVelum 下会让地面闪烁红绿蓝；关闭则移除它们，纹理和模型保留）",
+    "HD pack: its {0} shaders left out (they flicker under Lumenveil and LuxVelum), textures and models kept": "HD 材质包：已移除其 {0} 个着色器（在 Lumenveil 和 LuxVelum 下会闪烁），纹理和模型保留",
+    "HD pack shaders back in {0}": "HD 材质包着色器已恢复到 {0}"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} 是误存的：它只是把模块的补丁又撤掉了。它已被搁置，不再参与构建。"
 }

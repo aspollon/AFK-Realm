@@ -2845,7 +2845,10 @@
     "Announcements (.announce, AFK's restart warnings) show [SERVER] twice: the core adds its own [SERVER] and the game client adds another. This removes the core's one.": "",
     "The message players see in the chat right after logging in (the message of the day). Leave the box empty for no greeting; a line break is written as @.": "",
     "Potions, elixirs, food, drink, bandages and other consumables, reagents and trade goods (cloth, herbs, ore, leather and so on) stack up to this number. Items that do not stack stay as they are. Players see the new size once their game cache is cleared (the AFK Client does that after an update).": "",
-    "CoA Custom {0} got new or fixed files since your download — click to update": ""
+    "CoA Custom {0} got new or fixed files since your download — click to update": "",
+    "Keep the pack's own shaders (they make the ground flicker red, green and blue with Lumenveil and LuxVelum; off leaves them out, textures and models stay)": "",
+    "HD pack: its {0} shaders left out (they flicker under Lumenveil and LuxVelum), textures and models kept": "",
+    "HD pack shaders back in {0}": ""
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "",
   "{0}: the pack's shaders stay ({1})": "",

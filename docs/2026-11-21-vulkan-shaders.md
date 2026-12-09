@@ -71,3 +71,11 @@ from every archive and profile (folded by md5 as before; the device looks module
 records are now printed with their names and give exit code 1, so AFK reports them. Unverified against the pack
 itself (Google Drive is out of reach here); confirm with a player who saw the flicker. Port back to CoA64
 `Tools/VulkanShaders`.
+
+## 2026-12-09 (later): the pack's shaders leave by default
+
+The every-copy translator found nothing missing on Feles' host, and on his client the flicker stayed until
+`patch-ZXA.MPQ` and `patch-ZXE-HD.MPQ` were switched off. So the pack's `.bls` shaders draw wrongly through the
+device even with modules; the cause inside the translation is still open. AFK 1.3.96 hides `shaders\...` in both
+archives (deleted hash entries, nothing moved) unless the HD option `PackShaders` is on; turning it on copies the two
+archives from the pack again.

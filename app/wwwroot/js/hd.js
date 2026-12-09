@@ -11,6 +11,7 @@ export async function hdDialog(folder) {
   const world = toggle(T('HD world: buildings, objects and terrain (about 8.5 GB)'), v.world);
   const orcs = toggle(T('Upright orcs (male orc model)'), v.orcs);
   const shaders = toggle(T('Better shaders and fonts'), v.shaders);
+  const packShaders = toggle(T('Keep the pack\'s own shaders (they make the ground flicker red, green and blue with Lumenveil and LuxVelum; off leaves them out, textures and models stay)'), v.packShaders);
   const effects = toggle(T('Better spell effects'), v.effects);
   const sounds = toggle(T('Better sounds and music'), v.sounds);
   const blood = toggle(T('More blood when hitting'), v.blood);
@@ -33,7 +34,7 @@ export async function hdDialog(folder) {
   show(v);
 
   const values = () => ({
-    folder, pack: pack.value.trim(), world: world.checked, orcs: orcs.checked, shaders: shaders.checked,
+    folder, pack: pack.value.trim(), world: world.checked, orcs: orcs.checked, shaders: shaders.checked, packShaders: packShaders.checked,
     effects: effects.checked, sounds: sounds.checked, blood: blood.checked, cursor: cursor.checked,
     visuals: Number(visuals.value), addons: addons.checked
   });
@@ -65,7 +66,7 @@ export async function hdDialog(folder) {
     h('p', {}, h('a', { href: v.page, target: '_blank', rel: 'noopener' }, T('Open the download page of the HD pack'))),
     h('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', margin: '6px 0' } },
       h('span.small', {}, T('Pack folder')), pack, meta.remote ? null : secondary(T('Browse …'), browse)),
-    world, orcs, shaders, effects, sounds, blood, cursor, h('div', { style: { height: '8px' } }), visualsRow, addons,
+    world, orcs, shaders, packShaders, effects, sounds, blood, cursor, h('div', { style: { height: '8px' } }), visualsRow, addons,
     h('p.small.muted', {}, T('ReShade (the pack\'s screen filter) is optional and not installed here. Races without their own dance song get the song of the race they come from; /dancemusic test plays yours.')),
     warnings, state);
   const installBtn = primary(T('Install / apply'), install);

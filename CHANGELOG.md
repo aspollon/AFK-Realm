@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.96
+
+- **HD pack: its own shaders are left out by default.** Feles Noctis confirmed that the red, green and blue flicker on Lumenveil and LuxVelum goes away without the pack's `.bls` shaders, which sit in `patch-ZXA.MPQ` and, in the newer pack, `patch-ZXE-HD.MPQ`; they flicker even with every version translated (1.3.95 found nothing missing). "Install / apply" now marks them deleted in both archives' hash tables, in place (`MpqArchive.Hide`): the game uses its stock shaders, fonts, textures and models stay. A new switch "Keep the pack's own shaders" (off) brings them back by copying the two archives from the pack again. Why the pack's shaders draw wrongly through AFK64.exe's Vulkan device is not found yet.
+
 ## 1.3.95
 
 - **HD pack flicker on Lumenveil and LuxVelum (red, green, blue, magenta when the camera turns).** The newer Ultra-HD pack keeps `.bls` shaders in both `patch-ZXA.MPQ` and `patch-ZXE-HD.MPQ`. The shader translator gave each shader a Vulkan module only for the copy it took to be the load order's winner (alphabetical); when AFK64.exe loaded the other copy, its md5 had no module and the geometry flickered. The translator (`coa64-2026-12-09`) now also translates every other copy any archive holds, so the load order no longer matters; it translates again once on the next start. Shaders it refuses are now named in the log and reported like failures. `docs/2026-11-21-vulkan-shaders.md`. Reported by CRASH and Feles Noctis.

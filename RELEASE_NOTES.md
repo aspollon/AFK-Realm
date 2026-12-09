@@ -1,3 +1,7 @@
+# AFK Realm 1.3.96
+
+- **HD pack flicker fixed for real:** the pack's own shaders caused it, so AFK now leaves them out (textures, models and fonts stay). Server owners: Game client → HD pack → **Install / apply** once, then build the player pack again; players get two updated HD files through the launcher. If you want the shaders back anyway, there's a switch for it.
+
 # AFK Realm 1.3.95
 
 - **HD pack flickering in colours with Lumenveil or LuxVelum?** Hopefully fixed: AFK now translates every version of the HD pack's shaders, not just one. On the first game start after the update it translates once more (a minute or two). Rebuild the client pack so your players get the new launcher, and tell us on Discord whether it's gone.
