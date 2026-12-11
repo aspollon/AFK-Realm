@@ -1,3 +1,7 @@
+# AFK Realm 1.3.98
+
+- **Map data fails with "The CoA DBC tables could not be extracted" and "[WinError 6] The handle is invalid"?** Fixed. Afterwards the worldserver stopped at start with "Failed to find map files for starting areas". Update AFK Realm, then run **Create map data** again.
+
 # AFK Realm 1.3.97
 
 - **Repair graphics now also removes the flickering HD pack shaders.** Server owners: Game client → **Repair graphics**, then build the player pack again. Players get the fixed HD files through the launcher.

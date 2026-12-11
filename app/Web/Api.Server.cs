@@ -306,10 +306,13 @@ namespace CoAInstaller.Web
                     {
                         st(title);
                         note("== " + title);
+                        // stdin redirected too: without a handle Python's own subprocess calls fail with
+                        // "[WinError 6] The handle is invalid" (the CoA DBC tables, so no map data at all).
                         var psi = new ProcessStartInfo(program, arguments)
-                        { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = dir, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8 };
+                        { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = dir, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8 };
                         using (var p = Process.Start(psi))
                         {
+                            p.StandardInput.Close();
                             p.OutputDataReceived += (s, e) => { if (e.Data != null) note(e.Data); };
                             p.ErrorDataReceived += (s, e) => { if (e.Data != null) note(e.Data); };
                             p.BeginOutputReadLine(); p.BeginErrorReadLine();

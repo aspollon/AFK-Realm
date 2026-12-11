@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.98
+
+- **Map data on Windows: the CoA DBC step no longer fails with "[WinError 6] The handle is invalid".** The tools AFK runs for map data now get a standard input too; without one, Python's own subprocess calls in the core's client_dbc.py failed, the run stopped and the server had no map data ("Failed to find map files for starting areas").
+
 ## 1.3.97
 
 - **Repair graphics leaves the HD pack's own shaders out too** (unless "Keep the pack's own shaders" is on), so a pack installed before 1.3.96 stops flickering with one click; the confirmation says so.
