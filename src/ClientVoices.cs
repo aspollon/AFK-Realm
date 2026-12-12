@@ -155,7 +155,11 @@ namespace CoAInstaller
                 // every part of it stays idle when unused. Install it as AFK64.exe also next to an older CoA64.exe:
                 // the launcher starts AFK64.exe whenever it is there. A player's Visuals.txt choice is kept.
                 string host = PluginHost(client);
-                if (host == null || !SameExe(client, pluginZip, CoaClientExe.Afk)) done.Add(InstallExe(client, pluginZip, CoaClientExe.Afk));
+                if (host == null || !SameExe(client, pluginZip, CoaClientExe.Afk))
+                    done.Add(InstallExe(client, pluginZip, CoaClientExe.Afk));
+                else
+                    using (var zip = ZipFile.OpenRead(pluginZip)) // the prefetch list travels independently of the exe
+                        InstallRetailData(client, zip);
                 WriteExeMarker(client, plugin.Tag);
 
                 if (o.Companion)
@@ -359,6 +363,31 @@ namespace CoAInstaller
             return n;
         }
 
+        /// <summary>The housing prefetch list and the full retail race map that travel with the exe.</summary>
+        static int InstallRetailData(string client, ZipArchive zip)
+        {
+            var files = new[]
+            {
+                ("CoA64/RetailPrefetch.txt", "RetailPrefetch.txt"),
+                ("CoA64/Data/Retail/RetailRaces.csv", Path.Combine("Data", "Retail", "RetailRaces.csv"))
+            };
+            int n = 0;
+            foreach (var (entryName, relative) in files)
+            {
+                var e = zip.Entries.FirstOrDefault(x => x.FullName.Replace('\\', '/').Equals(entryName, StringComparison.OrdinalIgnoreCase));
+                if (e == null) continue;
+                string target = Path.Combine(client, relative);
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                try { CoaUninstall.Capture(target); } catch { }
+                string tmp = target + ".new";
+                e.ExtractToFile(tmp, true);
+                if (File.Exists(target)) File.Delete(target);
+                File.Move(tmp, target);
+                n++;
+            }
+            return n;
+        }
+
         static int ReadFull(Stream s, byte[] buffer)
         {
             int n = 0, got;
@@ -378,7 +407,11 @@ namespace CoAInstaller
                 string pluginZip = Fetch(plugin, plugin.Assets[0], downloads, report);
                 try
                 {
-                    string done = SameExe(client, pluginZip, targetName) ? null : InstallExe(client, pluginZip, targetName);
+                    bool sameExe = SameExe(client, pluginZip, targetName);
+                    string done = sameExe ? null : InstallExe(client, pluginZip, targetName);
+                    if (sameExe)
+                        using (var zip = ZipFile.OpenRead(pluginZip)) // the prefetch list travels independently of the exe
+                            InstallRetailData(client, zip);
                     if (targetName == CoaClientExe.Afk) WriteExeMarker(client, plugin.Tag);
                     string data = ClientAzerothRemastered.Ensure(client, ClientVisuals.Read(client) == ClientVisuals.AzerothRemastered, report);
                     if (data != null) done = done == null ? data : done + "\n" + data;
@@ -446,6 +479,7 @@ namespace CoAInstaller
                 if (!File.Exists(visuals)) File.WriteAllText(visuals, VisualsDefault);
                 InstallShaders(client, zip);
                 InstallGraphicsData(client, zip);
+                InstallRetailData(client, zip);
                 // The CoA Custom package's CoAVolFog.ini has Overlay=0; keep Ctrl+F7 and the other keys working.
                 if (ClientVisuals.Read(client) == ClientVisuals.Lumenveil) ClientVisuals.EnableOverlay(client);
                 string line = L.F("{0} that loads plugins (yours is kept as {0}.afk-backup)", targetName);
