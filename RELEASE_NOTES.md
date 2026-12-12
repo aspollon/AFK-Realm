@@ -1,6 +1,6 @@
 # AFK Realm 1.3.99
 
-- **Housing assets and missing retail decor:** the CoA64 release now carries `RetailPrefetch.txt`, and AFK Realm copies it plus the full `RetailRaces.csv` into the game folder even when the exe is already current. The exe caches the housing models in the background on first start. Also fixed in that CoA64 build: a missing LOD skin no longer turns decor into an error cube, and a failed CDN fetch no longer hides an asset for 12 hours.
+- **Housing assets and missing retail decor:** the CoA64 release now carries `RetailPrefetch.txt`, and AFK Realm copies it plus the client's `RetailRaces.csv` into the game folder even when the exe is already current. The exe caches the housing models in the background on first start. Also fixed in that CoA64 build: a missing LOD skin no longer turns decor into an error cube, and a failed CDN fetch no longer hides an asset for 12 hours.
 
 # AFK Realm 1.3.98
 

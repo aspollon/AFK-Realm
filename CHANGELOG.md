@@ -2,7 +2,7 @@
 
 ## 1.3.99
 
-- **Housing and other retail assets:** the CoA64 release now carries `RetailPrefetch.txt`; AFK Realm installs it and the full 28-row `RetailRaces.csv` into the game folder even when `AFK64.exe` is already current. The exe caches the listed housing models, textures and WMO groups in the background on first start (`Logs\RetailPrefetch.log`). The same CoA64 build accepts models with a missing lower-detail skin instead of replacing them with an error cube, retries CDN misses after ten minutes instead of twelve hours, and keeps a downloaded file usable when the cache write fails.
+- **Housing and other retail assets:** the CoA64 release now carries `RetailPrefetch.txt`; AFK Realm installs it and the client's `RetailRaces.csv` into the game folder even when `AFK64.exe` is already current. The exe caches the listed housing models, textures and WMO groups in the background on first start (`Logs\RetailPrefetch.log`). The same CoA64 build accepts models with a missing lower-detail skin instead of replacing them with an error cube, retries CDN misses after ten minutes instead of twelve hours, and keeps a downloaded file usable when the cache write fails.
 
 ## 1.3.98
 
