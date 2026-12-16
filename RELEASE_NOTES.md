@@ -1,3 +1,7 @@
+# AFK Realm 1.3.101
+
+- **Race icons too big, Hide Races not working, subclass races missing in the character creation?** Fixed: an old race selector could get back into the client patch. Update AFK Realm, then build the player pack again.
+
 # AFK Realm 1.3.100
 
 - **Players' game cache is now cleared after server updates**, so new item, creature and quest values show up without deleting the `Cache` folder by hand. Update AFK Realm, then build the player pack again so your players get the new launcher.

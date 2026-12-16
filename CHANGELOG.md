@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.101
+
+- **The race choice of CoA Custom stays intact.** When `CustomRaces.UseCoAUI` was missing or reset on a server, the client patch (`patch-ZZZZZZZZ.MPQ`) carried mod-custom-races' old `CustomRaces.lua` selector again. It laid the race buttons out a second time over CoA Custom's own choice: bigger icons that moved when switching, Hide Races without effect and the Subclass Races group (The Twins, Two-Headed Ogre) gone. The client patch now leaves `CustomRaces.lua` and its GlueXML.toc line out whenever the client has CoA Custom's race choice, whatever the setting says.
+
 ## 1.3.100
 
 - **AFK Client clears the game's `Cache` after a server update.** It did so only when it downloaded game files; a core or module update changes items, creatures and quests on the server without changing any file in the game folder, so players kept the old values. The public manifest now carries `serverRevision` (a hash of `Dependencies\revisions.txt`); the AFK Client clears the Cache when it changes and also when the client package was built again. A Cache that cannot be deleted (a locked file) is tried again on the next start. (Reported on Discord.)

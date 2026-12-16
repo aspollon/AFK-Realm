@@ -374,6 +374,28 @@ namespace CoAInstaller
         }
 
         /// <summary>The newest copy of a file of the client: from the archive the game reads last.</summary>
+        /// <summary>
+        /// CoA Custom's own race choice (Hide Races, the Subclass Races group) is in the client: the old CustomRaces.lua
+        /// selector of mod-custom-races would lay the race buttons out a second time over it, bigger, ignoring the hidden
+        /// races and dropping the subclass group. It is left out whatever CustomRaces.UseCoAUI says, so a reset or missing
+        /// setting cannot bring it back.
+        /// </summary>
+        static void DropOldRaceSelector(string client, SortedDictionary<string, byte[]> files, List<string> notes)
+        {
+            string key = files.Keys.FirstOrDefault(k => k.Replace('/', '\\').EndsWith("GlueXML\\CustomRaces.lua", StringComparison.OrdinalIgnoreCase));
+            if (key == null || string.IsNullOrEmpty(client)) return;
+            string src;
+            byte[] ui = FromClient(client, @"Interface\GlueXML\CharacterCreate.lua", out src);
+            if (ui == null || !Encoding.UTF8.GetString(ui).Contains("CharacterCreate_LayoutRaceButtons")) return;
+            files.Remove(key);
+            foreach (string toc in files.Keys.Where(k => k.EndsWith("GlueXML.toc", StringComparison.OrdinalIgnoreCase)).ToList())
+            {
+                var lines = Encoding.UTF8.GetString(files[toc]).Split('\n').Where(l => !l.Trim().Equals("CustomRaces.lua", StringComparison.OrdinalIgnoreCase));
+                files[toc] = Encoding.UTF8.GetBytes(string.Join("\n", lines));
+            }
+            if (notes != null) notes.Add("CustomRaces.lua left out: CoA Custom's own race choice is in this client");
+        }
+
         internal static byte[] FromClient(string client, string name, out string source)
         {
             foreach (var path in Enumerable.Reverse(ClientArchives(client)))
@@ -490,6 +512,7 @@ namespace CoAInstaller
             SortSections(files);
             TextureFill.Apply(inst, client, files, load, notes);
             FillHeights(files, client, plan, load);
+            DropOldRaceSelector(client, files, notes);
             if (files.Count > 0) files[StampName] = Encoding.UTF8.GetBytes(Stamp(files) + string.Concat(plan.Imports.Select(w => "race " + w.Race + " " + w.Pack.Key + "\r\n")));
             return files;
         }
