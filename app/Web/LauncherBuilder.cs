@@ -308,12 +308,26 @@ namespace CoAInstaller.Web
                 realmAddress = m.RealmAddress,
                 version = m.Version,
                 builtAt = m.BuiltAt,
+                serverRevision = ServerRevision(inst),
                 files = m.Files.Select(Public).ToArray(),
                 optional = (m.Optional ?? new List<FileEntry>()).Select(Public).ToArray()
             };
             ctx.Response.ContentType = "application/json; charset=utf-8";
             ctx.Response.Headers["Cache-Control"] = "no-store";
             await ctx.Response.WriteAsync(JsonSerializer.Serialize(publicManifest, Json));
+        }
+
+        // Core and module revisions as the engine recorded them: a new value tells the AFK Client to clear the game's Cache.
+        static string ServerRevision(Install inst)
+        {
+            try
+            {
+                string file = Path.Combine(inst.Root, "Dependencies", "revisions.txt");
+                if (!File.Exists(file)) return "";
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                    return Convert.ToHexString(sha.ComputeHash(File.ReadAllBytes(file))).Substring(0, 16).ToLowerInvariant();
+            }
+            catch { return ""; }
         }
 
         static object Public(FileEntry f)

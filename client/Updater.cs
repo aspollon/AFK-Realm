@@ -147,16 +147,24 @@ internal static class Updater
             catch { }
         }
 
-        // New game data or a new exe: the game's Cache keeps old item, creature and quest values, so it goes.
-        if (result.Downloaded > 0 || result.Removed > 0)
+        // The game's Cache keeps old item, creature and quest values: it goes with new game data, a new client
+        // package or a server update, which changes those values without changing any file here.
+        bool serverChanged = state != null && !string.IsNullOrEmpty(manifest.ServerRevision) &&
+            !string.Equals(state.ServerRevision, manifest.ServerRevision, StringComparison.OrdinalIgnoreCase);
+        bool newPackage = state != null && !string.IsNullOrEmpty(state.LastManifest) &&
+            !string.Equals(state.LastManifest, manifest.Version, StringComparison.Ordinal);
+        if (result.Downloaded > 0 || result.Removed > 0 || serverChanged || newPackage)
         {
+            string cache = Path.Combine(gameFolder, "Cache");
             try
             {
-                string cache = Path.Combine(gameFolder, "Cache");
                 if (Directory.Exists(cache)) { Directory.Delete(cache, true); result.CacheCleared = true; }
             }
             catch { }
+            // A cache that could not go (a file still locked) is tried again on the next start.
+            if (state != null && !Directory.Exists(cache)) state.ServerRevision = manifest.ServerRevision ?? "";
         }
+        else if (state != null && string.IsNullOrEmpty(state.ServerRevision)) state.ServerRevision = manifest.ServerRevision ?? "";
 
         if (state != null) HdSwitches.Apply(gameFolder, state);
         // The CoA package's CoAVolFog.ini has Overlay=0; on a Lumenveil client that switches the in-game settings

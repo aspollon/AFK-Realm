@@ -228,7 +228,7 @@ internal sealed class MainForm : Form
             _state.Save();
             _progress = 100;
             SetStatus(result.Downloaded == 0
-                ? "Everything is up to date."
+                ? (result.CacheCleared ? "Everything is up to date, game cache cleared for the server update." : "Everything is up to date.")
                 : "Client updated: " + result.Downloaded + " files, " + FormatBytes(result.Bytes) +
                   (result.Removed > 0 ? ", " + result.Removed + " old files removed" : "") +
                   (result.CacheCleared ? ", game cache cleared" : "") + ".", "ok");

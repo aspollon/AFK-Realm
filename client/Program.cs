@@ -53,6 +53,8 @@ internal sealed class Manifest
     public string RealmAddress { get; set; } = "";
     public string Version { get; set; } = "";
     public string BuiltAt { get; set; } = "";
+    // Changes with every core or module update of the server (AFK Realm 1.3.100+); empty from older servers.
+    public string ServerRevision { get; set; } = "";
     public List<ManifestFile> Files { get; set; } = new();
     // The HD pack and LuxVelum: downloaded only for the player's switches (HdSwitches).
     public List<ManifestFile> Optional { get; set; } = new();
@@ -73,6 +75,8 @@ internal sealed class LocalState
     public string GameFolder { get; set; } = "";
     public string AccountName { get; set; } = "";
     public string LastManifest { get; set; } = "";
+    // The server revision whose game cache is gone already; a new one clears it again.
+    public string ServerRevision { get; set; } = "";
     public List<string> ManagedFiles { get; set; } = new();
     // Opt-in switches for the HD pack the server ships: its archives and LuxVelum (off until the player wants them).
     public bool HdOn { get; set; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.100
+
+- **AFK Client clears the game's `Cache` after a server update.** It did so only when it downloaded game files; a core or module update changes items, creatures and quests on the server without changing any file in the game folder, so players kept the old values. The public manifest now carries `serverRevision` (a hash of `Dependencies\revisions.txt`); the AFK Client clears the Cache when it changes and also when the client package was built again. A Cache that cannot be deleted (a locked file) is tried again on the next start. (Reported on Discord.)
+
 ## 1.3.99
 
 - **Housing and other retail assets:** the CoA64 release now carries `RetailPrefetch.txt`; AFK Realm installs it and the client's `RetailRaces.csv` into the game folder even when `AFK64.exe` is already current. The exe caches the listed housing models, textures and WMO groups in the background on first start (`Logs\RetailPrefetch.log`). The same CoA64 build accepts models with a missing lower-detail skin instead of replacing them with an error cube, retries CDN misses after ten minutes instead of twelve hours, and keeps a downloaded file usable when the cache write fails.
