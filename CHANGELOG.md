@@ -4,6 +4,7 @@
 
 - Hearthbound UI also brings its loading screens: 60 hand-painted camp scenes, picked at random per continent. They come and go with the Hearthbound switch like the rest of it.
 - Ollama chat setup: *Check the connection* also works for online services in the OpenAI or Anthropic format (Google AI Studio, OpenRouter, ...). It used to ask every address for Ollama's model list and reported 404.
+- Ollama chat setup: *Fallback model*, asked when the model is overloaded (needs mod-ollama-chat-coa with OllamaChat.FallbackModel).
 
 ## 1.3.103
 
