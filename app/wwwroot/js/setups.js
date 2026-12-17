@@ -381,17 +381,24 @@ export function ollamaSetup() {
     build(p) {
       p.tab(T('Connection'));
       const con = p.card(T('Language model'), T('Ollama runs the language model on your own PC. Install it from ollama.com, load a model once (for example: ollama pull qwen3:8b) and enter its name here. An online service that speaks the OpenAI or Anthropic format works as well.'), 'server');
-      p.choice(con, O + 'Provider', T('Service'), ['ollama', 'openai', 'anthropic'], [T('Ollama'), T('OpenAI format'), T('Anthropic')]);
+      const prov = p.choice(con, O + 'Provider', T('Service'), ['ollama', 'openai', 'anthropic'], [T('Ollama'), T('OpenAI format'), T('Anthropic')]);
       const url = p.text(con, O + 'Url', T('Address'), T('Ollama on this PC: http://localhost:11434/api/generate'));
       const model = p.text(con, O + 'Model', T('Model'), T('8 billion parameters (qwen3:8b, llama3.1:8b) is the least for good roleplay; 4b models need less graphics memory but speak plainer.'));
-      p.text(con, O + 'ApiKey', T('API key'), T('Only for an online service; Ollama on your PC needs none.'));
+      const key = p.text(con, O + 'ApiKey', T('API key'), T('Only for an online service; Ollama on your PC needs none.'));
       const result = h('div.small', { style: { margin: '4px 0 0 258px' } });
       con.add(h('div.row', { style: { marginLeft: '258px' } }, secondary(T('Check the connection'), async () => {
-        result.textContent = T('Asking Ollama …'); result.className = 'small muted';
+        const service = (prov && prov.get && prov.get()) || 'ollama';
+        const ollama = service === 'ollama';
+        result.textContent = ollama ? T('Asking Ollama …') : T('Asking the service …'); result.className = 'small muted';
         try {
-          const r = await post('/api/setups/ollama/check', { url: url.value });
-          if (!r.ok) { result.textContent = F('Ollama does not answer at this address: {0}', r.error); result.className = 'small bad'; return; }
+          const r = await post('/api/setups/ollama/check', { url: url.value, provider: service, key: key ? key.value : '' });
+          if (!r.ok) { result.textContent = F(ollama ? 'Ollama does not answer at this address: {0}' : 'The service does not answer at this address: {0}', r.error); result.className = 'small bad'; return; }
           const has = r.models.some(m => m === model.value || m === model.value + ':latest');
+          if (!ollama) {
+            result.textContent = T('The service answers.') + ' ' + (has ? T('The model entered is there.') : F('The service does not list the model "{0}": check its exact name.', model.value));
+            result.className = 'small ' + (has ? 'ok' : 'warn');
+            return;
+          }
           result.textContent = (r.models.length ? F('Ollama answers. Models: {0}.', r.models.join(', ')) : T('Ollama answers, but has no model yet.')) + ' ' +
             (has ? T('The model entered is there.') : F('The model "{0}" is not there: load it with ollama pull {0}.', model.value));
           result.className = 'small ' + (has ? 'ok' : 'warn');

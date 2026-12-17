@@ -65,6 +65,7 @@ export function segmented(options, value, onchange) {
   };
   draw();
   el.set = v => { value = v; draw(); };
+  el.get = () => value;
   return el;
 }
 

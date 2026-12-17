@@ -1,6 +1,7 @@
 # AFK Realm 1.3.104
 
 - **Hearthbound UI** comes with its own loading screens: 60 camp scenes, a different set for each continent. Like the rest of Hearthbound it is optional and switched on per player in the AFK Client.
+- **Ollama chat:** *Check the connection* now works for online services too (Google AI Studio, OpenRouter, Anthropic). Before, it always reported 404 for them.
 
 # AFK Realm 1.3.103
 

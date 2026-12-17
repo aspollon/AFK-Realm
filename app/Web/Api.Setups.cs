@@ -105,17 +105,39 @@ namespace CoAInstaller.Web
                 Uri u;
                 if (!Uri.TryCreate(url, UriKind.Absolute, out u) || (u.Scheme != "http" && u.Scheme != "https"))
                     throw new UserError(L.T("This is not a valid address."));
-                string tags = u.GetLeftPart(UriPartial.Authority) + "/api/tags";
+                string provider = (a.Str("provider") ?? "ollama").Trim().ToLowerInvariant();
+                string key = (a.Str("key") ?? "").Trim();
+                // Ollama lists its models at /api/tags; OpenAI-format services (Google AI Studio, OpenRouter, ...) and
+                // Anthropic at /models next to the chat address
+                string list = provider == "ollama" ? u.GetLeftPart(UriPartial.Authority) + "/api/tags"
+                    : provider == "anthropic" ? u.GetLeftPart(UriPartial.Authority) + "/v1/models"
+                    : System.Text.RegularExpressions.Regex.Replace(url.TrimEnd('/'), "/chat/completions$", "") + "/models";
                 try
                 {
                     using (var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(8) })
                     {
-                        string body = http.GetStringAsync(tags).GetAwaiter().GetResult();
+                        if (provider == "anthropic")
+                        {
+                            http.DefaultRequestHeaders.Add("x-api-key", key);
+                            http.DefaultRequestHeaders.Add("anthropic-version", "2023-06-01");
+                        }
+                        else if (key.Length > 0)
+                            http.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", key.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? key : "Bearer " + key);
+                        string body = http.GetStringAsync(list).GetAwaiter().GetResult();
                         var models = new List<string>();
                         using (var doc = System.Text.Json.JsonDocument.Parse(body))
-                            if (doc.RootElement.TryGetProperty("models", out var list))
-                                foreach (var m in list.EnumerateArray())
+                        {
+                            if (doc.RootElement.TryGetProperty("models", out var ol))
+                                foreach (var m in ol.EnumerateArray())
                                     if (m.TryGetProperty("name", out var n)) models.Add(n.GetString());
+                            if (doc.RootElement.TryGetProperty("data", out var dl))
+                                foreach (var m in dl.EnumerateArray())
+                                    if (m.TryGetProperty("id", out var id))
+                                    {
+                                        string s = id.GetString() ?? "";
+                                        models.Add(s.StartsWith("models/") ? s.Substring(7) : s);
+                                    }
+                        }
                         return new { ok = true, models };
                     }
                 }
