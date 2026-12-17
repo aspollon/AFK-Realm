@@ -1245,7 +1245,10 @@ namespace CoAInstaller
             rel = rel.Replace('\\', '/');
             return rel.StartsWith("VulkanShaders/", StringComparison.OrdinalIgnoreCase) ||
                 rel.StartsWith("forever_data/", StringComparison.OrdinalIgnoreCase) ||
-                rel.EndsWith(".cdbc", StringComparison.OrdinalIgnoreCase);
+                rel.EndsWith(".cdbc", StringComparison.OrdinalIgnoreCase) ||
+                // the retail race map and housing prefetch list of that exe (ClientVoices.InstallRetailData)
+                rel.Equals("Data/Retail/RetailRaces.csv", StringComparison.OrdinalIgnoreCase) ||
+                rel.Equals("RetailPrefetch.txt", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>Lumenveil's live settings stay the player's: the CoA Custom package's own CoAVolFog.ini has
@@ -1282,13 +1285,9 @@ namespace CoAInstaller
                 // the installer learned to keep the package's file. Do not fail the whole CoA setup over the codec.
                 if (string.Equals(Path.GetFileName(file), "XvidDecoder.dll", StringComparison.OrdinalIgnoreCase) &&
                     File.Exists(Path.Combine(target, CoaClientExe.Afk))) continue;
-                // AFK64.exe brings its own VulkanShaders (EnsureNewestExe, after the copy); the package's are replaced.
-                if (rel.StartsWith("VulkanShaders" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
-                    File.Exists(Path.Combine(target, CoaClientExe.Afk))) continue;
-                // Its forever_data and *.cdbc tables too (the ones that exe's HD and Living Azeroth were built for).
-                if ((rel.StartsWith("forever_data" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ||
-                     rel.EndsWith(".cdbc", StringComparison.OrdinalIgnoreCase)) &&
-                    File.Exists(Path.Combine(target, CoaClientExe.Afk))) continue;
+                // AFK64.exe brings its own shaders, tables and retail race map (EnsureNewestExe, after the copy):
+                // the package's copies of those are replaced on purpose and not checked
+                if (ExeOwnedFile(rel) && File.Exists(Path.Combine(target, CoaClientExe.Afk))) continue;
                 VerifyFile(file, dest);
             }
         }

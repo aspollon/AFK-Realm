@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.103
+
+- **Fix: CoA Custom setup failed with "The CoA package file is incomplete after the copy: …/Data/Retail/RetailRaces.csv"** when AFK64.exe is installed. AFK64.exe brings its own retail race map and housing prefetch list and puts them in place after the package copy; the check after the copy now leaves those two files to the exe, as it already did for its shaders and tables.
+
 ## 1.3.102
 
 - **Hearth & Home has its own setup page** (Manage › Modules, once the module is installed): camp kit and gear prices, where camps may stand, resting and travel times; plot, expansion, house and decor prices in gold, plot sizes and distances, pieces per plot and co-builders; the retail house interior (rooms, room price, free decor, repair discount, house hearthstone). Phase bits, room templates and the editor's rate limit stay in the .conf.

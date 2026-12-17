@@ -1,3 +1,7 @@
+# AFK Realm 1.3.103
+
+- **Fix:** CoA Custom setup no longer stops with "The CoA package file is incomplete after the copy: …RetailRaces.csv". That file belongs to AFK64.exe, which installs its own version right after the package copy.
+
 # AFK Realm 1.3.102
 
 - **Hearth & Home setup page:** prices, sizes, travel times and the house interior with sliders instead of the .conf. Manage › Modules › **Set up Hearth & Home …**
