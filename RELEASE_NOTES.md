@@ -1,3 +1,8 @@
+# AFK Realm 1.3.102
+
+- **Hearth & Home setup page:** prices, sizes, travel times and the house interior with sliders instead of the .conf. Manage › Modules › **Set up Hearth & Home …**
+- **Add-ons by AFK Realm:** a new card under Modules for extras that only touch the game client. You decide whether your players are offered each one; they switch it on themselves in the AFK Client (off by default). Build the player pack again so your players get the new launcher.
+
 # AFK Realm 1.3.101
 
 - **Race icons too big, Hide Races not working, subclass races missing in the character creation?** Fixed: an old race selector could get back into the client patch. Update AFK Realm, then build the player pack again.

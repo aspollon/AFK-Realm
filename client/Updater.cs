@@ -378,29 +378,39 @@ internal static class Updater
 }
 
 /// <summary>
-/// The optional parts the server may ship (AFK Realm's HD pack page): the HD pack's archives and LuxVelum. Each player
-/// opts in; until then they are not downloaded, and switching one off parks its files as ".off". Both need a restart.
+/// The optional parts the server may ship: the HD pack's archives, LuxVelum (AFK Realm's HD pack page) and the Add-ons by
+/// AFK Realm (Hearthbound UI). Each player opts in; until then they are not downloaded, and switching one off parks its files
+/// as ".off". All need a restart of the game.
 /// </summary>
 internal static class HdSwitches
 {
     public const string Off = ".off";
     static readonly Regex HdArchive = new(@"^Data/patch-(ZX[A-Z0-9-]*|AAP|AAS)\.MPQ$", RegexOptions.IgnoreCase);
     static readonly string[] LuxFiles = { "LuxVelum64.dll", "LuxVelum.ini", "fogdata.bin", "waterdata.bin" };
+    // Hearthbound UI, as AFK Realm's AfkAddons ships it: its two archives, the locale copy and its add-on folder
+    static readonly string[] HbFiles = { "Data/patch-HB.MPQ", "Data/patch-HBU.MPQ", "Data/enUS/patch-enUS-Z.MPQ" };
+    const string HbAddon = "Interface/AddOns/HearthboundUI/";
 
     static string Norm(string path) => (path ?? "").Replace('\\', '/');
     static bool IsHd(string path) => HdArchive.IsMatch(Norm(path));
     static bool IsLux(string path) => LuxFiles.Any(f => string.Equals(Norm(path), f, StringComparison.OrdinalIgnoreCase));
+    public static bool IsHb(string path) => HbFiles.Any(f => string.Equals(Norm(path), f, StringComparison.OrdinalIgnoreCase)) ||
+        Norm(path).StartsWith(HbAddon, StringComparison.OrdinalIgnoreCase);
 
-    public static bool Optional(string path) => IsHd(path) || IsLux(path);
-    public static bool Wanted(string path, LocalState state) => IsHd(path) ? state.HdOn : state.LuxOn;
+    public static bool Optional(string path) => IsHd(path) || IsLux(path) || IsHb(path);
+    public static bool Wanted(string path, LocalState state) => IsHb(path) ? state.HbOn : IsHd(path) ? state.HdOn : state.LuxOn;
 
-    /// <summary>Parks or restores the files of both switches in the game folder.</summary>
+    /// <summary>Parks or restores the files of every switch in the game folder.</summary>
     public static void Apply(string gameFolder, LocalState state)
     {
         var files = new List<string>();
         string data = Path.Combine(gameFolder, "Data");
         if (Directory.Exists(data)) files.AddRange(Directory.GetFiles(data, "patch-*.MPQ*").Select(f => "Data/" + Path.GetFileName(f)));
-        files.AddRange(LuxFiles.SelectMany(f => new[] { f, f + Off }).Where(f => File.Exists(Path.Combine(gameFolder, f))));
+        files.AddRange(LuxFiles.Concat(HbFiles).SelectMany(f => new[] { f, f + Off }).Where(f => File.Exists(Path.Combine(gameFolder, f))));
+        string addon = Path.Combine(gameFolder, HbAddon.TrimEnd('/').Replace('/', Path.DirectorySeparatorChar));
+        if (Directory.Exists(addon))
+            files.AddRange(Directory.GetFiles(addon, "*", SearchOption.AllDirectories)
+                .Select(f => Path.GetRelativePath(gameFolder, f).Replace(Path.DirectorySeparatorChar, '/')));
         foreach (string rel in files.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             bool parked = rel.EndsWith(Off, StringComparison.OrdinalIgnoreCase);
@@ -413,4 +423,7 @@ internal static class HdSwitches
             else if (wanted && parked && !File.Exists(activeFull)) File.Move(full, activeFull);
         }
     }
+
+    /// <summary>The server offers Hearthbound UI: its files are among the manifest's optional ones.</summary>
+    public static bool HbOffered(Manifest manifest) => manifest?.Optional?.Any(f => IsHb(f.Path)) == true;
 }

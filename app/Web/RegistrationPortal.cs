@@ -706,6 +706,8 @@ namespace CoAInstaller.Web
                         zip.GetEntry("WowClient64.exe")?.Delete();
                         zip.CreateEntryFromFile(exe, "WowClient64.exe", CompressionLevel.Optimal);
                     }
+                    // Add-ons by AFK Realm the owner offers: optional for the players (the AFK Client's switches)
+                    AfkAddons.AddToPack(inst, zip, progress);
                     foreach (string file in PatchFiles())
                     {
                         string entry = "Data/" + Path.GetFileName(file);

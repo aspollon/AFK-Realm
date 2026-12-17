@@ -204,10 +204,11 @@ namespace CoAInstaller.Web
             new System.Text.RegularExpressions.Regex(@"^Data/patch-(ZX[A-Z0-9-]*|AAP|AAS)\.MPQ$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         static readonly string[] OptionalRoot = { "LuxVelum64.dll", "LuxVelum.ini", "fogdata.bin", "waterdata.bin" };
 
-        /// <summary>The HD pack's archives and LuxVelum (AFK Client's opt-in switches, client/Updater.cs HdSwitches).</summary>
+        /// <summary>The HD pack's archives, LuxVelum and the Add-ons by AFK Realm (AFK Client's opt-in switches, client/Updater.cs HdSwitches).</summary>
         static bool IsOptional(string path)
         {
-            return OptionalArchive.IsMatch(path) || OptionalRoot.Any(f => string.Equals(path, f, StringComparison.OrdinalIgnoreCase));
+            return OptionalArchive.IsMatch(path) || OptionalRoot.Any(f => string.Equals(path, f, StringComparison.OrdinalIgnoreCase)) ||
+                AfkAddons.IsOptional(path);
         }
 
         static bool SafePath(string path)

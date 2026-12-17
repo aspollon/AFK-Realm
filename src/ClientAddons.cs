@@ -280,6 +280,8 @@ namespace CoAInstaller
             {
                 string source = Path.Combine(dir, name);
                 if (!Directory.Exists(source) || fromModules.Any(a => a.Name.Equals(name, StringComparison.OrdinalIgnoreCase))) continue;
+                // an Add-on by AFK Realm is optional for players and goes out only through its own switch
+                if (AfkAddons.IsAddonFolder(name)) continue;
                 result.Add(new ClientAddon { Module = "-", Name = name, Source = source, Why = L.T(why), WhyEnglish = why, State = AddonState.Current });
             }
             return result;

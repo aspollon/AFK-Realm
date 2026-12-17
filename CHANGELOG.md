@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.102
+
+- **Hearth & Home has its own setup page** (Manage › Modules, once the module is installed): camp kit and gear prices, where camps may stand, resting and travel times; plot, expansion, house and decor prices in gold, plot sizes and distances, pieces per plot and co-builders; the retail house interior (rooms, room price, free decor, repair discount, house hearthstone). Phase bits, room templates and the editor's rate limit stay in the .conf.
+- **New: Add-ons by AFK Realm.** Client-only extras, no server module and no rebuild. For each the owner chooses "Offer it to my players" and "Use it in my own game". Offered add-ons go into the player pack as optional files; the AFK Client shows a switch for each (off by default), downloads the files only when switched on, parks them as `.off` when switched off and clears the game's Cache either way. An add-on appears here once its repository has a version tag. First entry: Hearthbound UI (aspollon/hearthbound-ui), never handed out through "Add-ons for your players".
+
 ## 1.3.101
 
 - **The race choice of CoA Custom stays intact.** When `CustomRaces.UseCoAUI` was missing or reset on a server, the client patch (`patch-ZZZZZZZZ.MPQ`) carried mod-custom-races' old `CustomRaces.lua` selector again. It laid the race buttons out a second time over CoA Custom's own choice: bigger icons that moved when switching, Hide Races without effect and the Subclass Races group (The Twins, Two-Headed Ogre) gone. The client patch now leaves `CustomRaces.lua` and its GlueXML.toc line out whenever the client has CoA Custom's race choice, whatever the setting says.

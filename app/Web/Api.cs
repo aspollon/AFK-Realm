@@ -94,6 +94,7 @@ namespace CoAInstaller.Web
             MapClient(app);
             MapVoices(app);
             MapHd(app);
+            MapAfkAddons(app);
             MapCoa(app);
             MapRaces(app);
             MapSetups(app);

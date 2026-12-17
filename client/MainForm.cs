@@ -131,6 +131,7 @@ internal sealed class MainForm : Form
                 await Play();
                 return;
             case "hd":
+            case "hb":
                 Switch(action, data.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True);
                 return;
             case "visuals":
@@ -303,17 +304,24 @@ internal sealed class MainForm : Form
         return answer == DialogResult.Yes;
     }
 
-    /// <summary>The HD switch: saved, and applied to the game folder at once when it is not running.</summary>
+    /// <summary>The HD pack and Hearthbound UI switches: saved, and applied to the game folder at once when it is not running.</summary>
     void Switch(string what, bool on)
     {
-        _state.HdOn = on;
+        bool hb = what == "hb";
+        if (hb) _state.HbOn = on; else _state.HdOn = on;
         _state.Save();
         if (Game.IsClientFolder(_state.GameFolder) && !Game.IsRunning(_state.GameFolder))
         {
             try
             {
                 HdSwitches.Apply(_state.GameFolder, _state);
-                SetStatus(on ? "HD pack on. Press Play: its files (about 8.8 GB) are downloaded first." : "HD pack off. Its files are kept aside and no longer downloaded.", "ok");
+                if (hb)
+                {
+                    // a different interface: the game's cached layout and data go with it
+                    try { string cache = Path.Combine(_state.GameFolder, "Cache"); if (Directory.Exists(cache)) Directory.Delete(cache, true); } catch { }
+                    SetStatus(on ? "Hearthbound UI on. Press Play: its files are downloaded first." : "Hearthbound UI off. The game starts with the normal interface again.", "ok");
+                }
+                else SetStatus(on ? "HD pack on. Press Play: its files (about 8.8 GB) are downloaded first." : "HD pack off. Its files are kept aside and no longer downloaded.", "ok");
             }
             catch (Exception ex) { SetStatus(ex.Message, "bad"); }
         }
@@ -409,6 +417,8 @@ internal sealed class MainForm : Form
                 portalUrl = _config?.PortalUrl ?? "",
                 manifestUrl = _config?.ManifestUrl ?? "",
                 hdOn = _state.HdOn,
+                hbOn = _state.HbOn,
+                hbOffered = HdSwitches.HbOffered(_manifest),
                 visuals = Game.IsClientFolder(_state.GameFolder) ? Visuals.Read(_state.GameFolder) : (_state.LuxOn ? Visuals.LuxVelum : Visuals.Lumenveil)
             });
         }

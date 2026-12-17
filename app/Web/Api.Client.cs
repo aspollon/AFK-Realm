@@ -135,7 +135,7 @@ namespace CoAInstaller.Web
                 var fromModules = ClientAddons.Find(inst, client).Select(x => x.Name).ToList();
                 // Module and CoA Custom add-ons go out unless unticked; the owner's own only when ticked.
                 var fromPackage = inst.IsCoa ? CoaSetup.PackageAddonNames() : new List<string>();
-                var names = ClientAddons.OwnAddonFolders(client).Union(fromPackage, StringComparer.OrdinalIgnoreCase)
+                var names = ClientAddons.OwnAddonFolders(client).Where(n => !AfkAddons.IsAddonFolder(n)).Union(fromPackage, StringComparer.OrdinalIgnoreCase)
                     .OrderBy(n => n, StringComparer.OrdinalIgnoreCase);
                 return new
                 {

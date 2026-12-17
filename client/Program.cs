@@ -81,6 +81,8 @@ internal sealed class LocalState
     // Opt-in switches for the HD pack the server ships: its archives and LuxVelum (off until the player wants them).
     public bool HdOn { get; set; }
     public bool LuxOn { get; set; }
+    // Hearthbound UI (Add-ons by AFK Realm): off until the player switches it on.
+    public bool HbOn { get; set; }
     // Size, write time and SHA-256 of files already checked, so a start does not hash gigabytes again.
     public Dictionary<string, string> Checked { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     // Root files the player chose to keep in their own version (dxvk.conf, a DXVK build): path -> the server's SHA-256

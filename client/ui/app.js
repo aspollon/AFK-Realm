@@ -45,8 +45,10 @@ function render(next) {
   for (const id of ["play", "update", "repair", "choose", "accountButton", "client", "portal", "profile", "setupPrimary", "setupSecondary"])
     $(id).disabled = disabled;
   $("hd").checked = !!state.hdOn;
+  $("hb").checked = !!state.hbOn;
+  $("hbRow").hidden = !state.hbOffered;
   $("visuals").value = String(state.visuals ?? 1);
-  $("hd").disabled = $("visuals").disabled = disabled;
+  $("hd").disabled = $("hb").disabled = $("visuals").disabled = disabled;
   renderAccount();
   renderSetup();
   if (state.missing) $("missingModal").classList.add("open");
@@ -250,6 +252,7 @@ $("repair").addEventListener("click", () => { closeSettings(); send("repair"); }
 $("settings").addEventListener("click", toggleSettings);
 $("choose").addEventListener("click", () => send("choose"));
 $("hd").addEventListener("change", e => send("hd", { on: e.target.checked }));
+$("hb").addEventListener("change", e => send("hb", { on: e.target.checked }));
 $("visuals").addEventListener("change", e => send("visuals", { value: Number(e.target.value) }));
 $("profile").addEventListener("click", () => openAccount(state.account ? "login" : "register"));
 $("accountButton").addEventListener("click", () => openAccount(state.account ? "login" : "register"));

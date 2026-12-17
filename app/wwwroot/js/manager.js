@@ -246,6 +246,7 @@ export function manager() {
     const out = [
       card(T('Manage modules'), T('Add or remove modules: those made for this server and the AzerothCore module catalog. The server is backed up and rebuilt; database changes of modules installed here are recorded, so removing a module undoes them.'), 'modules',
         primary(T('Manage modules …'), () => import('./modules.js').then(x => x.modulesDialog()))),
+      (() => { const box = h('div'); import('./addons.js').then(x => replace(box, x.afkAddonsCard())); return box; })(),
       moduleCard(m.journey, T('World Journey'), T('The old world, Outland and Northrend as one journey from 1 to 60: where each part begins, how the level window works, how hard creatures are and what follows the journey.'), 'journey',
         primary(T('Set up World Journey …'), setup('journey.js', 'journeySetup'))),
       moduleCard(m.auction, T('Auction house bots'), T('How the bots of mod-playerbots-auctions trade: how often they come, what they sell and buy, their prices, crafting, deals by chat, the Trading Post and their chatter.'), 'auction',
@@ -259,6 +260,8 @@ export function manager() {
       moduleCard(m.races, T('CoA Custom'), T('Install or update the CoA Custom client and server package. The CoA UI owns race and class selection; only the base race of each CoA custom race is configured here.'), 'races', h('div', { class: 'row' }, coaBtn, racesBtn)),
       moduleCard(m.flying, T('Azeroth flying'), T('Optional flying mounts in Eastern Kingdoms and Kalimdor: off by default, with a configurable no-fly list for the old capitals. Old Azeroth was not built for flying; use it at your own risk.'), 'journey',
         primary(T('Set up Azeroth flying …'), setup('setups.js', 'flyingSetup'))),
+      moduleCard(m.hearth, T('Hearth & Home'), T('Camps anywhere in the open world, plots with houses, garrison buildings and retail house interiors: prices, sizes, travel times and the house editor.'), 'server',
+        primary(T('Set up Hearth & Home …'), setup('hearth.js', 'hearthSetup'))),
       moduleCard(m.ollama, T('Ollama chat'), T('Bots whose chat comes from a language model: the connection to Ollama, how often bots talk on their own, and roleplay.'), 'accounts',
         primary(T('Set up Ollama chat …'), setup('setups.js', 'ollamaSetup'))),
       moduleCard(m.immersion, T('Immersion Life'), T('The population of cities and towns, questing, legendary residents, PvP Life and Fishing Life for mod-playerbots-immersion. PvP Life and Fishing Life are off by default; the legendary residents are on.'), 'accounts',
