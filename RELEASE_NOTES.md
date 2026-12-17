@@ -1,3 +1,7 @@
+# AFK Realm 1.3.104
+
+- **Hearthbound UI** comes with its own loading screens: 60 camp scenes, a different set for each continent. Like the rest of Hearthbound it is optional and switched on per player in the AFK Client.
+
 # AFK Realm 1.3.103
 
 - **Fix:** CoA Custom setup no longer stops with "The CoA package file is incomplete after the copy: …RetailRaces.csv". That file belongs to AFK64.exe, which installs its own version right after the package copy.

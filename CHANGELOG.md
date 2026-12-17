@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.104
+
+- Hearthbound UI also brings its loading screens: 60 hand-painted camp scenes, picked at random per continent. They come and go with the Hearthbound switch like the rest of it.
+
 ## 1.3.103
 
 - **Fix: CoA Custom setup failed with "The CoA package file is incomplete after the copy: …/Data/Retail/RetailRaces.csv"** when AFK64.exe is installed. AFK64.exe brings its own retail race map and housing prefetch list and puts them in place after the package copy; the check after the copy now leaves those two files to the exe, as it already did for its shaders and tables.

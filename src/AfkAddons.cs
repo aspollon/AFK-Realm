@@ -35,6 +35,8 @@ namespace CoAInstaller
                 new KeyValuePair<string, string>("Data/patch-HBU.MPQ", "Data/patch-HBU.MPQ"),
                 // the locale copy wins over CoA's own locale patches, which outrank every Data patch
                 new KeyValuePair<string, string>("Data/patch-HBU.MPQ", "Data/enUS/patch-enUS-Z.MPQ"),
+                // the Hearthbound loading screens with their per-map pools
+                new KeyValuePair<string, string>("Data/patch-ZZZZZZZZZ-HBL.MPQ", "Data/patch-ZZZZZZZZZ-HBL.MPQ"),
             }
         };
 

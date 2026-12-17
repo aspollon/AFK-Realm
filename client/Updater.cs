@@ -388,7 +388,7 @@ internal static class HdSwitches
     static readonly Regex HdArchive = new(@"^Data/patch-(ZX[A-Z0-9-]*|AAP|AAS)\.MPQ$", RegexOptions.IgnoreCase);
     static readonly string[] LuxFiles = { "LuxVelum64.dll", "LuxVelum.ini", "fogdata.bin", "waterdata.bin" };
     // Hearthbound UI, as AFK Realm's AfkAddons ships it: its two archives, the locale copy and its add-on folder
-    static readonly string[] HbFiles = { "Data/patch-HB.MPQ", "Data/patch-HBU.MPQ", "Data/enUS/patch-enUS-Z.MPQ" };
+    static readonly string[] HbFiles = { "Data/patch-HB.MPQ", "Data/patch-HBU.MPQ", "Data/enUS/patch-enUS-Z.MPQ", "Data/patch-ZZZZZZZZZ-HBL.MPQ" };
     const string HbAddon = "Interface/AddOns/HearthboundUI/";
 
     static string Norm(string path) => (path ?? "").Replace('\\', '/');
