@@ -385,6 +385,8 @@ export function ollamaSetup() {
       const url = p.text(con, O + 'Url', T('Address'), T('Ollama on this PC: http://localhost:11434/api/generate'));
       const model = p.text(con, O + 'Model', T('Model'), T('8 billion parameters (qwen3:8b, llama3.1:8b) is the least for good roleplay; 4b models need less graphics memory but speak plainer.'));
       p.text(con, O + 'FallbackModel', T('Fallback model'), T('Optional: a second model on the same service, asked when the first one is overloaded. For Google AI Studio for example gemma-4-26b-a4b-it as the model and gemma-4-31b-it as the fallback.'));
+      p.text(con, O + 'LocalFallback.Url', T('Local fallback address'), T('Optional: your own Ollama, asked when both models above fail. A bare address is enough, for example http://localhost:11434.'));
+      p.text(con, O + 'LocalFallback.Model', T('Local fallback model'), T('The model installed there, for example llama3.2:3b.'));
       const key = p.text(con, O + 'ApiKey', T('API key'), T('Only for an online service; Ollama on your PC needs none.'));
       const result = h('div.small', { style: { margin: '4px 0 0 258px' } });
       con.add(h('div.row', { style: { marginLeft: '258px' } }, secondary(T('Check the connection'), async () => {
