@@ -337,10 +337,10 @@ namespace CoAInstaller
             return true;
         }
 
-        /// <summary>Only files of the interface and the data tables, by a plain relative name.</summary>
+        /// <summary>Only files of the interface, the data tables, models and map layouts, by a plain relative name.</summary>
         static bool SafeClientPath(string path)
         {
-            return Regex.IsMatch(path ?? "", @"^(Interface|DBFilesClient|Creature|Character)[\\/][\w .\-\\/]+$", RegexOptions.IgnoreCase) && !path.Contains("..");
+            return Regex.IsMatch(path ?? "", @"^(Interface|DBFilesClient|Creature|Character|World[\\/]Maps)[\\/][\w .\-\\/]+$", RegexOptions.IgnoreCase) && !path.Contains("..");
         }
 
         /// <summary>The archives of the client, the one that wins last: the game reads the patches after its base archives.</summary>
