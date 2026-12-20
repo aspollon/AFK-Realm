@@ -6,6 +6,7 @@
 - Ollama chat setup: *Fallback model* takes several models, separated by commas, asked in turn when the one before does not answer (needs mod-ollama-chat-coa from 2026-12-20).
 - Ollama chat setup: *Local fallback address* and *Local fallback model*, your own Ollama as the last link when every hosted model fails.
 - Module client patches may bring map layouts (`World\Maps\...`): Hearth & Home's empty house interior map.
+- German: every text of the window translated again (257 were missing: CoA Custom setup, Hearth & Home, CoASM import, add-ons by AFK Realm).
 
 ## 1.3.104
 
