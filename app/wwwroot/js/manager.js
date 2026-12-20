@@ -262,6 +262,8 @@ export function manager() {
         primary(T('Set up Azeroth flying …'), setup('setups.js', 'flyingSetup'))),
       moduleCard(m.hearth, T('Hearth & Home'), T('Camps anywhere in the open world, plots with houses, garrison buildings and retail house interiors: prices, sizes, travel times and the house editor.'), 'server',
         primary(T('Set up Hearth & Home …'), setup('hearth.js', 'hearthSetup'))),
+      moduleCard(m.personal, T('Personal Journey'), T('Quests written for each character by the language model: one long story with reasons, journeys across zones and continents, rewards and heirlooms, and the Adventurer\'s Journal.'), 'journey',
+        primary(T('Set up Personal Journey …'), setup('personal.js', 'personalSetup'))),
       moduleCard(m.ollama, T('Ollama chat'), T('Bots whose chat comes from a language model: the connection to Ollama, how often bots talk on their own, and roleplay.'), 'accounts',
         primary(T('Set up Ollama chat …'), setup('setups.js', 'ollamaSetup'))),
       moduleCard(m.immersion, T('Immersion Life'), T('The population of cities and towns, questing, legendary residents, PvP Life and Fishing Life for mod-playerbots-immersion. PvP Life and Fishing Life are off by default; the legendary residents are on.'), 'accounts',

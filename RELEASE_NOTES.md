@@ -1,5 +1,6 @@
 # AFK Realm 1.3.106
 
+- **New module: Personal Journey.** Quests written just for your character by a language model: one long story, journeys across the world, rewards for your class, heirlooms and an Adventurer's Journal written as a diary or a novel. Install it under Manage › Modules › Manage modules; it brings the Ollama chat along. Best with a free Google AI Studio key (Ollama chat page › Get a free Google key …).
 - **All languages complete again:** German, French, Spanish, Brazilian Portuguese, Russian and Simplified Chinese now cover every text of the window, including the newer pages (Hearth & Home, Ollama chat, bots dashboard, presets, update schedule).
 
 # AFK Realm 1.3.105

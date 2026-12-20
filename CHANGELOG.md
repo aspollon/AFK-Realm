@@ -2,6 +2,7 @@
 
 ## 1.3.106
 
+- **New module: Personal Journey** (mod-personal-journey) in Manage › Modules: quests written for each character by the language model, one long story with reasons, journeys across the world, rewards for the hero's class, heirlooms and the Adventurer's Journal. It brings mod-ollama-chat-coa along; its own setup page sits with the other module cards. A server that already has it from GitHub keeps it, now listed as AFK Realm's own and updated with the server.
 - Every language complete again: German (257 missing texts), French, Spanish, Brazilian Portuguese, Russian and Simplified Chinese (962 each: the CoA Custom setup, Hearth & Home, the Ollama chat page, the bots dashboard, presets, the update schedule and the setup wizard).
 
 ## 1.3.105
