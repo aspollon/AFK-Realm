@@ -381,11 +381,23 @@ export function ollamaSetup() {
     build(p) {
       p.tab(T('Connection'));
       const con = p.card(T('Language model'), T('Ollama runs the language model on your own PC. Install it from ollama.com, load a model once (for example: ollama pull qwen3:8b) and enter its name here. An online service that speaks the OpenAI or Anthropic format works as well.'), 'server');
+      // Google AI Studio is free with a key: one click to the key page, one to fill in the whole chain
+      con.add(h('div.row', { style: { marginLeft: '258px', gap: '8px' } },
+        secondary(T('Get a free Google key ...'), () => { window.open('https://aistudio.google.com/apikey', '_blank', 'noopener'); }),
+        secondary(T('Use Google AI Studio'), () => {
+          p.set(O + 'Provider', 'openai');
+          p.set(O + 'Url', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions');
+          p.set(O + 'Model', 'gemma-4-26b-a4b-it');
+          p.set(O + 'FallbackModel', 'gemma-4-31b-it, gemini-3.5-flash-lite, gemini-3.1-flash-lite');
+          p.set(O + 'ThinkMode', 'off');
+          p.reload();
+        })));
+      con.add(p.small(T('Free: sign in to Google, create a key, paste it into API key below and press Use Google AI Studio. Models and fallbacks are filled in for you. If you also run Ollama, enter it as the local fallback: it answers when every Google model is busy.'), 258));
       const prov = p.choice(con, O + 'Provider', T('Service'), ['ollama', 'openai', 'anthropic'], [T('Ollama'), T('OpenAI format'), T('Anthropic')]);
       const url = p.text(con, O + 'Url', T('Address'), T('Ollama on this PC: http://localhost:11434/api/generate'));
       const model = p.text(con, O + 'Model', T('Model'), T('8 billion parameters (qwen3:8b, llama3.1:8b) is the least for good roleplay; 4b models need less graphics memory but speak plainer.'));
-      p.text(con, O + 'FallbackModel', T('Fallback model'), T('Optional: a second model on the same service, asked when the first one is overloaded. For Google AI Studio for example gemma-4-26b-a4b-it as the model and gemma-4-31b-it as the fallback.'));
-      p.text(con, O + 'LocalFallback.Url', T('Local fallback address'), T('Optional: your own Ollama, asked when both models above fail. A bare address is enough, for example http://localhost:11434.'));
+      p.text(con, O + 'FallbackModel', T('Fallback model'), T('Optional: more models on the same service, separated by commas, asked in turn when the one before does not answer. For Google AI Studio for example gemma-4-31b-it, gemini-3.5-flash-lite, gemini-3.1-flash-lite.'));
+      p.text(con, O + 'LocalFallback.Url', T('Local fallback address'), T('Optional: your own Ollama, asked when every model above fails. A bare address is enough, for example http://localhost:11434.'));
       p.text(con, O + 'LocalFallback.Model', T('Local fallback model'), T('The model installed there, for example llama3.2:3b.'));
       const key = p.text(con, O + 'ApiKey', T('API key'), T('Only for an online service; Ollama on your PC needs none.'));
       const result = h('div.small', { style: { margin: '4px 0 0 258px' } });

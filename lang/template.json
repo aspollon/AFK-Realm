@@ -2848,7 +2848,12 @@
     "CoA Custom {0} got new or fixed files since your download — click to update": "",
     "Keep the pack's own shaders (they make the ground flicker red, green and blue with Lumenveil and LuxVelum; off leaves them out, textures and models stay)": "",
     "HD pack: its {0} shaders left out (they flicker under Lumenveil and LuxVelum), textures and models kept": "",
-    "HD pack shaders back in {0}": ""
+    "HD pack shaders back in {0}": "",
+    "Get a free Google key ...": "Get a free Google key ...",
+    "Use Google AI Studio": "Use Google AI Studio",
+    "Free: sign in to Google, create a key, paste it into API key below and press Use Google AI Studio. Models and fallbacks are filled in for you. If you also run Ollama, enter it as the local fallback: it answers when every Google model is busy.": "Free: sign in to Google, create a key, paste it into API key below and press Use Google AI Studio. Models and fallbacks are filled in for you. If you also run Ollama, enter it as the local fallback: it answers when every Google model is busy.",
+    "Optional: more models on the same service, separated by commas, asked in turn when the one before does not answer. For Google AI Studio for example gemma-4-31b-it, gemini-3.5-flash-lite, gemini-3.1-flash-lite.": "Optional: more models on the same service, separated by commas, asked in turn when the one before does not answer. For Google AI Studio for example gemma-4-31b-it, gemini-3.5-flash-lite, gemini-3.1-flash-lite.",
+    "Optional: your own Ollama, asked when every model above fails. A bare address is enough, for example http://localhost:11434.": "Optional: your own Ollama, asked when every model above fails. A bare address is enough, for example http://localhost:11434."
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "",
   "{0}: the pack's shaders stay ({1})": "",
