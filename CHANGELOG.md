@@ -1,12 +1,16 @@
 # Changelog
 
+## 1.3.105
+
+- **Ollama chat setup: free Google AI Studio in two clicks.** *Get a free Google key ...* opens the key page; *Use Google AI Studio* fills in the service, address, Gemma 4 26B as the model and a chain of fallbacks (Gemma 4 31B, Gemini 3.5 Flash-Lite, Gemini 3.1 Flash-Lite). Paste the key and save.
+- Ollama chat setup: *Fallback model* takes several models, separated by commas, asked in turn when the one before does not answer (needs mod-ollama-chat-coa from 2026-12-20).
+- Ollama chat setup: *Local fallback address* and *Local fallback model*, your own Ollama as the last link when every hosted model fails.
+- Module client patches may bring map layouts (`World\Maps\...`): Hearth & Home's empty house interior map.
+
 ## 1.3.104
 
 - Hearthbound UI also brings its loading screens: 60 hand-painted camp scenes, picked at random per continent. They come and go with the Hearthbound switch like the rest of it.
 - Ollama chat setup: *Check the connection* also works for online services in the OpenAI or Anthropic format (Google AI Studio, OpenRouter, ...). It used to ask every address for Ollama's model list and reported 404.
-- Ollama chat setup: *Fallback model*, asked when the model is overloaded (needs mod-ollama-chat-coa with OllamaChat.FallbackModel).
-- Module client patches may bring map layouts (`World\Maps\...`): Hearth & Home's empty house interior map.
-- Ollama chat setup: *Local fallback address* and *Local fallback model*, your own Ollama as the last link when both hosted models fail.
 
 ## 1.3.103
 

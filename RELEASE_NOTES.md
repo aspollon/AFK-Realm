@@ -1,3 +1,7 @@
+# AFK Realm 1.3.105
+
+- **Free language model for the Ollama chat and the Personal Journey quests:** Manage › Modules › Ollama chat › Connection has two new buttons. **Get a free Google key …** opens Google AI Studio; paste the key, press **Use Google AI Studio** and save: the models and their fallbacks are filled in for you. Your own Ollama can be added as the last fallback.
+
 # AFK Realm 1.3.104
 
 - **Hearthbound UI** comes with its own loading screens: 60 camp scenes, a different set for each continent. Like the rest of Hearthbound it is optional and switched on per player in the AFK Client.
