@@ -1,3 +1,7 @@
+# AFK Realm 1.3.106
+
+- **All languages complete again:** German, French, Spanish, Brazilian Portuguese, Russian and Simplified Chinese now cover every text of the window, including the newer pages (Hearth & Home, Ollama chat, bots dashboard, presets, update schedule).
+
 # AFK Realm 1.3.105
 
 - **Free language model for the Ollama chat and the Personal Journey quests:** Manage › Modules › Ollama chat › Connection has two new buttons. **Get a free Google key …** opens Google AI Studio; paste the key, press **Use Google AI Studio** and save: the models and their fallbacks are filled in for you. Your own Ollama can be added as the last fallback.
