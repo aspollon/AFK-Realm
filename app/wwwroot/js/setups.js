@@ -468,6 +468,23 @@ export function ollamaSetup() {
       p.toggle(talk, O + 'EnableChatHistory', T('Recent conversation'));
       p.slider(talk, O + 'MaxConversationHistory', T('Exchanges remembered'), 2, 20, 1, v => String(Math.trunc(v)), T('How many of the last exchanges with a person a bot keeps in mind while talking.'));
       p.toggle(talk, O + 'Voice.Enable', T('Auctions and Immersion speak through the model'), T('The trade whispers of Playerbots Auctions (items and prices stay exact) and the lines of the Immersion residents are said in the bot\'s own words.'));
+
+      p.tab(T('Memory & townsfolk'));
+      const mem = p.card(T('The world\'s memory'), T('The world remembers real players in short sentences: tasks done, rare and great foes slain, conversations with bots and townsfolk. A prompt gets only the few that fit the moment, so it never grows. Word travels: a deed is known around its place at once and further out with time, a great one across the land.'), 'database');
+      p.toggle(mem, O + 'Memory.Enable', T('The world remembers'));
+      p.slider(mem, O + 'Memory.PromptFacts', T('Remembered things in one prompt'), 1, 10, 1, v => String(Math.trunc(v)));
+      p.slider(mem, O + 'Memory.PerPlayer', T('Kept per player'), 50, 1000, 50, v => String(Math.trunc(v)), T('Beyond it, the smallest and oldest are forgotten.'));
+      p.slider(mem, O + 'Memory.RumorSpeed', T('How fast word travels'), 100, 3000, 100, v => F('{0} yards an hour', Math.trunc(v)), T('For a middling deed; bigger ones go faster and further, small ones never leave the village.'));
+      p.slider(mem, O + 'Memory.RumorChatter', T('Bots pass on rumours'), 0, 50, 1, pct, T('Part of a bot\'s idle lines that tell what they heard of a real adventurer, as far as word of it has come.'));
+      p.toggle(mem, O + 'Memory.Conversations', T('Conversations are remembered'), T('A finished conversation with a bot or one of the townsfolk is summed up in a sentence (one short request to the model) and goes into the Personal Journey\'s journal.'));
+      p.slider(mem, O + 'Memory.ConversationIdle', T('A conversation is over after'), 30, 600, 10, sec);
+      const folk = p.card(T('Townsfolk who talk'), T('Target a friendly guard, merchant or farmer and say something: they answer as themselves, with what they know of you. The bots leave such a line be.'), 'accounts');
+      p.toggle(folk, O + 'NpcTalk.Enable', T('Townsfolk answer'));
+      p.slider(folk, O + 'NpcTalk.Range', T('How close'), 5, 40, 1, v => F('{0} yards', Math.trunc(v)));
+      p.toggle(folk, O + 'NpcTalk.Approach', T('Townsfolk speak to you first'), T('Only when the model is not busy with what people asked.'));
+      p.slider(folk, O + 'NpcTalk.ApproachChance', T('Chance per minute'), 0, 100, 1, pct);
+      p.slider(folk, O + 'NpcTalk.ApproachCooldown', T('Pause between two'), 60, 3600, 60, sec);
+      p.slider(folk, O + 'NpcTalk.TaskChance', T('They may ask for help'), 0, 100, 1, pct, T('With Personal Journey and the journey on, such a request becomes a task from them.'));
       p.note(T('Changes take effect after .ollama reload in the game (GM account) or a restart of the server.'));
     }
   });

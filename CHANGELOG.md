@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.107
+
+- Ollama chat: a new tab, **Memory & townsfolk**: the world's memory of real players (how much goes into a prompt, how fast word travels, bots passing on rumours, conversations remembered) and townsfolk who answer when spoken to, speak first and may ask for help.
+- Personal Journey: tasks raise reputation with the quest giver's faction (can be turned off on its setup page).
+
 ## 1.3.106
 
 - **New module: Personal Journey** (mod-personal-journey) in Manage › Modules: quests written for each character by the language model, one long story with reasons, journeys across the world, rewards for the hero's class, heirlooms and the Adventurer's Journal. It brings mod-ollama-chat-coa along; its own setup page sits with the other module cards. A server that already has it from GitHub keeps it, now listed as AFK Realm's own and updated with the server.

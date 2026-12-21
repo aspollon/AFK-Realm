@@ -49,6 +49,9 @@ export function personalSetup() {
       const heir = p.card(T('Heirlooms'), T('Every so many tasks a chapter closes and the quest giver hands over an heirloom of their family (from level 60 or prestige).'), 'gamemaster');
       p.slider(heir, 'PersonalJourney.HeirloomEvery', T('An heirloom every'), 0, 50, 1, off(v => F('{0} tasks', v)));
       p.slider(heir, 'PersonalJourney.HeirloomBountyChance', T('Bounties that close a chapter'), 0, 50, 1, percent);
+      const rep = p.card(T('Reputation'), null, 'races');
+      p.toggle(rep, 'PersonalJourney.Reputation', T('Tasks raise standing with the quest giver\'s faction'),
+        T('As the game\'s own quests do: 150 for a message or a place to scout, 250 for a hunt or gathering, 350 for a bounty or a dungeon.'));
 
       // ---- journal
       p.tab(T('Journal'));
