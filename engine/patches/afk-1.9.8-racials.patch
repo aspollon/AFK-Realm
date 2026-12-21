@@ -1,8 +1,8 @@
 diff --git a/src/server/coa/CoAScriptLoader.cpp b/src/server/coa/CoAScriptLoader.cpp
-index a372ef74..6cc66159 100644
+index ea801a865..657bbca10 100644
 --- a/src/server/coa/CoAScriptLoader.cpp
 +++ b/src/server/coa/CoAScriptLoader.cpp
-@@ -65,6 +65,10 @@ void AddSC_CoALfgStartPoint();
+@@ -88,6 +88,10 @@ void AddSC_CoALfgStartPoint();
  void AddSC_CoAStatisticQuery();
  void AddSC_CoABossProbe();
  void AddSC_CoADungeonSpellDamage();
@@ -11,9 +11,9 @@ index a372ef74..6cc66159 100644
 +void AddSC_venthyr_racials();
 +void AddSC_titan_racials();
  void AddSC_CoAGameObjectScale();
+ void AddSC_CoAFishingEvents();
  void AddSC_CoABossLeash();
- void AddSC_CoACreatureScaling();
-@@ -872,6 +876,10 @@ void AddCoAScripts()
+@@ -1005,6 +1009,10 @@ void AddCoAScripts()
      AddSC_CoAStatisticQuery();
      AddSC_CoABossProbe();
      AddSC_CoADungeonSpellDamage();
@@ -22,11 +22,11 @@ index a372ef74..6cc66159 100644
 +    AddSC_venthyr_racials();
 +    AddSC_titan_racials();
      AddSC_CoAGameObjectScale();
+     AddSC_CoAFishingEvents();
      AddSC_CoABossLeash();
-     AddSC_CoACreatureScaling();
 diff --git a/src/server/coa/EsteriaRacials/kyrian_hover.cpp b/src/server/coa/EsteriaRacials/kyrian_hover.cpp
 new file mode 100644
-index 00000000..ffd4308d
+index 000000000..7a9145f89
 --- /dev/null
 +++ b/src/server/coa/EsteriaRacials/kyrian_hover.cpp
 @@ -0,0 +1,278 @@
@@ -310,7 +310,7 @@ index 00000000..ffd4308d
 +}
 diff --git a/src/server/coa/EsteriaRacials/kyrian_racials.cpp b/src/server/coa/EsteriaRacials/kyrian_racials.cpp
 new file mode 100644
-index 00000000..7b609fce
+index 000000000..7b609fce1
 --- /dev/null
 +++ b/src/server/coa/EsteriaRacials/kyrian_racials.cpp
 @@ -0,0 +1,245 @@
@@ -561,7 +561,7 @@ index 00000000..7b609fce
 +}
 diff --git a/src/server/coa/EsteriaRacials/titan_racials.cpp b/src/server/coa/EsteriaRacials/titan_racials.cpp
 new file mode 100644
-index 00000000..70db3cb4
+index 000000000..70db3cb48
 --- /dev/null
 +++ b/src/server/coa/EsteriaRacials/titan_racials.cpp
 @@ -0,0 +1,27 @@
@@ -594,7 +594,7 @@ index 00000000..70db3cb4
 +}
 diff --git a/src/server/coa/EsteriaRacials/venthyr_racials.cpp b/src/server/coa/EsteriaRacials/venthyr_racials.cpp
 new file mode 100644
-index 00000000..1a7b28a6
+index 000000000..1a7b28a62
 --- /dev/null
 +++ b/src/server/coa/EsteriaRacials/venthyr_racials.cpp
 @@ -0,0 +1,333 @@
@@ -933,7 +933,7 @@ index 00000000..1a7b28a6
 +}
 diff --git a/src/server/shared/KyrianHover.h b/src/server/shared/KyrianHover.h
 new file mode 100644
-index 00000000..5fe34585
+index 000000000..8bc72ecc6
 --- /dev/null
 +++ b/src/server/shared/KyrianHover.h
 @@ -0,0 +1,73 @@
@@ -1012,7 +1012,7 @@ index 00000000..5fe34585
 +#endif
 diff --git a/src/server/shared/KyrianRacials.h b/src/server/shared/KyrianRacials.h
 new file mode 100644
-index 00000000..61940b8c
+index 000000000..61940b8c7
 --- /dev/null
 +++ b/src/server/shared/KyrianRacials.h
 @@ -0,0 +1,27 @@
@@ -1045,7 +1045,7 @@ index 00000000..61940b8c
 +#endif
 diff --git a/src/server/shared/VenthyrRacials.h b/src/server/shared/VenthyrRacials.h
 new file mode 100644
-index 00000000..5f3f4aa4
+index 000000000..5f3f4aa48
 --- /dev/null
 +++ b/src/server/shared/VenthyrRacials.h
 @@ -0,0 +1,53 @@
