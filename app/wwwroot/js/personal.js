@@ -18,7 +18,12 @@ export function personalSetup() {
         T('The bots keep theirs; quests already in the log stay.'));
       p.toggle(how, 'PersonalJourney.PlainWording', T('Plain stock quests when the language model fails'),
         T('Off: no quest is offered until the language model writes a proper one; the module asks again by itself.'));
-      const story = p.card(T('The story'), null, 'journey');
+      const story = p.card(T('The story'), T('One saga that never ends: the language model plans the next few acts ahead and writes more as they run low, knowing what happened and what the hero chose. Every act is a handful of tasks - main ones, small local errands between them, and a climax - and every few acts a saga closes and the next grows out of it.'), 'journey');
+      p.toggle(story, 'PersonalJourney.Saga.Plan', T('The saga'), T('Off: looser stories that begin and end on their own (below).'));
+      p.slider(story, 'PersonalJourney.Saga.Acts', T('Acts in one saga'), 2, 12, 1, String);
+      p.slider(story, 'PersonalJourney.Saga.ActTasks', T('Tasks in one act'), 2, 15, 1, String);
+      p.toggle(story, 'PersonalJourney.Saga.Choices', T('A choice after every act'), T('Two ways on, as in a roleplaying game; the story follows the choice and the world remembers it.'));
+      p.slider(story, 'PersonalJourney.Saga.ChoiceReputation', T('Standing a choice wins'), 0, 1000, 50, v => String(Math.trunc(v)), T('With the faction that likes the choice; the other loses half.'));
       p.slider(story, 'PersonalJourney.Saga', T('Tasks that begin a story'), 0, 100, 5, percent,
         T('At 100 the journey is one long tale: every task gives its reason and ties into what came before.'));
       p.slider(story, 'PersonalJourney.Travel.Chance', T('Journeys to another land'), 0, 50, 1, percent,

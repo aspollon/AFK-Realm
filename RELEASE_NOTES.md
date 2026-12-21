@@ -2,6 +2,7 @@
 
 - **The world remembers you.** With the newest Ollama chat module, guards, merchants and farmers answer when you target them and speak; they know what you did, word of your deeds travels from village to land, and bots pass the rumours on. Set it up on the new *Memory & townsfolk* tab of the Ollama chat page.
 - **Reputation from Personal Journey tasks**, as with the game's own quests.
+- **An endless saga with choices** in Personal Journey: acts planned ahead, local errands between, a climax and a choice with consequences after every act.
 
 # AFK Realm 1.3.106
 
