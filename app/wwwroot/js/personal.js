@@ -43,6 +43,19 @@ export function personalSetup() {
       p.slider(time, 'PersonalJourney.OfferLifetime', T('An offered task waits'), 60, 3600, 60, v => F('{0} min', v / 60));
       p.slider(time, 'PersonalJourney.DeclineCooldown', T('Pause after abandoning a task'), 0, 600, 10, v => F('{0} s', v));
 
+      // ---- events
+      p.tab(T('World events'));
+      const ev = p.card(T('The world stirs'), T('Now and then something happens where a journeying hero is, fitting the zone and the saga: a raid on the village, a champion abroad, a captive to free, a lost traveller, a feast, for the highest levels a world boss. Everyone near takes part: the task lands in their quest log, marked on the map. Only while the hero holds a task and the next one is written, so the story is never held up; never in the capitals.'), 'globe');
+      p.toggle(ev, 'PersonalJourney.Events.Enable', T('World events'));
+      p.slider(ev, 'PersonalJourney.Events.Chance', T('Chance per minute'), 0, 30, 1, percent);
+      p.slider(ev, 'PersonalJourney.Events.HeroCooldown', T('Pause around one hero'), 300, 14400, 300, v => F('{0} min', Math.trunc(v / 60)));
+      p.slider(ev, 'PersonalJourney.Events.ZoneCooldown', T('Pause in one zone'), 300, 14400, 300, v => F('{0} min', Math.trunc(v / 60)));
+      p.slider(ev, 'PersonalJourney.Events.Minutes', T('An event lasts at most'), 5, 120, 5, v => F('{0} min', v));
+      p.slider(ev, 'PersonalJourney.Events.MaxFoes', T('Foes in a raid, at most'), 6, 60, 1, String, T('All waves together; a raid grows with the people there to meet it.'));
+      p.slider(ev, 'PersonalJourney.Events.PeaceSeconds', T('A place won back stays peaceful'), 0, 14400, 300, v => v === 0 ? T('off') : F('{0} min', Math.trunc(v / 60)));
+      p.slider(ev, 'PersonalJourney.Events.Revenge', T('Foes strike back after a choice'), 0, 100, 5, percent, T('Part of the saga\'s choices whose foes then raid the hero\'s village.'));
+      p.slider(ev, 'PersonalJourney.Events.WorldBoss', T('World bosses'), 0, 100, 5, percent, T('Part of the events of heroes from level 55 that may be a world boss.'));
+
       // ---- rewards
       p.tab(T('Rewards'));
       const pay = p.card(T('Coin and gear'), T('Every task pays coin and experience; an item only now and then, chosen from what creatures drop and suited to the hero\'s class. A task without an item pays twice the coin.'), 'auction');
