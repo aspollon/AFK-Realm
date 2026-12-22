@@ -1,3 +1,7 @@
+# AFK Realm 1.3.109
+
+- **CoA Custom 2.0.8:** the new Dreamtalon (a sabretooth raptor of the Emerald Dream, Alliance, male only) is playable with its racials, and the fixes of the release (chat for the Forgotten and the Twins, the Beginner's Book in Deathknell, Resilient Constitution for the vanilla classes) come along.
+
 # AFK Realm 1.3.108
 
 - The server build no longer stops at the racial patch after the CoA core update of 21 December.

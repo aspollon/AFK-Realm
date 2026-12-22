@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.109
+
+- **CoA Custom 2.0.8.** Its new race, the Dreamtalon (64, Alliance, male only), starts like the Night Elf. `69_fixes_2026_12.sql` (the Forgotten and the Twins can chat again, the Beginner's Book of Ascension in Deathknell, Resilient Constitution for the vanilla classes) and `70_dreamtalon.sql` (its racials, hatchlings and start) run with the other world content. Call of the Pack and Pack Frenzy come with mod-custom-races.
+
 ## 1.3.108
 
 - The racial patch follows CoA core 5e85c0f: its script list moved, so the build no longer stops at it.

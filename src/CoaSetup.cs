@@ -661,7 +661,8 @@ namespace CoAInstaller
         // The base race CoA Custom gives its races: its RACIAL table for the first 31 races and a
         // same-faction stock race for the Esteria races above them. 2.0.3: the Sureki (86) start like the
         // Night Elf, the Snagtooth (94) like the Gnome (64_sureki_start.sql, 62_snagtooth.sql). 2.0.7: the Quillboar (108) like
-        // the Tauren, the Satyr (117) like the Blood Elf, the Tortollan (126) like the Dwarf (65_tsq_races.sql).
+        // the Tauren, the Satyr (117) like the Blood Elf, the Tortollan (126) like the Dwarf (65_tsq_races.sql). 2.0.8: the
+        // Dreamtalon (64) like the Night Elf (70_dreamtalon.sql).
         static readonly Dictionary<int, string> CoaBaseByRace = new Dictionary<int, string>
         {
             { 9, "Orc" }, { 12, "Troll" }, { 13, "NightElf" }, { 14, "Human" }, { 15, "Dwarf" },
@@ -671,7 +672,7 @@ namespace CoAInstaller
             { 47, "NightElf" }, { 48, "Dwarf" }, { 49, "Orc" }, { 50, "NightElf" }, { 51, "Undead" },
             { 53, "Orc" }, { 54, "Human" }, { 55, "Orc" }, { 56, "BloodElf" }, { 57, "Orc" },
             { 58, "Orc" }, { 59, "NightElf" }, { 60, "BloodElf" }, { 61, "NightElf" }, { 62, "Draenei" },
-            { 63, "BloodElf" }, { 66, "Tauren" }, { 67, "Gnome" }, { 68, "Dwarf" }, { 69, "Tauren" },
+            { 63, "BloodElf" }, { 64, "NightElf" }, { 66, "Tauren" }, { 67, "Gnome" }, { 68, "Dwarf" }, { 69, "Tauren" },
             { 70, "Orc" }, { 71, "Human" }, { 74, "Troll" }, { 75, "Human" }, { 78, "Human" },
             { 79, "Human" }, { 82, "Human" }, { 83, "Orc" }, { 86, "NightElf" }, { 87, "Orc" }, { 90, "Undead" }, { 94, "Gnome" },
             { 97, "Human" }, { 98, "Orc" }, { 99, "Human" }, { 100, "Human" }, { 101, "Undead" },
