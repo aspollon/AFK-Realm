@@ -1,11 +1,14 @@
 # Changelog
 
+## 1.3.108
+
+- The racial patch follows CoA core 5e85c0f: its script list moved, so the build no longer stops at it.
+
 ## 1.3.107
 
 - Ollama chat: a new tab, **Memory & townsfolk**: the world's memory of real players (how much goes into a prompt, how fast word travels, bots passing on rumours, conversations remembered) and townsfolk who answer when spoken to, speak first and may ask for help.
 - Personal Journey: tasks raise reputation with the quest giver's faction (can be turned off on its setup page).
 - Personal Journey: settings for the saga - acts per saga, tasks per act, a choice after every act and the standing it wins.
-- The racial patch follows CoA core 5e85c0f: its script list moved, so the build no longer stops at it.
 - Personal Journey: a World events tab - how often the world stirs around a hero, how long an event lasts, how big a raid gets, foes striking back after a choice, world bosses.
 
 ## 1.3.106

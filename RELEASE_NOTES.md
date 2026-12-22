@@ -1,3 +1,7 @@
+# AFK Realm 1.3.108
+
+- The server build no longer stops at the racial patch after the CoA core update of 21 December.
+
 # AFK Realm 1.3.107
 
 - **The world remembers you.** With the newest Ollama chat module, guards, merchants and farmers answer when you target them and speak; they know what you did, word of your deeds travels from village to land, and bots pass the rumours on. Set it up on the new *Memory & townsfolk* tab of the Ollama chat page.
