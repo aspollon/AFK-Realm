@@ -245,10 +245,25 @@ namespace CoAInstaller
         /// <summary>Where the CoA-Custom\files tree is below the chosen race folder.</summary>
         public static string PackageRoot(string raceFolder)
         {
+            // the folder itself, or one or two levels down: a ZIP extracted into a folder of its own name adds one
             try
             {
-                foreach (var dir in Directory.GetDirectories(raceFolder, "CoA-Custom", SearchOption.TopDirectoryOnly))
-                    if (Directory.Exists(Path.Combine(dir, "files"))) return dir;
+                if (string.Equals(Path.GetFileName(raceFolder.TrimEnd('\\', '/')), "CoA-Custom", StringComparison.OrdinalIgnoreCase) &&
+                    Directory.Exists(Path.Combine(raceFolder, "files")))
+                    return raceFolder;
+                var level = new List<string> { raceFolder };
+                for (int depth = 0; depth < 3 && level.Count > 0; depth++)
+                {
+                    var next = new List<string>();
+                    foreach (var parent in level)
+                    {
+                        foreach (var dir in Directory.GetDirectories(parent, "CoA-Custom", SearchOption.TopDirectoryOnly))
+                            if (Directory.Exists(Path.Combine(dir, "files"))) return dir;
+                        if (depth < 2)
+                            next.AddRange(Directory.GetDirectories(parent));
+                    }
+                    level = next;
+                }
             }
             catch { }
             return null;

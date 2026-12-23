@@ -64,7 +64,8 @@ namespace CoAInstaller
             if (!inst.IsInstalled) return Fail(L.F("No complete AFK Realm server in: {0}", o.Server));
 
             string packRoot = PackageRoot(o.Package);
-            if (packRoot == null) return Fail(L.F("No CoA-Custom\\files tree found in: {0}", o.Package));
+            if (packRoot == null) return Fail(L.F("No CoA-Custom\\files tree found in: {0}", o.Package) + " " +
+                L.T("Pick the folder where CoA-Custom-V2.0.8-Server.zip and the 12 Client zips of the CoA Custom release are extracted, or let AFK Realm download them. The CoA-Custom-client.zip AFK Realm makes for players is not the package."));
             string files = Path.Combine(packRoot, "files");
             string clientSource = Path.Combine(files, "client");
             string clientRoot = Path.Combine(files, "client_root");

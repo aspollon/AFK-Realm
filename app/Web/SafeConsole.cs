@@ -19,14 +19,23 @@ namespace CoAInstaller.Web
         SafeConsole(TextWriter inner) { this.inner = inner; }
         public override Encoding Encoding { get { return inner.Encoding; } }
 
+        static bool installed;
+
+        // Once only: Console.SetOut wraps the writer in a synchronized one, so an "is SafeConsole" test never held and
+        // every install wrapped again - the fifth CoA install wrote each line five times into its log.
         public static void Install()
         {
-            try
+            lock (typeof(SafeConsole))
             {
-                if (!(Console.Out is SafeConsole)) Console.SetOut(new SafeConsole(Console.Out));
-                if (!(Console.Error is SafeConsole)) Console.SetError(new SafeConsole(Console.Error));
+                if (installed) return;
+                installed = true;
+                try
+                {
+                    Console.SetOut(new SafeConsole(Console.Out));
+                    Console.SetError(new SafeConsole(Console.Error));
+                }
+                catch { }
             }
-            catch { }
         }
 
         void Do(Action<TextWriter> write)
