@@ -1,3 +1,8 @@
+# AFK Realm 1.3.110
+
+- **CoA Custom install:** AFK Realm finds the package even one or two folders deeper, and tells you straight away if you picked the player ZIP instead of the CoA Custom release.
+- **Ollama chat:** the playerbots' own AI chat (CoA Mind) is switched off when the Ollama chat module is installed, so bots no longer answer twice.
+
 # AFK Realm 1.3.109
 
 - **CoA Custom 2.0.8:** the new Dreamtalon (a sabretooth raptor of the Emerald Dream, Alliance, male only) is playable with its racials, and the fixes of the release (chat for the Forgotten and the Twins, the Beginner's Book in Deathknell, Resilient Constitution for the vanilla classes) come along.
