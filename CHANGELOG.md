@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.113
+
+- New module in Modules by AFK Realm: mod-seamless-sea (Kalibros' Seamless Sea from Esteria: own ships, open sea between the continents without loading screens). Its client archives (Patch-ZZZ…Seamless*.MPQ, about 850 MB) are files of the module's newest release; AFK Realm puts them into the owner's game when the module's add-ons are installed and removes them with the module, and the player ZIP / AFK Client carry them (SeamlessClient.cs).
+
 ## 1.3.112
 
 - Freeborn gets its own setup page (Manage › Modules › Set up Freeborn): the ways, starting standing, the choice window and bots of any people.

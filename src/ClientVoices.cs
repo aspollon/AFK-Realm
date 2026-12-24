@@ -696,8 +696,8 @@ namespace CoAInstaller
 
         // ------------------------------------------------------------------------------------ GitHub releases
 
-        sealed class Asset { public string Name, Url; public long Size; }
-        sealed class Release { public string Tag; public List<Asset> Assets = new List<Asset>(); }
+        internal sealed class Asset { public string Name, Url; public long Size; }
+        internal sealed class Release { public string Tag; public List<Asset> Assets = new List<Asset>(); }
 
         static HttpWebRequest Request(string url, int timeout)
         {
@@ -718,7 +718,7 @@ namespace CoAInstaller
                 return reader.ReadToEnd();
         }
 
-        static Release LatestRelease(string repo, Func<string, bool> wanted)
+        internal static Release LatestRelease(string repo, Func<string, bool> wanted)
         {
             string json;
             string url = "https://api.github.com/repos/" + repo + "/releases/latest";
@@ -748,7 +748,7 @@ namespace CoAInstaller
         }
 
         /// <summary>A release file into downloads, resumed where an earlier attempt stopped.</summary>
-        static string Fetch(Release rel, Asset asset, string downloads, Action<string, long, long> report)
+        internal static string Fetch(Release rel, Asset asset, string downloads, Action<string, long, long> report)
         {
             string target = Path.Combine(downloads, asset.Name);
             if (File.Exists(target) && new FileInfo(target).Length == asset.Size) return target;

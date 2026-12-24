@@ -587,6 +587,9 @@ namespace CoAInstaller
                 done.Add(L.F("{0} removed (its module is no longer installed)", name));
             }
             SaveRecord(inst, record);
+            // Seamless Sea's sea maps and ship data: release files of the module, not an add-on folder
+            try { string sea = SeamlessClient.Ensure(inst, client, null); if (sea.Length > 0) done.Add(sea); }
+            catch (Exception e) { done.Add(L.F("Seamless Sea's client files could not be fetched ({0})", e.Message)); }
             if (clearCache)
             {
                 string cache = Os.Resolve(client, "Cache");

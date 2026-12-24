@@ -632,6 +632,8 @@ namespace CoAInstaller.Web
                     string file = Path.Combine(client, "Data", name);
                     if (File.Exists(file)) result.Add(file);
                 }
+                // Seamless Sea's archives (SeamlessClient puts them there while the module is installed)
+                result.AddRange(Directory.GetFiles(Path.Combine(client, "Data")).Where(f => SeamlessClient.IsArchive(Path.GetFileName(f))).OrderBy(f => f));
             }
             catch { }
             return result;
@@ -672,6 +674,8 @@ namespace CoAInstaller.Web
             {
                 progress(L.F("AFK64.exe could not be fetched ({0}); the exe already in the game folder is used.", e.Message), 0, 0);
             }
+            try { string sea = SeamlessClient.Ensure(inst, client, (t, a, b) => progress(t, (int)Math.Min(a / 1048576, int.MaxValue), (int)Math.Min(b / 1048576, int.MaxValue))); if (sea.Length > 0) progress(sea, 0, 0); }
+            catch (Exception e) { progress(L.F("Seamless Sea's client files could not be fetched ({0}); the pack carries what your game has.", e.Message), 0, 0); }
             var withheld = ClientAddons.WithheldNames(inst);
             var addons = ClientAddons.Find(inst, client);
             // the add-ons of his own game the owner hands out (Game client > Add-ons for your players)
