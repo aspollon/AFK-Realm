@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.111
+
+- New module in Modules by AFK Realm: mod-freeborn (a way of one's own: Alliance, Horde or Freeborn for every people, any starting area, bots of any people on either side; new character creation, needs AFK64).
+- The newest AFK64 client (Living Voices 0.7.25): ship previews, Zandalari destroyers, coasts across the Great Sea on the horizon, CDN misses after a dropped connection no longer block a model for a day.
+
 ## 1.3.110
 
 - CoA Custom install: the package folder is also found one or two folders down (a ZIP extracted into a folder of its own name), and choosing the player ZIP AFK Realm makes instead of the package now says so.

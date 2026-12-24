@@ -1,3 +1,8 @@
+# AFK Realm 1.3.111
+
+- **New module: Freeborn.** Every people in one list, then your way: Alliance, Horde or **Freeborn** - at war with no one, welcome everywhere, quests of both sides - and any starting area. Bots of every people on either side too. Install it under Manage › Modules › Modules by AFK Realm; it brings a new character creation (needs the AFK64 client, which AFK Realm installs).
+- **New game client:** update the voices (Living Voices 0.7.25) for the newest AFK64.exe, then build the player pack again.
+
 # AFK Realm 1.3.110
 
 - **CoA Custom install:** AFK Realm finds the package even one or two folders deeper, and tells you straight away if you picked the player ZIP instead of the CoA Custom release.
