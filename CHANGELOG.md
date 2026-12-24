@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.112
+
+- Freeborn gets its own setup page (Manage › Modules › Set up Freeborn): the ways, starting standing, the choice window and bots of any people.
+
 ## 1.3.111
 
 - New module in Modules by AFK Realm: mod-freeborn (a way of one's own: Alliance, Horde or Freeborn for every people, any starting area, bots of any people on either side; new character creation, needs AFK64).

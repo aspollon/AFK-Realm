@@ -1,3 +1,7 @@
+# AFK Realm 1.3.112
+
+- **Set up Freeborn:** the new module gets its own page under Manage › Modules: who may join which side, the starting standing with every people, how long a new character may still choose its way, and bots of any people on either side.
+
 # AFK Realm 1.3.111
 
 - **New module: Freeborn.** Every people in one list, then your way: Alliance, Horde or **Freeborn** - at war with no one, welcome everywhere, quests of both sides - and any starting area. Bots of every people on either side too. Install it under Manage › Modules › Modules by AFK Realm; it brings a new character creation (needs the AFK64 client, which AFK Realm installs).

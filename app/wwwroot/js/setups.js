@@ -36,6 +36,36 @@ export function flyingSetup() {
   });
 }
 
+// ---------------------------------------------------------------- Freeborn
+
+export function freebornSetup() {
+  const P = 'Freeborn.';
+  const Standing = v => {
+    const n = Math.trunc(v);
+    const word = n >= 42000 ? T('Exalted') : n >= 21000 ? T('Revered') : n >= 9000 ? T('Honored') : n >= 3000 ? T('Friendly')
+      : n >= 0 ? T('Neutral') : n >= -3000 ? T('Unfriendly') : n >= -6000 ? T('Hostile') : T('Hated');
+    return word + ' (' + n + ')';
+  };
+  return setupPage({
+    file: 'modules/mod_freeborn.conf', title: T('Freeborn'), subtitle: T('mod-freeborn  ·  modules\\mod_freeborn.conf'),
+    icon: 'accounts', masterKey: P + 'Enable', masterText: T('Ways of one\'s own on'),
+    build(p) {
+      p.tab(T('The ways'));
+      const ways = p.card(T('Who may go where'), T('At creation every character picks its way: Alliance, Horde, Freeborn (at war with no one) or Freeborn cast out (every people hostile). Switched off, every character follows its race\'s side again; chosen ways stay stored.'), 'accounts');
+      p.toggle(ways, P + 'RacesForAll', T('Any race may join either side'), T('An Alliance tauren, a Horde human. Off: only Freeborn are free in their race.'));
+      p.slider(ways, P + 'ClaimMinutes', T('A new character may still choose for'), 5, 240, 5, v => F('{0} min', Math.trunc(v)), T('Played time at level 1. The creation screen sends the choice at the first login.'));
+      const standing = p.card(T('Standing at the start'), T('How the peoples greet a new character. Below Neutral, vendors and quest givers turn away.'), 'globe');
+      p.slider(standing, P + 'FreebornStanding', T('A Freeborn with every people'), 0, 9000, 500, Standing);
+      p.slider(standing, P + 'HomeStanding', T('At home, for one who joined the other side'), 0, 9000, 500, Standing);
+      p.slider(standing, P + 'OutcastStanding', T('A cast out Freeborn with every people'), -6000, 0, 500, Standing, T('Hostile: guards attack on sight.'));
+      p.tab(T('Bots'));
+      const bots = p.card(T('Bots of every people'), T('New random bots may be of any race on either side, custom races included. Bots made before keep their side.'), 'accounts');
+      p.toggle(bots, P + 'BotsAnySide', T('Bots of any race on either side'));
+      p.note(T('After a change, restart the server. Races that crash a client stay out through mod-playerbots\' own race filter.'));
+    }
+  });
+}
+
 // ---------------------------------------------------------------- auction house bots
 
 export function auctionSetup() {

@@ -264,6 +264,8 @@ export function manager() {
         primary(T('Set up Hearth & Home …'), setup('hearth.js', 'hearthSetup'))),
       moduleCard(m.personal, T('Personal Journey'), T('Quests written for each character by the language model: one long story with reasons, journeys across zones and continents, rewards and heirlooms, and the Adventurer\'s Journal.'), 'journey',
         primary(T('Set up Personal Journey …'), setup('personal.js', 'personalSetup'))),
+      moduleCard(m.freeborn, T('Freeborn'), T('A way of one\'s own at character creation: Alliance, Horde or Freeborn for every people, starting standing, how long a new character may still choose, and bots of any people on either side.'), 'accounts',
+        primary(T('Set up Freeborn …'), setup('setups.js', 'freebornSetup'))),
       moduleCard(m.ollama, T('Ollama chat'), T('Bots whose chat comes from a language model: the connection to Ollama, how often bots talk on their own, and roleplay.'), 'accounts',
         primary(T('Set up Ollama chat …'), setup('setups.js', 'ollamaSetup'))),
       moduleCard(m.immersion, T('Immersion Life'), T('The population of cities and towns, questing, legendary residents, PvP Life and Fishing Life for mod-playerbots-immersion. PvP Life and Fishing Life are off by default; the legendary residents are on.'), 'accounts',
