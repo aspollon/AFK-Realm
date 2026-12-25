@@ -1391,7 +1391,8 @@ function Get-PatchStamp {
     $own = @(Get-OwnPatches | ForEach-Object {
         'own/{0}/{1}:{2}' -f $_.Target, $_.File.Name, (Get-FileHash -LiteralPath $_.File.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     })
-    return ((@($parts) + $own) -join ';')
+    $fixes = @(Get-ModuleFixes | ForEach-Object { 'fix/{0}:{1}' -f [IO.Path]::GetFileName($_.File), (Get-FileHash -LiteralPath $_.File -Algorithm SHA256).Hash.ToLowerInvariant() })
+    return ((@($parts) + $own + $fixes) -join ';')
 }
 # The owner's own patches (Patches\core\*.patch, Patches\mod-playerbots\*.patch; .diff too), in name order.
 function Get-OwnPatches {
@@ -1514,6 +1515,7 @@ function Find-Updates([string]$Git) {
     }
     $modules = Join-Path $Paths.Source 'modules'
     if ($CoreOnly) { Write-Log 'Core only: the modules stay at the versions the server has.' Cyan; return ,$changes }
+    Reset-ModuleFixes $Git   # AFK's fixes are not local changes: they go in again after the update
     foreach ($dir in @(Get-ChildItem $modules -Directory -ErrorAction SilentlyContinue)) {
         if ($dir.FullName -eq $Paths.Playerbots -or $dir.FullName -eq $Paths.DungeonClear -or -not (Test-Path (Join-Path $dir.FullName '.git'))) { continue }
         $upstream = Get-ProgramOutput $Git @('-C', $dir.FullName, 'rev-parse', '--abbrev-ref', '@{u}')
@@ -2509,6 +2511,42 @@ function Restore-ModuleLedgers([string]$Root) {
     }
 }
 
+# Fixes for modules of other authors that broke on the CoA core (patches-modules\<module>--<what>.patch, e.g.
+# mod-aoe-loot after an upstream change for stock AzerothCore). The module folder is reset before each update and
+# each build, so its own updates still come in; a fix that no longer fits or is upstream already is left out.
+function Get-ModuleFixes {
+    $folder = Join-Path $PSScriptRoot 'patches-modules'
+    if (-not $IsCoa -or -not (Test-Path -LiteralPath $folder)) { return @() }
+    foreach ($f in @(Get-ChildItem -LiteralPath $folder -Filter '*--*.patch' | Sort-Object Name)) {
+        $name = $f.Name.Substring(0, $f.Name.IndexOf('--'))
+        $dir = Join-Path $Paths.Modules $name
+        if (Test-Path (Join-Path $dir '.git')) { [pscustomobject]@{ Module = $name; Folder = $dir; File = $f.FullName } }
+    }
+}
+function Reset-ModuleFixes([string]$Git) {
+    foreach ($dir in @(Get-ModuleFixes | Select-Object -ExpandProperty Folder -Unique)) {
+        [void](Invoke-Program $Git @('-C', $dir, 'reset', '--hard', '--quiet', 'HEAD') -AllowFailure)
+    }
+}
+function Invoke-ModuleFixes([string]$Git) {
+    foreach ($fix in @(Get-ModuleFixes)) {
+        $label = 'AFK Realm: ' + [IO.Path]::GetFileName($fix.File)
+        $tempPatch = Join-Path ([IO.Path]::GetTempPath()) ('afk-module-fix-' + [guid]::NewGuid().ToString('N') + '.patch')
+        try {
+            $text = [IO.File]::ReadAllText($fix.File).Replace("`r`n", "`n")
+            [IO.File]::WriteAllText($tempPatch, $text, (New-Object Text.UTF8Encoding($false)))
+            $apply = @('-C', $fix.Folder, 'apply', '--ignore-whitespace', '--whitespace=nowarn')
+            if ((Invoke-Program $Git ($apply + @('--check', $tempPatch)) -AllowFailure) -eq 0 -and (Invoke-Program $Git ($apply + @($tempPatch)) -AllowFailure) -eq 0) {
+                Write-Log "$label - applied to $($fix.Module) so it builds on the CoA core." Green
+            } elseif ((Invoke-Program $Git ($apply + @('--reverse', '--check', '--quiet', $tempPatch)) -AllowFailure) -eq 0) {
+                Write-Log "$label - $($fix.Module) does this itself now, not needed any more."
+            } else {
+                Write-Log "$label - $($fix.Module) has changed, the fix does not fit any more; built as it is." Yellow
+            }
+        } finally { Remove-Item $tempPatch -Force -ErrorAction SilentlyContinue }
+    }
+}
+
 function Get-PatchTarget([string]$Target) {
     switch ($Target) {
         'core' { return $Paths.Source }
@@ -2727,6 +2765,7 @@ function Save-HandChanges([string]$Git) {
 # Module folders inside the core tree are not tracked by it and stay as they are.
 function Reset-PatchedSources([string]$Git) {
     Save-HandChanges $Git
+    Reset-ModuleFixes $Git
     foreach ($folder in @($Paths.Source, $Paths.Playerbots)) {
         if (-not (Test-Path (Join-Path $folder '.git'))) { continue }
         [void](Invoke-Program $Git @('-C', $folder, 'reset', '--hard', '--quiet', 'HEAD') -AllowFailure)
@@ -2875,6 +2914,7 @@ function Invoke-BuiltInPatches([string]$Git, [switch]$Quiet) {
 function Invoke-ModulePatches([string]$Git, [switch]$Quiet) {
     Reset-PatchedSources $Git
     Invoke-BuiltInPatches $Git -Quiet:$Quiet
+    Invoke-ModuleFixes $Git
     $script:ModuleLinkage = @{}
     foreach ($manifest in @(Get-ModuleManifests)) {
         foreach ($patch in (Get-ManifestList $manifest.Data 'patches')) {

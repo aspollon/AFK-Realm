@@ -1,0 +1,22 @@
+diff --git a/src/aoe_loot.cpp b/src/aoe_loot.cpp
+index 4deb453..7ea6b76 100644
+--- a/src/aoe_loot.cpp
++++ b/src/aoe_loot.cpp
+@@ -383,7 +383,7 @@ namespace
+         if (!group)
+             return false;
+ 
+-        std::vector<Roll const*> rolls = group->GetRolls();
++        auto const rolls = group->GetRolls();
+ 
+         return std::any_of(rolls.begin(), rolls.end(),
+             [&](Roll const* roll)
+@@ -466,7 +466,7 @@ namespace
+         if (!group)
+             return 0;
+ 
+-        std::vector<Roll const*> rolls = group->GetRolls();
++        auto const rolls = group->GetRolls();
+ 
+         return std::count_if(rolls.begin(), rolls.end(),
+             [&](Roll const* roll)

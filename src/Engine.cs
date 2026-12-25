@@ -135,7 +135,7 @@ namespace CoAInstaller
             // The patches for another core (patches-esteria\) and for the EsteriaWoW game client (patches-wowdecomp\) go
             // into folders of their own the same way.
             var folders = new Dictionary<string, string> { { "CoAInstaller.engine.patches.", patches } };
-            foreach (string other in new[] { "patches-esteria", "patches-wowdecomp" })
+            foreach (string other in new[] { "patches-esteria", "patches-wowdecomp", "patches-modules" })
             {
                 string folder = Path.Combine(dir, other);
                 try { if (Directory.Exists(folder)) Directory.Delete(folder, true); } catch { }

@@ -1,3 +1,7 @@
+# AFK Realm 1.3.114
+
+- **The server builds again with mod-aoe-loot.** Its update of 23 December was made for plain AzerothCore and stopped the CoA build; AFK Realm now fixes it on the fly while building. Just run *Install updates* again.
+
 # AFK Realm 1.3.113
 
 - **New module: Seamless Sea.** Buy a ship from a shipwright and sail from continent to continent without a loading screen: hulls from rowboat to Zandalari destroyer, cargo, salvage from wrecks, pirates, cannons, and a deck you can walk and furnish. Made by Kalibros for Esteria and brought to CoA with his permission. Install it under Manage › Modules › Modules by AFK Realm; AFK Realm then downloads its sea maps (about 850 MB) into your game, and your next player pack carries them to your players. Needs the AFK64 client (update the voices).

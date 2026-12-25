@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.114
+
+- Fixes for other authors' modules that broke on the CoA core (engine/patches-modules/<module>--<what>.patch): reset before each module update and build, applied after AFK's core patches, left out once upstream fits again. First one: mod-aoe-loot after its 23 December update for stock AzerothCore (Group::GetRolls returns std::vector<Roll*> in the CoA core).
+
 ## 1.3.113
 
 - New module in Modules by AFK Realm: mod-seamless-sea (Kalibros' Seamless Sea from Esteria: own ships, open sea between the continents without loading screens). Its client archives (Patch-ZZZ…Seamless*.MPQ, about 850 MB) are files of the module's newest release; AFK Realm puts them into the owner's game when the module's add-ons are installed and removes them with the module, and the player ZIP / AFK Client carry them (SeamlessClient.cs).

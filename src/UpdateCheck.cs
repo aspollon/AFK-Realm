@@ -370,6 +370,9 @@ namespace CoAInstaller
             string changes = RunGit(git, "-C", folder, "status", "--porcelain", "--untracked-files=no");
             if (changes == null) return false;
             if (changes.Trim().Length == 0) return true;
+            // AFK's own fix for this module (engine/patches-modules): the update resets it first and applies it again.
+            string fix = "CoAInstaller.engine.patches-modules." + Path.GetFileName(folder.TrimEnd('\\', '/')) + "--";
+            if (System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceNames().Any(n => n.StartsWith(fix, StringComparison.Ordinal))) return true;
             string ahead = RunGit(git, "-C", folder, "rev-list", "--count", "@{u}..HEAD");
             if (ahead == null || ahead.Trim() != "0") return false;
             string changed = RunGit(git, "-C", folder, "diff", "--name-only", "HEAD");
