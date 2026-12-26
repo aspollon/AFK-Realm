@@ -1,5 +1,6 @@
 # AFK Realm 1.3.115
 
+- **AFK Client clears the game's Cache on every start.** Before, it did so only after an update, so changes made on the server in between (modules, database tweaks) could still show old values.
 - **Russian and Chinese:** the Immersion Life description and the loot filter texts showed only question marks. Fixed.
 
 # AFK Realm 1.3.114

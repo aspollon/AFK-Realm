@@ -56,6 +56,9 @@ internal static class Game
         string exe = FindExe(folder);
         if (exe == null) throw new InvalidOperationException("The game folder has no AFK64.exe, CoACustomRace.exe, CoA64.exe, Ascension.exe or Wow.exe.");
         if (IsRunning(folder)) throw new InvalidOperationException("The game is already running.");
+        // Module and database changes alter items, creatures and quests without a new server revision; the client
+        // would keep showing the old values from its Cache, so every start begins with an empty one.
+        try { string cache = Path.Combine(folder, "Cache"); if (Directory.Exists(cache)) Directory.Delete(cache, true); } catch { }
         Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = folder, UseShellExecute = true });
     }
 

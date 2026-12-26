@@ -2,6 +2,7 @@
 
 ## 1.3.115
 
+- AFK Client: the game's Cache folder is cleared on every start, not only after an update, so changed items, creatures and quests always show their current values.
 - Russian and Simplified Chinese: thirteen texts (the Immersion Life module card and the loot filter on the Auctions page) had been saved as question marks; translated again.
 
 ## 1.3.114
