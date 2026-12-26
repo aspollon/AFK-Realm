@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.118
+
+- AFK Client: Settings › Spoken Players voices installs the voicepack on the player's own PC (Spoken.cs); the Voices page offers its button only where AFK Realm runs on the playing Windows PC and otherwise points players to the AFK Client.
+
 ## 1.3.117
 
 - Voices page: Companion Voice can speak with sahnetee's Spoken Players voicepack (SAPI voices, one per people and sex, installed by its own setup). New switch "Speak with the Spoken Players voices" (spoken in AFKDefaults.lua) and the button "Install Spoken Players voicepack", which downloads the setup from spokenplayers.sahnet.ee and starts it; the page shows how many of its voices Windows has (ClientVoices.SpokenVoices). Needs the voices release 0.7.28.

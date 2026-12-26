@@ -140,6 +140,9 @@ internal sealed class MainForm : Form
             case "portal":
                 Game.OpenUrl(_config?.PortalUrl);
                 return;
+            case "spoken":
+                await InstallSpoken();
+                return;
             case "client":
                 Game.OpenUrl(_config?.ClientDownloadUrl);
                 return;
@@ -147,6 +150,29 @@ internal sealed class MainForm : Form
             case "login":
                 await AccountAsync(action == "register", data);
                 return;
+        }
+    }
+
+    async Task InstallSpoken()
+    {
+        if (_busy) return;
+        SetBusy(true);
+        SendState();
+        try
+        {
+            int n = await Spoken.InstallAsync((text, percent) => ShowProgress(new UpdateProgress(text, percent)));
+            _progress = 100;
+            SetStatus(n > 0 ? "Spoken Players voicepack: " + n + " voices installed. Companion Voice speaks with them." : "The Spoken Players voicepack was not installed.", n > 0 ? "ok" : "warn");
+        }
+        catch (Exception ex)
+        {
+            _progress = 0;
+            SetStatus("Spoken Players voicepack: " + ex.Message, "bad");
+        }
+        finally
+        {
+            _busy = false;
+            SendState();
         }
     }
 
@@ -416,6 +442,7 @@ internal sealed class MainForm : Form
                 version = _manifest?.Version ?? _config?.Version ?? "",
                 portalUrl = _config?.PortalUrl ?? "",
                 manifestUrl = _config?.ManifestUrl ?? "",
+                spokenVoices = Spoken.Voices(),
                 hdOn = _state.HdOn,
                 hbOn = _state.HbOn,
                 hbOffered = HdSwitches.HbOffered(_manifest),

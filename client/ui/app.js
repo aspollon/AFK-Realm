@@ -48,7 +48,11 @@ function render(next) {
   $("hb").checked = !!state.hbOn;
   $("hbRow").hidden = !state.hbOffered;
   $("visuals").value = String(state.visuals ?? 1);
-  $("hd").disabled = $("hb").disabled = $("visuals").disabled = disabled;
+  $("hd").disabled = $("hb").disabled = $("visuals").disabled = $("spoken").disabled = disabled;
+  $("spoken").textContent = state.spokenVoices > 0 ? "Update" : "Install";
+  $("spokenState").textContent = state.spokenVoices > 0
+    ? state.spokenVoices + " voices installed: chat, NPCs and quest texts speak with them"
+    : "Better voices for chat, NPCs and quest texts (sahnetee's free voicepack)";
   renderAccount();
   renderSetup();
   if (state.missing) $("missingModal").classList.add("open");
@@ -258,6 +262,7 @@ $("profile").addEventListener("click", () => openAccount(state.account ? "login"
 $("accountButton").addEventListener("click", () => openAccount(state.account ? "login" : "register"));
 $("client").addEventListener("click", () => send("client"));
 $("portal").addEventListener("click", () => send("portal"));
+$("spoken").addEventListener("click", () => { closeSettings(); send("spoken"); });
 $("setupPrimary").addEventListener("click", () => {
   const action = $("setupPrimary").dataset.action;
   if (action === "choose") send("choose");

@@ -10,16 +10,20 @@ export async function voicesDialog(folder) {
   const companion = toggle(T('Chat read aloud (Companion Voice): a voice per race and sex, made on this computer'), v.companion);
   const spoken = toggle(T('Speak with the Spoken Players voices (sahnetee\'s voicepack): every people its own voice, every NPC a voice of its own'), v.spoken);
   const spokenState = h('div.small.muted', {}, '');
-  const showSpoken = () => replace(spokenState, v.spokenVoices > 0
-    ? F('Spoken Players voicepack: {0} voices installed.', v.spokenVoices)
-    : T('Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.'));
-  showSpoken();
   const spokenBtn = secondary(T('Install Spoken Players voicepack'), async () => {
     if (!await confirm(T('This downloads sahnetee\'s Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?'))) return;
     const j = await runProgress(() => post('/api/voices/spoken', {}), T('Installing the Spoken Players voicepack …'));
     if (j && j.ok) await alert(j.message);
     await refreshState();
   });
+  // the voicepack lives on the PC that plays: a server on another machine (or Linux) cannot install it for anyone
+  if (meta.remote || !v.spokenLocal) spokenBtn.hidden = true;
+  const showSpoken = () => replace(spokenState, (meta.remote || !v.spokenLocal)
+    ? T('Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.')
+    : v.spokenVoices > 0
+    ? F('Spoken Players voicepack: {0} voices installed.', v.spokenVoices)
+    : T('Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.'));
+  showSpoken();
   const party = toggle(T('Party chat'), v.party), whisper = toggle(T('Whispers to me'), v.whisper);
   const say = toggle(T('Say (players and bots)'), v.say), yell = toggle(T('Yell (players and bots)'), v.yell);
   const npcSay = toggle(T('Say (NPCs)'), v.npcSay), npcYell = toggle(T('Yell (NPCs and bosses)'), v.npcYell);

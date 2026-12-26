@@ -3325,7 +3325,8 @@
     "Speak with the Spoken Players voices (sahnetee's voicepack): every people its own voice, every NPC a voice of its own": "使用 Spoken Players 语音（sahnetee 的语音包）：每个种族有自己的声音，每个 NPC 有专属声音",
     "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Spoken Players 语音包：未安装。没有它时使用 Companion Voice 的语音。",
     "Install Spoken Players voicepack": "安装 Spoken Players 语音包",
-    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "这会从 sahnetee 的网站下载 Spoken Players 安装程序并启动它。请在其中选择你的游戏和种族；Windows 会请求管理员权限。继续吗？"
+    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "这会从 sahnetee 的网站下载 Spoken Players 安装程序并启动它。请在其中选择你的游戏和种族；Windows 会请求管理员权限。继续吗？",
+    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "每位玩家在自己的电脑上安装 Spoken Players 语音包：AFK Client › 设置 › Spoken Players voices。"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} 是误存的：它只是把模块的补丁又撤掉了。它已被搁置，不再参与构建。"
 }

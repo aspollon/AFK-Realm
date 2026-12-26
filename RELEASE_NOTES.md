@@ -1,3 +1,7 @@
+# AFK Realm 1.3.118
+
+- **Spoken Players voices for your players, wherever your server runs.** The AFK Client now has *Settings › Spoken Players voices › Install*: it installs sahnetee's voicepack on the player's own PC. The Voices page only offers its own button when AFK Realm runs on the Windows PC you play on (on Linux it points players to the AFK Client).
+
 # AFK Realm 1.3.117
 
 - **Much better voices for chat, NPCs and journey texts.** Under *Game client › Voices* there is now a button *Install Spoken Players voicepack*: it fetches sahnetee's free voicepack from his site and starts its setup (choose your game and races there). With it every people speaks with its own voice, custom races included, every NPC keeps a voice of its own, and famous characters such as Brann, Thrall or the Lich King sound like themselves. Then press *Install* on the Voices page to get voices release 0.7.28.

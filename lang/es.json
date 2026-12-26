@@ -3325,7 +3325,8 @@
     "Speak with the Spoken Players voices (sahnetee's voicepack): every people its own voice, every NPC a voice of its own": "Hablar con las voces de Spoken Players (paquete de sahnetee): cada pueblo con su voz, cada PNJ con una voz propia",
     "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Paquete de voces Spoken Players: no instalado. Sin él hablan las voces de Companion Voice.",
     "Install Spoken Players voicepack": "Instalar el paquete de voces Spoken Players",
-    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Esto descarga el instalador de Spoken Players de sahnetee desde su web y lo inicia. Elige allí tu juego y tus razas; Windows pedirá permisos de administrador. ¿Continuar?"
+    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Esto descarga el instalador de Spoken Players de sahnetee desde su web y lo inicia. Elige allí tu juego y tus razas; Windows pedirá permisos de administrador. ¿Continuar?",
+    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Cada jugador instala el paquete de voces Spoken Players en su propio PC: AFK Client › Ajustes › Spoken Players voices."
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} se guardó por error: solo volvía a quitar los parches de los módulos. Se ha apartado y ya no entra en la compilación."
 }

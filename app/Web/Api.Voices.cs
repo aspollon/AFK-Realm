@@ -20,7 +20,7 @@ namespace CoAInstaller.Web
             {
                 client, host = s.Host == null ? null : System.IO.Path.GetFileName(s.Host), state, ready = client != null,
                 questInstalled = s.Quest != null,
-                spokenVoices = ClientVoices.SpokenVoices(), o.Spoken,
+                spokenVoices = ClientVoices.SpokenVoices(), spokenLocal = Environment.OSVersion.Platform == PlatformID.Win32NT, o.Spoken,
                 o.Quest, o.Companion, o.Party, o.Whisper, o.Say, o.Yell, o.NpcSay, o.NpcYell, o.CompanionsOnly, o.QuietInCombat, o.Volume, o.Speed
             };
         }
@@ -75,6 +75,8 @@ namespace CoAInstaller.Web
             // sahnetee's voicepack: its own setup, downloaded from his site and started (it asks for admin rights)
             Post(app, "/api/voices/spoken", a =>
             {
+                if (Environment.OSVersion.Platform != PlatformID.Win32NT)
+                    throw new UserError(L.T("Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices."));
                 return Jobs.Run(L.T("Installing the Spoken Players voicepack …"), (job, st) =>
                 {
                     string result = ClientVoices.InstallSpoken((t, x, y) =>
