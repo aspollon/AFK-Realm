@@ -1,8 +1,11 @@
 # Changelog
 
-## 1.3.115
+## 1.3.116
 
 - Seamless Sea: its ship archive carried whole client tables (CreatureDisplayInfo, Spell, Item and more) from the CoA client it was built from, read after everything else; they hid what CoA Custom 2.0.8 added (the Dreamtalon had no display and the character creation crashed) and AFK Realm's own patch. Those tables are now hidden in the ship archive and rebuilt as the client's current table plus the ship rows in patch-ZZZZZZZY-SeamlessTables.MPQ, again whenever the client's archives change.
+
+## 1.3.115
+
 - AFK Client: the game's Cache folder is cleared on every start, not only after an update, so changed items, creatures and quests always show their current values.
 - Russian and Simplified Chinese: thirteen texts (the Immersion Life module card and the loot filter on the Auctions page) had been saved as question marks; translated again.
 

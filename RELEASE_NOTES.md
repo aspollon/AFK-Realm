@@ -1,6 +1,9 @@
-# AFK Realm 1.3.115
+# AFK Realm 1.3.116
 
 - **Dreamtalon and other CoA Custom 2.0.8 changes now show with Seamless Sea installed.** Its ship data covered parts of the newer client data; AFK Realm now lays the ship rows over the current tables. Run *Install updates*, then update the game through the AFK Client.
+
+# AFK Realm 1.3.115
+
 - **AFK Client clears the game's Cache on every start.** Before, it did so only after an update, so changes made on the server in between (modules, database tweaks) could still show old values.
 - **Russian and Chinese:** the Immersion Life description and the loot filter texts showed only question marks. Fixed.
 
