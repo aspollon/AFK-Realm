@@ -1,3 +1,7 @@
+# AFK Realm 1.3.115
+
+- **Russian and Chinese:** the Immersion Life description and the loot filter texts showed only question marks. Fixed.
+
 # AFK Realm 1.3.114
 
 - **The server builds again with mod-aoe-loot.** Its update of 23 December was made for plain AzerothCore and stopped the CoA build; AFK Realm now fixes it on the fly while building. Just run *Install updates* again.

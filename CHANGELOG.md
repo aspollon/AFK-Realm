@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.115
+
+- Russian and Simplified Chinese: thirteen texts (the Immersion Life module card and the loot filter on the Auctions page) had been saved as question marks; translated again.
+
 ## 1.3.114
 
 - Fixes for other authors' modules that broke on the CoA core (engine/patches-modules/<module>--<what>.patch): reset before each module update and build, applied after AFK's core patches, left out once upstream fits again. First one: mod-aoe-loot after its 23 December update for stock AzerothCore (Group::GetRolls returns std::vector<Roll*> in the CoA core).
