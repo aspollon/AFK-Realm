@@ -38,6 +38,7 @@ namespace CoAInstaller
             public bool Quest = true, Companion = true;
             public bool Party = true, Whisper = true, Say = true, Yell = true, NpcSay = true, NpcYell = true;
             public bool CompanionsOnly = false, QuietInCombat = false;
+            public bool Spoken = true;
             public int Volume = 100;
             public double Speed = 1.0;
             public int Stamp = 0;
@@ -511,7 +512,7 @@ namespace CoAInstaller
             sb.AppendLine("  settings = {");
             sb.AppendLine("    party = " + b(o.Party) + ", whisper = " + b(o.Whisper) + ", say = " + b(o.Say) + ", yell = " + b(o.Yell) + ",");
             sb.AppendLine("    npcSay = " + b(o.NpcSay) + ", npcYell = " + b(o.NpcYell) + ", companionsOnly = " + b(o.CompanionsOnly) + ", quietInCombat = " + b(o.QuietInCombat) + ",");
-            sb.AppendLine("    volume = " + (o.Volume / 100.0).ToString("0.##", ci) + ", speed = " + o.Speed.ToString("0.##", ci) + ",");
+            sb.AppendLine("    volume = " + (o.Volume / 100.0).ToString("0.##", ci) + ", speed = " + o.Speed.ToString("0.##", ci) + ", spoken = " + b(o.Spoken) + ",");
             sb.AppendLine("  },");
             sb.AppendLine("}");
             File.WriteAllText(Path.Combine(addon, "AFKDefaults.lua"), sb.ToString(), new UTF8Encoding(false));
@@ -695,6 +696,42 @@ namespace CoAInstaller
         }
 
         // ------------------------------------------------------------------------------------ GitHub releases
+
+        // sahnetee's Spoken Players voicepack: SAPI voices (one per people and sex), installed by its own setup. Companion
+        // Voice speaks with them when they are there; we only fetch and start the setup, never ship the voices.
+        public const string SpokenSetupUrl = "https://spokenplayers.sahnet.ee/download/SpokenPlayersVoicepack-Setup.exe";
+        public const string SpokenPage = "https://spokenplayers.sahnet.ee";
+
+        /// <summary>How many Spoken Players voices Windows has (0: the voicepack is not installed).</summary>
+        public static int SpokenVoices()
+        {
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT) return 0;
+            try
+            {
+                using (var hk = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryView.Registry64))
+                using (var k = hk.OpenSubKey(@"SOFTWARE\Microsoft\Speech\Voices\Tokens"))
+                    return k == null ? 0 : k.GetSubKeyNames().Count(n => n.StartsWith("SpokenPlayers_", StringComparison.OrdinalIgnoreCase));
+            }
+            catch { return 0; }
+        }
+
+        /// <summary>Downloads the voicepack's setup and starts it (it asks for administrator rights and lets the player
+        /// pick the races). Returns once the setup has closed.</summary>
+        public static string InstallSpoken(Action<string, long, long> report)
+        {
+            string dir = Path.Combine(Path.GetTempPath(), Product.FileStem);
+            Directory.CreateDirectory(dir);
+            string setup = Path.Combine(dir, "SpokenPlayersVoicepack-Setup.exe");
+            var rel = new Release { Tag = "Spoken Players" };
+            var asset = new Asset { Name = Path.GetFileName(setup), Url = SpokenSetupUrl, Size = 0 };
+            if (File.Exists(setup)) File.Delete(setup);
+            Fetch(rel, asset, dir, report);
+            report(L.T("The Spoken Players setup is open: choose your game and races there."), 0, 0);
+            var psi = new System.Diagnostics.ProcessStartInfo(setup) { UseShellExecute = true, Verb = "runas" };
+            using (var p = System.Diagnostics.Process.Start(psi)) { if (p != null) p.WaitForExit(); }
+            int n = SpokenVoices();
+            return n > 0 ? L.F("Spoken Players voicepack: {0} voices installed.", n) : L.T("The Spoken Players voicepack was not installed.");
+        }
 
         internal sealed class Asset { public string Name, Url; public long Size; }
         internal sealed class Release { public string Tag; public List<Asset> Assets = new List<Asset>(); }

@@ -3317,7 +3317,15 @@
     "CoA Custom: yes": "CoA Custom: ja",
     "For the game client:": "Für den Spielclient:",
     "voices": "Stimmen",
-    "If build tools of your distribution are missing, AFK Realm stops and shows the one command that installs them (it needs sudo once). Compiling puts a heavy load on your PC.": "Fehlen Build-Werkzeuge deiner Distribution, hält AFK Realm an und zeigt den einen Befehl, der sie installiert (er braucht einmal sudo). Das Kompilieren belastet deinen PC stark."
+    "If build tools of your distribution are missing, AFK Realm stops and shows the one command that installs them (it needs sudo once). Compiling puts a heavy load on your PC.": "Fehlen Build-Werkzeuge deiner Distribution, hält AFK Realm an und zeigt den einen Befehl, der sie installiert (er braucht einmal sudo). Das Kompilieren belastet deinen PC stark.",
+    "The Spoken Players setup is open: choose your game and races there.": "Das Spoken-Players-Setup ist offen: Wähle dort dein Spiel und die Völker.",
+    "Spoken Players voicepack: {0} voices installed.": "Spoken-Players-Stimmpaket: {0} Stimmen installiert.",
+    "The Spoken Players voicepack was not installed.": "Das Spoken-Players-Stimmpaket wurde nicht installiert.",
+    "Installing the Spoken Players voicepack …": "Spoken-Players-Stimmpaket wird installiert …",
+    "Speak with the Spoken Players voices (sahnetee's voicepack): every people its own voice, every NPC a voice of its own": "Mit den Spoken-Players-Stimmen sprechen (sahnetees Stimmpaket): jedes Volk seine eigene Stimme, jeder NPC eine eigene",
+    "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Spoken-Players-Stimmpaket: nicht installiert. Ohne es sprechen die Companion-Voice-Stimmen.",
+    "Install Spoken Players voicepack": "Spoken-Players-Stimmpaket installieren",
+    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Das lädt sahnetees Spoken-Players-Setup von seiner Website und startet es. Wähle dort dein Spiel und die Völker; Windows fragt nach Administratorrechten. Weiter?"
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "{0}: Eine Datei ließ sich nicht lesen, die Shader des Pakets bleiben ({1})",
   "{0}: the pack's shaders stay ({1})": "{0}: Die Shader des Pakets bleiben ({1})",

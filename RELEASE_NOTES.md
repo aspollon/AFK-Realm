@@ -1,3 +1,7 @@
+# AFK Realm 1.3.117
+
+- **Much better voices for chat, NPCs and journey texts.** Under *Game client › Voices* there is now a button *Install Spoken Players voicepack*: it fetches sahnetee's free voicepack from his site and starts its setup (choose your game and races there). With it every people speaks with its own voice, custom races included, every NPC keeps a voice of its own, and famous characters such as Brann, Thrall or the Lich King sound like themselves. Then press *Install* on the Voices page to get voices release 0.7.28.
+
 # AFK Realm 1.3.116
 
 - **Dreamtalon and other CoA Custom 2.0.8 changes now show with Seamless Sea installed.** Its ship data covered parts of the newer client data; AFK Realm now lays the ship rows over the current tables. Run *Install updates*, then update the game through the AFK Client.

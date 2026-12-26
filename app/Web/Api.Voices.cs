@@ -20,6 +20,7 @@ namespace CoAInstaller.Web
             {
                 client, host = s.Host == null ? null : System.IO.Path.GetFileName(s.Host), state, ready = client != null,
                 questInstalled = s.Quest != null,
+                spokenVoices = ClientVoices.SpokenVoices(), o.Spoken,
                 o.Quest, o.Companion, o.Party, o.Whisper, o.Say, o.Yell, o.NpcSay, o.NpcYell, o.CompanionsOnly, o.QuietInCombat, o.Volume, o.Speed
             };
         }
@@ -32,6 +33,7 @@ namespace CoAInstaller.Web
             o.Say = a.Bool("say", o.Say); o.Yell = a.Bool("yell", o.Yell);
             o.NpcSay = a.Bool("npcSay", o.NpcSay); o.NpcYell = a.Bool("npcYell", o.NpcYell);
             o.CompanionsOnly = a.Bool("companionsOnly", o.CompanionsOnly); o.QuietInCombat = a.Bool("quietInCombat", o.QuietInCombat);
+            o.Spoken = a.Bool("spoken", o.Spoken);
             o.Volume = a.Int("volume", o.Volume); o.Speed = a.Num("speed", o.Speed);
             return o;
         }
@@ -67,6 +69,21 @@ namespace CoAInstaller.Web
                     }, CoaClientExe.Afk);
                     Manager.ExeNews = null;
                     job.Message = L.T("Done:") + "\n\n" + (result ?? L.T("Everything was already up to date."));
+                }).Snapshot();
+            });
+
+            // sahnetee's voicepack: its own setup, downloaded from his site and started (it asks for admin rights)
+            Post(app, "/api/voices/spoken", a =>
+            {
+                return Jobs.Run(L.T("Installing the Spoken Players voicepack …"), (job, st) =>
+                {
+                    string result = ClientVoices.InstallSpoken((t, x, y) =>
+                    {
+                        job.Status = t; job.Sub = y > 0 ? (double)x / y : -1;
+                        job.Action = x > 0 ? ClientDownload.FormatBytes(x) + (y > 0 ? " / " + ClientDownload.FormatBytes(y) : "") : "";
+                        job.Changed(false);
+                    });
+                    job.Message = result;
                 }).Snapshot();
             });
 

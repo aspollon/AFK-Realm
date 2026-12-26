@@ -3317,7 +3317,15 @@
     "CoA Custom: yes": "CoA Custom: sí",
     "For the game client:": "Para el cliente de juego:",
     "voices": "voces",
-    "If build tools of your distribution are missing, AFK Realm stops and shows the one command that installs them (it needs sudo once). Compiling puts a heavy load on your PC.": "Si faltan herramientas de compilación de tu distribución, AFK Realm se detiene y muestra el comando que las instala (necesita sudo una vez). Compilar exige mucho a tu PC."
+    "If build tools of your distribution are missing, AFK Realm stops and shows the one command that installs them (it needs sudo once). Compiling puts a heavy load on your PC.": "Si faltan herramientas de compilación de tu distribución, AFK Realm se detiene y muestra el comando que las instala (necesita sudo una vez). Compilar exige mucho a tu PC.",
+    "The Spoken Players setup is open: choose your game and races there.": "El instalador de Spoken Players está abierto: elige allí tu juego y tus razas.",
+    "Spoken Players voicepack: {0} voices installed.": "Paquete de voces Spoken Players: {0} voces instaladas.",
+    "The Spoken Players voicepack was not installed.": "El paquete de voces Spoken Players no se instaló.",
+    "Installing the Spoken Players voicepack …": "Instalando el paquete de voces Spoken Players …",
+    "Speak with the Spoken Players voices (sahnetee's voicepack): every people its own voice, every NPC a voice of its own": "Hablar con las voces de Spoken Players (paquete de sahnetee): cada pueblo con su voz, cada PNJ con una voz propia",
+    "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Paquete de voces Spoken Players: no instalado. Sin él hablan las voces de Companion Voice.",
+    "Install Spoken Players voicepack": "Instalar el paquete de voces Spoken Players",
+    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Esto descarga el instalador de Spoken Players de sahnetee desde su web y lo inicia. Elige allí tu juego y tus razas; Windows pedirá permisos de administrador. ¿Continuar?"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} se guardó por error: solo volvía a quitar los parches de los módulos. Se ha apartado y ya no entra en la compilación."
 }

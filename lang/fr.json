@@ -3317,7 +3317,15 @@
     "CoA Custom: yes": "CoA Custom : oui",
     "For the game client:": "Pour le client de jeu :",
     "voices": "voix",
-    "If build tools of your distribution are missing, AFK Realm stops and shows the one command that installs them (it needs sudo once). Compiling puts a heavy load on your PC.": "S'il manque des outils de compilation de votre distribution, AFK Realm s'arrête et affiche la commande qui les installe (elle demande sudo une fois). La compilation sollicite fortement votre PC."
+    "If build tools of your distribution are missing, AFK Realm stops and shows the one command that installs them (it needs sudo once). Compiling puts a heavy load on your PC.": "S'il manque des outils de compilation de votre distribution, AFK Realm s'arrête et affiche la commande qui les installe (elle demande sudo une fois). La compilation sollicite fortement votre PC.",
+    "The Spoken Players setup is open: choose your game and races there.": "L'installation de Spoken Players est ouverte : choisissez-y votre jeu et vos races.",
+    "Spoken Players voicepack: {0} voices installed.": "Pack de voix Spoken Players : {0} voix installées.",
+    "The Spoken Players voicepack was not installed.": "Le pack de voix Spoken Players n'a pas été installé.",
+    "Installing the Spoken Players voicepack …": "Installation du pack de voix Spoken Players …",
+    "Speak with the Spoken Players voices (sahnetee's voicepack): every people its own voice, every NPC a voice of its own": "Parler avec les voix Spoken Players (pack de sahnetee) : une voix pour chaque peuple, une voix propre à chaque PNJ",
+    "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Pack de voix Spoken Players : non installé. Sans lui, les voix de Companion Voice parlent.",
+    "Install Spoken Players voicepack": "Installer le pack de voix Spoken Players",
+    "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Ceci télécharge l'installation Spoken Players de sahnetee depuis son site et la lance. Choisissez-y votre jeu et vos races ; Windows demande les droits d'administrateur. Continuer ?"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} a été enregistré par erreur : il ne faisait que retirer les patchs des modules. Il est mis de côté et n'entre plus dans la compilation."
 }

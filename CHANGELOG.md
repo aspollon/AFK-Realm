@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.117
+
+- Voices page: Companion Voice can speak with sahnetee's Spoken Players voicepack (SAPI voices, one per people and sex, installed by its own setup). New switch "Speak with the Spoken Players voices" (spoken in AFKDefaults.lua) and the button "Install Spoken Players voicepack", which downloads the setup from spokenplayers.sahnet.ee and starts it; the page shows how many of its voices Windows has (ClientVoices.SpokenVoices). Needs the voices release 0.7.28.
+
 ## 1.3.116
 
 - Seamless Sea: its ship archive carried whole client tables (CreatureDisplayInfo, Spell, Item and more) from the CoA client it was built from, read after everything else; they hid what CoA Custom 2.0.8 added (the Dreamtalon had no display and the character creation crashed) and AFK Realm's own patch. Those tables are now hidden in the ship archive and rebuilt as the client's current table plus the ship rows in patch-ZZZZZZZY-SeamlessTables.MPQ, again whenever the client's archives change.
