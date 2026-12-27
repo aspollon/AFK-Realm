@@ -1,3 +1,7 @@
+# AFK Realm 1.3.122
+
+- **Murloc racials.** The Alliance Murloc gets its racials again at the next server start.
+
 # AFK Realm 1.3.121
 
 - **Murloc Alliance is back.** On some servers the Alliance Murloc had turned into a male-only "Troglodyte" without racials. AFK Realm repairs this by itself at the next server start.

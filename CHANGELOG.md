@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.122
+
+- Custom races: the racial files are written again at the server start after a race got a section of its own (1.3.121's Murloc Alliance), and once after this update. Murloc Alliance had its section back but still no racials.
+
 ## 1.3.121
 
 - Custom races: Murloc Alliance (30) is no longer taken over by the client's NPC row Troglodyte (46). The package writes the Murlocs under the file name Troglodyte, the races page then took row 46 for that section: Murloc Alliance became a male-only "Troglodyte" without racials. Its section is now Troglodyte30, a client copy sitting on a package race's number is taken out at the next start, and the races page only describes a section that belongs to its own row.

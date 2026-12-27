@@ -967,6 +967,7 @@ namespace CoAInstaller
             var keys = new List<string>();
             HashSet<string> known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var dropped = DropHijackedCopies(conf, table);
+            if (dropped.Count > 0) try { File.WriteAllText(RacialsStale(inst), ""); } catch { }
             foreach (var row in table.Records)
             {
                 int id = (int)table.Field(row, 0);
@@ -1091,9 +1092,19 @@ namespace CoAInstaller
                 if (eq > 0) folder = ConfigOption.Unquote(t.Substring(eq + 1).Trim());
             }
             bool written = folder.Length > 0 && Directory.Exists(folder) && Directory.GetFiles(folder, "*.sql").Length > 0;
-            if (written) return;
+            // once after 1.3.122: the Murloc Alliance's racials were written under the Troglodyte's row before
+            string once = Path.Combine(inst.ConfigDir, "modules", "custom-races-racials.done-2");
+            bool stale = File.Exists(RacialsStale(inst)) || !File.Exists(once);
+            if (written && !stale) return;
             Console.WriteLine(L.T("The racials of the custom races were never written; writing them now ..."));
             AfterRaceSettings(inst);
+            try { File.Delete(RacialsStale(inst)); File.WriteAllText(once, ""); } catch { }
+        }
+
+        /// <summary>Marks the racial files as out of date: a race got a section of its own (DropHijackedCopies).</summary>
+        static string RacialsStale(Install inst)
+        {
+            return Path.Combine(inst.ConfigDir, "modules", "custom-races-racials.stale");
         }
 
         /// <summary>Writes every CoA Custom race of the installed package into the race settings and switches it on.
