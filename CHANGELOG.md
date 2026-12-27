@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.120
+
+- Custom races: the racial rows (CustomRaces.RacialsFolder and its race files) are written again at every server start when they were never written. A failure of the races page after the CoA Custom install was swallowed before, and every custom race then played with its base race's racials only (Dreamtalon with the Night Elf's, Dracthyr with the Human's, no Visage). The failure now goes to the log and to logs/races-refresh.txt (part of the help zip).
+
 ## 1.3.119
 
 - Modules: mod-parked-mounts in the list (mounts called to your side, left standing where you get off, a click to ride, names).

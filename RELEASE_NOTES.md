@@ -1,3 +1,7 @@
+# AFK Realm 1.3.120
+
+- **Custom racials are back.** On some servers the custom races only had the racials of their base race (Dreamtalon with Night Elf racials, Dracthyr with Human ones, no Visage). AFK Realm now writes the missing racials by itself the next time it starts the server. If writing them fails, the reason is in the log and in the help zip.
+
 # AFK Realm 1.3.119
 
 - **New module: Parked Mounts.** Your mount now behaves like a real horse: using it calls it to your side, a click puts you in the saddle, and when you get off it waits right there. No getting off high in the air, and you can name your mount with `.mount name`. Dungeons, battlegrounds, combat and bots are left as they were. Tick it under *Modules* and rebuild.

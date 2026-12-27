@@ -50,8 +50,14 @@ namespace CoAInstaller.Web
                     m.Save();
                     racesModel = null;
                 }
+                try { File.Delete(Path.Combine(inst.LogDir, "races-refresh.txt")); } catch { }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                // silent before: the racials stayed unwritten and nobody saw why
+                Console.WriteLine(L.F("The race settings could not be written again (racials): {0}", ex.Message));
+                try { Directory.CreateDirectory(inst.LogDir); File.WriteAllText(Path.Combine(inst.LogDir, "races-refresh.txt"), DateTime.Now + "\n" + ex); } catch { }
+            }
         }
 
         static void MapRaces(WebApplication app)

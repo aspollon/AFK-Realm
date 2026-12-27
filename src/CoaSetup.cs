@@ -1071,6 +1071,27 @@ namespace CoAInstaller
 
         /// <summary>Writes every CoA Custom race of the installed package into the race settings and switches it on.
         /// The race page no longer has on/off switches; this is also called by every save of the base-race page.</summary>
+        /// <summary>The racial rows are written by the races page (AfterRaceSettings). Where that never happened - an install
+        /// whose page failed, or settings made anew - the races had only their base race's racials: write them now.</summary>
+        public static void EnsureRacials(Install inst)
+        {
+            if (AfterRaceSettings == null) return;
+            string confPath = Path.Combine(inst.ConfigDir, "modules", "mod_custom_races.conf");
+            if (!File.Exists(confPath)) return;
+            string folder = "";
+            foreach (string line in File.ReadAllLines(confPath))
+            {
+                string t = line.Trim();
+                if (!t.StartsWith("CustomRaces.RacialsFolder", StringComparison.OrdinalIgnoreCase)) continue;
+                int eq = t.IndexOf('=');
+                if (eq > 0) folder = ConfigOption.Unquote(t.Substring(eq + 1).Trim());
+            }
+            bool written = folder.Length > 0 && Directory.Exists(folder) && Directory.GetFiles(folder, "*.sql").Length > 0;
+            if (written) return;
+            Console.WriteLine(L.T("The racials of the custom races were never written; writing them now ..."));
+            AfterRaceSettings(inst);
+        }
+
         public static void EnsurePackageRaces(Install inst)
         {
             WriteRaceRows(inst, Path.Combine(inst.DataDir, "dbc", "ChrRaces.dbc"), null);
