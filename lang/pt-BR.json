@@ -3326,7 +3326,8 @@
     "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Pacote de vozes Spoken Players: não instalado. Sem ele falam as vozes do Companion Voice.",
     "Install Spoken Players voicepack": "Instalar o pacote de vozes Spoken Players",
     "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Isto baixa o instalador do Spoken Players do sahnetee do site dele e o inicia. Escolha lá seu jogo e suas raças; o Windows pede direitos de administrador. Continuar?",
-    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Cada jogador instala o pacote de vozes Spoken Players no próprio PC: AFK Client › Configurações › Spoken Players voices."
+    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Cada jogador instala o pacote de vozes Spoken Players no próprio PC: AFK Client › Configurações › Spoken Players voices.",
+    "Mounts that stay in the world: using a mount calls it to your side, a click puts you in the saddle, and it waits where you got off. Nobody gets off high in the air, and riders can name their mounts (.mount name). Mounts work as always in dungeons, battlegrounds, combat and for bots.": "Montarias que ficam no mundo: usar a montaria a chama para o seu lado, um clique coloca você na sela e ela espera onde você desceu. Ninguém desmonta no alto do ar, e os cavaleiros podem dar nome às montarias (.mount name). Em masmorras, campos de batalha, em combate e para bots, as montarias funcionam como sempre."
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} foi salvo por engano: ele só removia de novo os patches dos módulos. Foi deixado de lado e não entra mais na compilação."
 }

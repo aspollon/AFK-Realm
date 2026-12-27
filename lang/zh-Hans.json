@@ -3326,7 +3326,8 @@
     "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Spoken Players 语音包：未安装。没有它时使用 Companion Voice 的语音。",
     "Install Spoken Players voicepack": "安装 Spoken Players 语音包",
     "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "这会从 sahnetee 的网站下载 Spoken Players 安装程序并启动它。请在其中选择你的游戏和种族；Windows 会请求管理员权限。继续吗？",
-    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "每位玩家在自己的电脑上安装 Spoken Players 语音包：AFK Client › 设置 › Spoken Players voices。"
+    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "每位玩家在自己的电脑上安装 Spoken Players 语音包：AFK Client › 设置 › Spoken Players voices。",
+    "Mounts that stay in the world: using a mount calls it to your side, a click puts you in the saddle, and it waits where you got off. Nobody gets off high in the air, and riders can name their mounts (.mount name). Mounts work as always in dungeons, battlegrounds, combat and for bots.": "坐骑留在世界中：使用坐骑会把它召唤到你身边，点击即可上鞍，下马后它会在原地等你。在高空中无法下马，骑手还可以给坐骑起名（.mount name）。在地下城、战场、战斗中以及机器人身上，坐骑照常工作。"
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} 是误存的：它只是把模块的补丁又撤掉了。它已被搁置，不再参与构建。"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.119
+
+- Modules: mod-parked-mounts in the list (mounts called to your side, left standing where you get off, a click to ride, names).
+
 ## 1.3.118
 
 - AFK Client: Settings › Spoken Players voices installs the voicepack on the player's own PC (Spoken.cs); the Voices page offers its button only where AFK Realm runs on the playing Windows PC and otherwise points players to the AFK Client.

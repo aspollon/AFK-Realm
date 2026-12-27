@@ -3326,7 +3326,8 @@
     "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Голосовой пакет Spoken Players: не установлен. Без него говорят голоса Companion Voice.",
     "Install Spoken Players voicepack": "Установить голосовой пакет Spoken Players",
     "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Будет загружен установщик Spoken Players с сайта sahnetee и запущен. Выберите в нём игру и расы; Windows запросит права администратора. Продолжить?",
-    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Каждый игрок устанавливает голосовой пакет Spoken Players на свой ПК: AFK Client › Настройки › Spoken Players voices."
+    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Каждый игрок устанавливает голосовой пакет Spoken Players на свой ПК: AFK Client › Настройки › Spoken Players voices.",
+    "Mounts that stay in the world: using a mount calls it to your side, a click puts you in the saddle, and it waits where you got off. Nobody gets off high in the air, and riders can name their mounts (.mount name). Mounts work as always in dungeons, battlegrounds, combat and for bots.": "Ездовые животные остаются в мире: призыв ставит его рядом с вами, щелчок сажает в седло, а сойдя, вы оставляете его на месте. Высоко в воздухе спешиться нельзя, а своим скакунам можно давать имена (.mount name). В подземельях, на полях боя, в бою и у ботов всё работает как обычно."
   },
   "{0} was saved by mistake: it only took the modules' patches out again. It is set aside and no longer goes into the build.": "{0} был сохранён по ошибке: он лишь снова убирал патчи модулей. Он отложен и больше не входит в сборку."
 }

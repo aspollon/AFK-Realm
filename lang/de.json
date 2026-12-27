@@ -3326,7 +3326,8 @@
     "Spoken Players voicepack: not installed. Without it the Companion Voice voices speak.": "Spoken-Players-Stimmpaket: nicht installiert. Ohne es sprechen die Companion-Voice-Stimmen.",
     "Install Spoken Players voicepack": "Spoken-Players-Stimmpaket installieren",
     "This downloads sahnetee's Spoken Players setup from his website and starts it. Choose your game and races there; Windows asks for administrator rights. Continue?": "Das lädt sahnetees Spoken-Players-Setup von seiner Website und startet es. Wähle dort dein Spiel und die Völker; Windows fragt nach Administratorrechten. Weiter?",
-    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Jeder Spieler installiert das Spoken-Players-Stimmpaket auf seinem eigenen PC: AFK Client › Einstellungen › Spoken Players voices."
+    "Each player installs the Spoken Players voicepack on their own PC: AFK Client › Settings › Spoken Players voices.": "Jeder Spieler installiert das Spoken-Players-Stimmpaket auf seinem eigenen PC: AFK Client › Einstellungen › Spoken Players voices.",
+    "Mounts that stay in the world: using a mount calls it to your side, a click puts you in the saddle, and it waits where you got off. Nobody gets off high in the air, and riders can name their mounts (.mount name). Mounts work as always in dungeons, battlegrounds, combat and for bots.": "Mounts, die in der Welt bleiben: Wer sein Mount benutzt, ruft es an seine Seite, ein Klick setzt ihn in den Sattel, und es wartet, wo er abgestiegen ist. Hoch in der Luft steigt niemand ab, und Reiter können ihren Mounts Namen geben (.mount name). In Dungeons, Schlachtfeldern, im Kampf und für Bots bleiben Mounts wie gewohnt."
   },
   "{0}: a file could not be read, the pack's shaders stay ({1})": "{0}: Eine Datei ließ sich nicht lesen, die Shader des Pakets bleiben ({1})",
   "{0}: the pack's shaders stay ({1})": "{0}: Die Shader des Pakets bleiben ({1})",

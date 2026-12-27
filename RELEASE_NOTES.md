@@ -1,3 +1,7 @@
+# AFK Realm 1.3.119
+
+- **New module: Parked Mounts.** Your mount now behaves like a real horse: using it calls it to your side, a click puts you in the saddle, and when you get off it waits right there. No getting off high in the air, and you can name your mount with `.mount name`. Dungeons, battlegrounds, combat and bots are left as they were. Tick it under *Modules* and rebuild.
+
 # AFK Realm 1.3.118
 
 - **Spoken Players voices for your players, wherever your server runs.** The AFK Client now has *Settings › Spoken Players voices › Install*: it installs sahnetee's voicepack on the player's own PC. The Voices page only offers its own button when AFK Realm runs on the Windows PC you play on (on Linux it points players to the AFK Client).
