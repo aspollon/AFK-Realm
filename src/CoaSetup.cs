@@ -966,6 +966,7 @@ namespace CoAInstaller
             Set(conf, "CustomRaces.HighRaces", "1");
             var keys = new List<string>();
             HashSet<string> known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var dropped = DropHijackedCopies(conf, table);
             foreach (var row in table.Records)
             {
                 int id = (int)table.Field(row, 0);
@@ -985,6 +986,10 @@ namespace CoAInstaller
                 // the package race's section. Its own key gets the number appended (Earthen68, ThinHuman96).
                 if (id > 31 && (file.Equals("Earthen", StringComparison.OrdinalIgnoreCase) ||
                                 file.Equals("ThinHuman", StringComparison.OrdinalIgnoreCase)))
+                    key = RaceKey(conf, id, file + id);
+                // the Murlocs' file is Troglodyte, the name of the client's NPC row 46: under that key the races page
+                // took row 46 for Murloc Alliance (its number, no racials)
+                if (id != 46 && file.Equals("Troglodyte", StringComparison.OrdinalIgnoreCase) && key.Equals("Troglodyte", StringComparison.OrdinalIgnoreCase))
                     key = RaceKey(conf, id, file + id);
                 if (!known.Add(key)) key = RaceKey(conf, id, file + id);
                 string prefix = "CustomRaces." + key + ".";
@@ -1044,6 +1049,7 @@ namespace CoAInstaller
                 ConfigOption current;
                 var list = (conf.ByKey.TryGetValue("CustomRaces.Races", out current) ? ConfigOption.Unquote(current.CurrentRaw) : "")
                     .Split(new[] { ' ', ',', ';', '\t' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+                list.RemoveAll(k => dropped.Contains(k));
                 foreach (string k in keys)
                     if (!list.Contains(k, StringComparer.OrdinalIgnoreCase)) list.Add(k);
                 Set(conf, "CustomRaces.Races", Quote(string.Join(" ", list.ToArray())));
@@ -1069,8 +1075,6 @@ namespace CoAInstaller
             conf.Save();
         }
 
-        /// <summary>Writes every CoA Custom race of the installed package into the race settings and switches it on.
-        /// The race page no longer has on/off switches; this is also called by every save of the base-race page.</summary>
         /// <summary>The racial rows are written by the races page (AfterRaceSettings). Where that never happened - an install
         /// whose page failed, or settings made anew - the races had only their base race's racials: write them now.</summary>
         public static void EnsureRacials(Install inst)
@@ -1092,6 +1096,8 @@ namespace CoAInstaller
             AfterRaceSettings(inst);
         }
 
+        /// <summary>Writes every CoA Custom race of the installed package into the race settings and switches it on.
+        /// The race page no longer has on/off switches; this is also called by every save of the base-race page.</summary>
         public static void EnsurePackageRaces(Install inst)
         {
             WriteRaceRows(inst, Path.Combine(inst.DataDir, "dbc", "ChrRaces.dbc"), null);
@@ -1124,6 +1130,34 @@ namespace CoAInstaller
         {
             ConfigOption option;
             return conf.ByKey.TryGetValue(key, out option) && option.CurrentRaw.Length > 0;
+        }
+
+        /// <summary>Takes out the sections of client rows that were copied onto a package race's number (the NPC
+        /// Troglodyte 46 written over Murloc Alliance 30): the package race gets its own section back. Returns their keys.</summary>
+        static HashSet<string> DropHijackedCopies(ConfigFile conf, DbcTable table)
+        {
+            var dropped = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var package = new HashSet<string>();
+            foreach (var row in table.Records)
+                if (IsPackageRace((int)table.Field(row, 0), table.Field(row, 1), table.Field(row, 4))) package.Add(table.Field(row, 0).ToString());
+            Func<string, string> raw = k => { ConfigOption o; return conf.ByKey.TryGetValue(k, out o) ? ConfigOption.Unquote(o.CurrentRaw) : ""; };
+            foreach (var pair in conf.ByKey.ToList())
+            {
+                if (!pair.Key.StartsWith("CustomRaces.", StringComparison.OrdinalIgnoreCase) || !pair.Key.EndsWith(".Id", StringComparison.OrdinalIgnoreCase)) continue;
+                string k = pair.Key.Substring("CustomRaces.".Length, pair.Key.Length - "CustomRaces.".Length - ".Id".Length);
+                if (k.IndexOf('.') >= 0) continue;
+                string p = "CustomRaces." + k + ".";
+                string id = ConfigOption.Unquote(pair.Value.CurrentRaw);
+                if (raw(p + "Copy") != "1" || raw(p + "Import") == "1" || !package.Contains(id) || raw(p + "Source") == id) continue;
+                dropped.Add(k);
+                foreach (var option in conf.ByKey.Keys.Where(x => x.StartsWith(p, StringComparison.OrdinalIgnoreCase)).ToList())
+                {
+                    conf.Pending.Remove(option);
+                    conf.Removed.Add(option);
+                }
+            }
+            if (dropped.Count > 0) Console.WriteLine(L.F("Race settings: client race copies on a package race's number taken out: {0}", string.Join(", ", dropped.ToArray())));
+            return dropped;
         }
 
         static string RaceKey(ConfigFile conf, int id, string file)

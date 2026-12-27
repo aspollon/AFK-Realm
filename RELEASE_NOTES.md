@@ -1,3 +1,7 @@
+# AFK Realm 1.3.121
+
+- **Murloc Alliance is back.** On some servers the Alliance Murloc had turned into a male-only "Troglodyte" without racials. AFK Realm repairs this by itself at the next server start.
+
 # AFK Realm 1.3.120
 
 - **Custom racials are back.** On some servers the custom races only had the racials of their base race (Dreamtalon with Night Elf racials, Dracthyr with Human ones, no Visage). AFK Realm now writes the missing racials by itself the next time it starts the server. If writing them fails, the reason is in the log and in the help zip.

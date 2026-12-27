@@ -507,6 +507,7 @@
     "Race settings made anew (the old file is kept as mod_custom_races.conf.before-coa-...).": "已重新创建种族设置（旧文件保存为 mod_custom_races.conf.before-coa-...）。",
     "Your race {0} has number {1}, which a race of the package has now; it is not carried over.": "你的种族 {0} 使用编号 {1}，该编号现已属于资源包中的种族；它不会被保留。",
     "The racials of the custom races were never written; writing them now ...": "自定义种族的种族技能从未写入；正在写入 ...",
+    "Race settings: client race copies on a package race's number taken out: {0}": "种族设置：已移除占用整合包种族编号的客户端种族副本：{0}",
     "The CoA package file is missing after the copy: {0}": "复制后缺少 CoA 包文件：{0}",
     "The CoA package file is incomplete after the copy: {0}": "复制后 CoA 包文件不完整：{0}",
     "Server Spell.dbc: the existing table is complete and is kept.": "服务器 Spell.dbc：现有的表是完整的，予以保留。",

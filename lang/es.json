@@ -507,6 +507,7 @@
     "Race settings made anew (the old file is kept as mod_custom_races.conf.before-coa-...).": "Ajustes de razas creados de nuevo (el archivo anterior se guarda como mod_custom_races.conf.before-coa-...).",
     "Your race {0} has number {1}, which a race of the package has now; it is not carried over.": "Tu raza {0} tiene el número {1}, que ahora tiene una raza del paquete; no se conserva.",
     "The racials of the custom races were never written; writing them now ...": "Las habilidades raciales de las razas propias nunca se escribieron; se escriben ahora ...",
+    "Race settings: client race copies on a package race's number taken out: {0}": "Ajustes de razas: copias de razas del cliente en el número de una raza del paquete eliminadas: {0}",
     "The CoA package file is missing after the copy: {0}": "Falta el archivo del paquete de CoA tras la copia: {0}",
     "The CoA package file is incomplete after the copy: {0}": "El archivo del paquete de CoA está incompleto tras la copia: {0}",
     "Server Spell.dbc: the existing table is complete and is kept.": "Spell.dbc del servidor: la tabla existente está completa y se conserva.",

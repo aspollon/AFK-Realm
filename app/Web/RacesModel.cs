@@ -855,7 +855,17 @@ namespace CoAInstaller.Web
         {
             if (folder != null && Raw("CustomRaces.ImportFolder", "").Length == 0) Set("CustomRaces.ImportFolder", "\"" + folder + "\"");
             if (Raw("CustomRaces.RacialsFolder", "") != RacialsFolder) Set("CustomRaces.RacialsFolder", "\"" + RacialsFolder + "\"");
-            foreach (var r in races) if (Raw("CustomRaces." + r.Key + ".Source", "").Length > 0) Describe(r, IdOf(r));
+            foreach (var r in races) if (OwnSection(r)) Describe(r, IdOf(r));
+        }
+
+        /// <summary>The section under the race's key belongs to it: not to another client row of the same file (the NPC
+        /// Troglodyte 46 wrote itself over Murloc Alliance 30 and took its number and racials).</summary>
+        bool OwnSection(ClientRace r)
+        {
+            string source = Raw("CustomRaces." + r.Key + ".Source", "");
+            if (source.Length == 0) return false;
+            if (PackOf(r) != null || Raw("CustomRaces." + r.Key + ".Import", "0") == "1") return true;
+            return source == r.Source.ToString();
         }
 
         void AutoDetect()
@@ -1215,7 +1225,7 @@ namespace CoAInstaller.Web
             if (!bases.Contains(value)) throw new UserError("Unknown base race.");
             if (!ClientRaces.BaseFitsSide(ClientRaces.SideOf(r), value)) value = DefaultBase(r);
             Set("CustomRaces." + r.Key + ".Base", "\"" + value + "\"");
-            if (Raw("CustomRaces." + r.Key + ".Source", "").Length > 0) Describe(r, IdOf(r));
+            if (OwnSection(r)) Describe(r, IdOf(r));
         }
 
         public void Free(string key) { var r = Find(key); Set("CustomRaces." + r.Key + ".Id", "0"); }
@@ -1319,7 +1329,7 @@ namespace CoAInstaller.Web
             Set("CustomRaces.MoreRaces", "1");
             Set("CustomRaces.HighRaces", "1");
             HealNumbers(); PruneChosen(); NormalizeVoidElfList();
-            foreach (var r in races) if (Raw("CustomRaces." + r.Key + ".Source", "").Length > 0) Describe(r, IdOf(r));
+            foreach (var r in races) if (OwnSection(r)) Describe(r, IdOf(r));
             string name = conf.Name;
             try { conf.Save(); }
             catch (Exception ex) { throw new UserError(L.T("The settings could not be saved:") + "\n" + ex.Message); }

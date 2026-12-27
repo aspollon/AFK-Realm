@@ -509,6 +509,7 @@
     "Race settings made anew (the old file is kept as mod_custom_races.conf.before-coa-...).": "",
     "Your race {0} has number {1}, which a race of the package has now; it is not carried over.": "",
     "The racials of the custom races were never written; writing them now ...": "",
+    "Race settings: client race copies on a package race's number taken out: {0}": "",
     "The CoA package file is missing after the copy: {0}": "",
     "The CoA package file is incomplete after the copy: {0}": "",
     "Server Spell.dbc: the existing table is complete and is kept.": "",
