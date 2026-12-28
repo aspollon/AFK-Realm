@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.124
+
+- Client ZIP for other computers: it carries `Data/Retail/RetailRaces.csv` and `RetailPrefetch.txt` of AFK64.exe. The CoA Custom package's copies were left out because the exe brings its own, but the exe's own files did not go in either. In a game folder filled from that ZIP, Worgen and Dracthyr were their old models: no second form at the character creation, and Two Forms and Visage changed nothing in game.
+
 ## 1.3.123
 
 - Custom races: the racial files carry every script binding of mod-custom-races' racials.sql. A binding written on the INSERT's own line was not read (Quillboar: Bristling Retaliation), of two scripts for one spell only the last was kept (Savage Bite did not bleed), and the Dreamtalon's had none, so Call of the Pack summoned nothing and Dream Chase ran on in a fight. The files are written again once at the next server start.

@@ -582,6 +582,14 @@ namespace CoAInstaller
                 string file = Path.Combine(client, extra);
                 if (File.Exists(file)) list.Add(new KeyValuePair<string, string>(extra, file));
             }
+            // The race map and prefetch list of AFK64.exe: the CoA Custom package's copies stay out of the ZIP (ExeOwnedFile).
+            // Without the map a player's Worgen and Dracthyr had no second form, at the creation and in game.
+            if (host == afk)
+                foreach (string name in new[] { "Data/Retail/RetailRaces.csv", "RetailPrefetch.txt" })
+                {
+                    string file = Path.Combine(client, name.Replace('/', Path.DirectorySeparatorChar));
+                    if (File.Exists(file)) list.Add(new KeyValuePair<string, string>(name, file));
+                }
             // AFK64.exe's own VulkanShaders (Azeroth Remastered) go before the CoA Custom package's, so the players get ours.
             string shaders = Path.Combine(client, ShaderFolder);
             if (host == afk && File.Exists(Path.Combine(shaders, "manifest.txt")))

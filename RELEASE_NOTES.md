@@ -1,3 +1,7 @@
+# AFK Realm 1.3.124
+
+- **Worgen and Dracthyr on a second PC.** The client ZIP left out the file that gives both races their second form, so a game folder filled from it had no form to choose at the character creation, and Two Forms and Visage did nothing. Make the ZIP again and unpack it over the game, or copy `Data\Retail\RetailRaces.csv` from the server PC's game folder.
+
 # AFK Realm 1.3.123
 
 - **Racials that did nothing.** Dreamtalon: Call of the Pack summons its hatchlings and Dream Chase ends when a fight starts. Quillboar: Bristling Retaliation strikes back. Savage Bite (Gnoll, Venthyr) bleeds again. Update mod-custom-races and rebuild the server as well; the rest happens by itself at the next server start.
