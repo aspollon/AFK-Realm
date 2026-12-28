@@ -1092,8 +1092,9 @@ namespace CoAInstaller
                 if (eq > 0) folder = ConfigOption.Unquote(t.Substring(eq + 1).Trim());
             }
             bool written = folder.Length > 0 && Directory.Exists(folder) && Directory.GetFiles(folder, "*.sql").Length > 0;
-            // once after 1.3.122: the Murloc Alliance's racials were written under the Troglodyte's row before
-            string once = Path.Combine(inst.ConfigDir, "modules", "custom-races-racials.done-2");
+            // once after 1.3.122 (Murloc Alliance, written under the Troglodyte's row before) and 1.3.123 (scripts of the
+            // Dreamtalon, Quillboar and Savage Bite racials missing from the files)
+            string once = Path.Combine(inst.ConfigDir, "modules", "custom-races-racials.done-3");
             bool stale = File.Exists(RacialsStale(inst)) || !File.Exists(once);
             if (written && !stale) return;
             Console.WriteLine(L.T("The racials of the custom races were never written; writing them now ..."));

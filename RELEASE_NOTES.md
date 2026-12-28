@@ -1,3 +1,7 @@
+# AFK Realm 1.3.123
+
+- **Racials that did nothing.** Dreamtalon: Call of the Pack summons its hatchlings and Dream Chase ends when a fight starts. Quillboar: Bristling Retaliation strikes back. Savage Bite (Gnoll, Venthyr) bleeds again. Update mod-custom-races and rebuild the server as well; the rest happens by itself at the next server start.
+
 # AFK Realm 1.3.122
 
 - **Murloc racials.** The Alliance Murloc gets its racials again at the next server start.

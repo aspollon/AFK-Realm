@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.123
+
+- Custom races: the racial files carry every script binding of mod-custom-races' racials.sql. A binding written on the INSERT's own line was not read (Quillboar: Bristling Retaliation), of two scripts for one spell only the last was kept (Savage Bite did not bleed), and the Dreamtalon's had none, so Call of the Pack summoned nothing and Dream Chase ran on in a fight. The files are written again once at the next server start.
+
 ## 1.3.122
 
 - Custom races: the racial files are written again at the server start after a race got a section of its own (1.3.121's Murloc Alliance), and once after this update. Murloc Alliance had its section back but still no racials.

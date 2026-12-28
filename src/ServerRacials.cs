@@ -33,7 +33,7 @@ namespace CoAInstaller
         // CoA Custom's own rows of its racials (data\coa-custom\racials.sql of mod-custom-races): by spell, the values of
         // its spell_dbc row, its spell_script_names (script name) and spell_proc (values).
         static Dictionary<uint, string> coaSpellRows = new Dictionary<uint, string>();
-        static Dictionary<uint, string> coaScripts = new Dictionary<uint, string>();
+        static Dictionary<uint, List<string>> coaScripts = new Dictionary<uint, List<string>>();   // a spell may have several (Savage Bite, Gallop)
         static Dictionary<uint, string> coaProcs = new Dictionary<uint, string>();
 
         /// <summary>The helper spells the 1.9.8 Kyrian and Venthyr scripts cast. The client carries most of
@@ -70,6 +70,8 @@ namespace CoAInstaller
             { 14001032, "spell_gen_cannibalize" }, // Grummle Trail Snack, same corpse script as Cannibalize
             { 15000914, "spell_titan_aegis" },     // 1.9.9 Titan: Aegis of the Keepers
             { 15000935, "spell_fungarian_sporebloom_pulse" },
+            { 15000645, "spell_dreamtalon_call" },          // 2.0.8 Dreamtalon: Call of the Pack
+            { 15000647, "spell_centaur_gallop_aura" },      // 2.0.8 Dreamtalon: Dream Chase
         };
 
         /// <summary>The racials of CoA Custom's races (race number -> spells), those that need code of its server (none
@@ -272,12 +274,19 @@ namespace CoAInstaller
             if (!add)
             {
                 coaSpellRows = new Dictionary<uint, string>();
-                coaScripts = new Dictionary<uint, string>();
+                coaScripts = new Dictionary<uint, List<string>>();
                 coaProcs = new Dictionary<uint, string>();
             }
             if (string.IsNullOrEmpty(rowsFile) || !File.Exists(rowsFile)) return;
             // INSERT INTO <table> ... VALUES then one row per line, "(<id>,...)," up to the last one "(...);"
             string table = null;
+            var bound = new HashSet<uint>();        // spells this file has bound a script to: its first replaces those of a file read before
+            Action<uint, string> bind = (spell, script) =>
+            {
+                List<string> names;
+                if (bound.Add(spell) || !coaScripts.TryGetValue(spell, out names)) coaScripts[spell] = names = new List<string>();
+                if (!names.Contains(script)) names.Add(script);
+            };
             foreach (var raw in File.ReadLines(rowsFile, Encoding.UTF8))
             {
                 string line = raw.Trim();
@@ -285,6 +294,11 @@ namespace CoAInstaller
                 {
                     var m = System.Text.RegularExpressions.Regex.Match(line, @"^INSERT INTO\s+`?(\w+)`?");
                     table = m.Success ? m.Groups[1].Value.ToLowerInvariant() : null;
+                    // bindings written on the INSERT's own line: "... VALUES (15001084, 'spell_quillboar_retaliation');"
+                    if (table == "spell_script_names")
+                        foreach (System.Text.RegularExpressions.Match one in System.Text.RegularExpressions.Regex.Matches(line, @"\(\s*(\d+)\s*,\s*'([A-Za-z0-9_]+)'\s*\)"))
+                            bind(uint.Parse(one.Groups[1].Value), one.Groups[2].Value);
+                    if (line.EndsWith(";")) table = null;
                     continue;
                 }
                 if (!line.StartsWith("(")) { table = null; continue; }
@@ -300,7 +314,7 @@ namespace CoAInstaller
                     else if (table == "spell_script_names")
                     {
                         var name = System.Text.RegularExpressions.Regex.Match(row, @"'([A-Za-z0-9_]+)'");
-                        if (name.Success) coaScripts[spell] = name.Groups[1].Value;
+                        if (name.Success) bind(spell, name.Groups[1].Value);
                     }
                 }
                 if (last) table = null;
@@ -412,10 +426,12 @@ namespace CoAInstaller
                 foreach (uint spell in spells)
                 {
                     string script, proc;
-                    if (coaScripts.TryGetValue(spell, out script))
+                    List<string> scripts;
+                    if (coaScripts.TryGetValue(spell, out scripts))
                     {
                         lines.Add("DELETE FROM `spell_script_names` WHERE `spell_id` = " + spell + ";");
-                        lines.Add("INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES (" + spell + ",'" + script + "');");
+                        foreach (string name in scripts)
+                            lines.Add("INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES (" + spell + ",'" + name + "');");
                     }
                     if (ScriptBindings.TryGetValue(spell, out script) && !coaScripts.ContainsKey(spell))
                     {
