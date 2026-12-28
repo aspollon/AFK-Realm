@@ -399,6 +399,7 @@
     "The voice plugin is missing from its release.": "O plugin de voz está faltando na versão publicada.",
     "Voice plugin {0} (Plugins\\LivingVoices64.dll)": "Plugin de voz {0} (Plugins\\LivingVoices64.dll)",
     "This game folder has no CoA64 client that loads plugins (Plugins\\*.dll). Voices need that CoA64 build.": "Esta pasta do jogo não tem um cliente CoA64 que carregue plugins (Plugins\\*.dll). As vozes precisam dessa versão do CoA64.",
+    "Voices: the plugin and the Companion Voice add-on of the newest release": "Vozes: o plugin e o add-on Companion Voice da versão mais recente",
     "{0} that loads plugins (yours is kept as {0}.afk-backup)": "{0} que carrega plugins (o seu é mantido como {0}.afk-backup)",
     "Note: this CoA64.exe was built for CoA Custom {0}, your package is {1}. If the game misbehaves, put {2}.afk-backup back and wait for a matching voices release.": "Observação: este CoA64.exe foi compilado para o CoA Custom {0}, seu pacote é {1}. Se o jogo se comportar mal, coloque {2}.afk-backup de volta e espere uma versão das vozes compatível.",
     "{0} has no Interface\\AddOns\\{1} folder.": "{0} não tem uma pasta Interface\\AddOns\\{1}.",

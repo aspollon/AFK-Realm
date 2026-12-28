@@ -413,6 +413,8 @@ namespace CoAInstaller
                     if (sameExe)
                         using (var zip = ZipFile.OpenRead(pluginZip)) // the prefetch list travels independently of the exe
                             InstallRetailData(client, zip);
+                    string voices = RefreshVoices(client, pluginZip);
+                    if (voices != null) done = done == null ? voices : done + "\n" + voices;
                     if (targetName == CoaClientExe.Afk) WriteExeMarker(client, plugin.Tag);
                     string data = ClientAzerothRemastered.Ensure(client, ClientVisuals.Read(client) == ClientVisuals.AzerothRemastered, report);
                     if (data != null) done = done == null ? data : done + "\n" + data;
@@ -425,6 +427,53 @@ namespace CoAInstaller
             finally
             {
                 try { if (!Directory.EnumerateFileSystemEntries(downloads).Any()) Directory.Delete(downloads); } catch { }
+            }
+        }
+
+        /// <summary>The voice plugin and the Companion Voice add-on of the same release, when the game has them and they are
+        /// other ones. Only the exe was renewed before: the players' pack then handed out the voices of the day they were
+        /// installed (every NPC male, no Spoken Players voices), over newer ones in a player's game. The settings
+        /// (AFKDefaults.lua) and upstream's voice list (Voices.lua) stay. Null when there was nothing to do.</summary>
+        static string RefreshVoices(string client, string pluginZip)
+        {
+            string plugin = PluginFile(client), addon = AddOn(client, "CompanionVoice");
+            bool companion = File.Exists(Path.Combine(addon, "CompanionVoice.toc"));
+            if (!companion && !File.Exists(plugin)) return null;
+            const string key = "Interface/AddOns/CompanionVoice/";
+            int count = 0;
+            using (var zip = ZipFile.OpenRead(pluginZip))
+                foreach (var e in zip.Entries)
+                {
+                    string full = e.FullName.Replace('\\', '/');
+                    string target = null;
+                    if (full.EndsWith("Plugins/LivingVoices64.dll", StringComparison.OrdinalIgnoreCase)) target = plugin;
+                    else if (companion && !full.EndsWith("/"))
+                    {
+                        int at = full.IndexOf(key, StringComparison.OrdinalIgnoreCase);
+                        string rel = at < 0 ? "" : full.Substring(at + key.Length);
+                        if (rel.Length == 0 || rel.Split('/').Any(p => p == "..")) continue;
+                        target = Path.Combine(addon, rel.Replace('/', Path.DirectorySeparatorChar));
+                        if ((rel.Equals("AFKDefaults.lua", StringComparison.OrdinalIgnoreCase) || rel.Equals("Voices.lua", StringComparison.OrdinalIgnoreCase)) && File.Exists(target)) continue;
+                    }
+                    if (target == null || SameBytes(e, target)) continue;
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    string tmp = target + ".new";
+                    e.ExtractToFile(tmp, true);
+                    if (File.Exists(target)) File.Delete(target);
+                    File.Move(tmp, target);
+                    count++;
+                }
+            return count == 0 ? null : L.T("Voices: the plugin and the Companion Voice add-on of the newest release");
+        }
+
+        static bool SameBytes(ZipArchiveEntry e, string file)
+        {
+            if (!File.Exists(file) || new FileInfo(file).Length != e.Length) return false;
+            using (var a = e.Open())
+            using (var m = new MemoryStream())
+            {
+                a.CopyTo(m);
+                return m.ToArray().SequenceEqual(File.ReadAllBytes(file));
             }
         }
 

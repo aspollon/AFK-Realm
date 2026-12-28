@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.125
+
+- Voices in the client pack: when AFK Realm renews AFK64.exe in the owner's game folder (client pack, ZIP for the other players, CoA setup, the "new game client program" banner), it now renews the voice plugin and the Companion Voice add-on of the same release too, when they are installed. Only the exe was renewed before, so the pack carried the add-on of the day the voices were installed and AFK Client put it over newer files: every NPC spoke with a male voice and the Spoken Players voices were not used. The Voices page's settings stay.
+
 ## 1.3.124
 
 - Client ZIP for other computers: it carries `Data/Retail/RetailRaces.csv` and `RetailPrefetch.txt` of AFK64.exe. The CoA Custom package's copies were left out because the exe brings its own, but the exe's own files did not go in either. In a game folder filled from that ZIP, Worgen and Dracthyr were their old models: no second form at the character creation, and Two Forms and Visage changed nothing in game.

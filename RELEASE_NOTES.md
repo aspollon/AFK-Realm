@@ -1,3 +1,7 @@
+# AFK Realm 1.3.125
+
+- **NPC voices of the right people and sex again.** The client pack could hand out an old voice add-on, and then every NPC spoke with a male voice. AFK Realm now keeps the voices as new as the game client. Build the client pack again after the update.
+
 # AFK Realm 1.3.124
 
 - **Worgen and Dracthyr on a second PC.** The client ZIP left out the file that gives both races their second form, so a game folder filled from it had no form to choose at the character creation, and Two Forms and Visage did nothing. Make the ZIP again and unpack it over the game, or copy `Data\Retail\RetailRaces.csv` from the server PC's game folder.

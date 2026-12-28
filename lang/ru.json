@@ -399,6 +399,7 @@
     "The voice plugin is missing from its release.": "В опубликованной версии нет голосового плагина.",
     "Voice plugin {0} (Plugins\\LivingVoices64.dll)": "Голосовой плагин {0} (Plugins\\LivingVoices64.dll)",
     "This game folder has no CoA64 client that loads plugins (Plugins\\*.dll). Voices need that CoA64 build.": "В этой папке игры нет клиента CoA64, загружающего плагины (Plugins\\*.dll). Голосам нужна эта версия CoA64.",
+    "Voices: the plugin and the Companion Voice add-on of the newest release": "Голоса: плагин и аддон Companion Voice из последнего выпуска",
     "{0} that loads plugins (yours is kept as {0}.afk-backup)": "{0}, загружающий плагины (ваш сохранён как {0}.afk-backup)",
     "Note: this CoA64.exe was built for CoA Custom {0}, your package is {1}. If the game misbehaves, put {2}.afk-backup back and wait for a matching voices release.": "Примечание: этот CoA64.exe собран для CoA Custom {0}, ваш пакет — {1}. Если игра ведёт себя странно, верните {2}.afk-backup и дождитесь подходящей версии голосов.",
     "{0} has no Interface\\AddOns\\{1} folder.": "В {0} нет папки Interface\\AddOns\\{1}.",
