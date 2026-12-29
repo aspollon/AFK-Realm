@@ -37,6 +37,9 @@ namespace CoAInstaller
                 new KeyValuePair<string, string>("Data/patch-HBU.MPQ", "Data/enUS/patch-enUS-Z.MPQ"),
                 // the Hearthbound loading screens with their per-map pools
                 new KeyValuePair<string, string>("Data/patch-ZZZZZZZZZ-HBL.MPQ", "Data/patch-ZZZZZZZZZ-HBL.MPQ"),
+                // the Living Inn on the character select: AFK64.exe reads both beside itself and has no inn without them
+                new KeyValuePair<string, string>("Inn/InnCast.cfg", "InnCast.cfg"),
+                new KeyValuePair<string, string>("Inn/InnWalk.cfg", "InnWalk.cfg"),
             }
         };
 

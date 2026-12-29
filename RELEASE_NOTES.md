@@ -1,3 +1,7 @@
+# AFK Realm 1.3.126
+
+- **The Living Inn.** With Hearthbound UI your characters now spend the evening in the Goldshire inn on the character select: they walk in, sit down, drink and stand together. Look around with the right mouse button, move with W A S D, and click *Inn* above *AddOns* to choose who is there. The inn is by Zachary Kaiser (Kalibros, Esteria). To hand it to your players, build the client pack again; they need Hearthbound UI switched on.
+
 # AFK Realm 1.3.125
 
 - **NPC voices of the right people and sex again.** The client pack could hand out an old voice add-on, and then every NPC spoke with a male voice. AFK Realm now keeps the voices as new as the game client. Build the client pack again after the update.

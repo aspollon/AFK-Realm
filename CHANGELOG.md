@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.126
+
+- Hearthbound UI brings the Living Inn (1.1.0, needs the new AFK64.exe): `InnCast.cfg` and `InnWalk.cfg` go into the game folder with it, are optional in the player pack and come and go with the Hearthbound switch in the AFK Client.
+
 ## 1.3.125
 
 - Voices in the client pack: when AFK Realm renews AFK64.exe in the owner's game folder (client pack, ZIP for the other players, CoA setup, the "new game client program" banner), it now renews the voice plugin and the Companion Voice add-on of the same release too, when they are installed. Only the exe was renewed before, so the pack carried the add-on of the day the voices were installed and AFK Client put it over newer files: every NPC spoke with a male voice and the Spoken Players voices were not used. The Voices page's settings stay.
