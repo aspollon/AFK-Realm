@@ -1,3 +1,7 @@
+# AFK Realm 1.3.128
+
+- **One bag for all minimap buttons.** The new *Addon Satchel* collects the minimap buttons of your add-ons in one small bag. Click it to open, Alt-click a button to keep it on the map, `/satchel off` puts everything back. Tick it under *Add-ons by AFK Realm* for your own game, for your players, or both; players get it with the next client pack.
+
 # AFK Realm 1.3.127
 
 - **New module: Everember.** Items that never existed before. Slain foes sometimes leave a veiled relic, and every character has the *Everember Reliquary* (the new button on the minimap): lay in two to four things, and a language model decides what they become, from a sad little ring to a staff with a wolf at its side. What you find goes into a recipe tree, and the same things make the same item for everyone on your server. It needs the Ollama chat module with a working language model. Tick it under *Modules*, rebuild, then build the client pack again.

@@ -22,12 +22,16 @@ namespace CoAInstaller
             public string Id, Name, Repo, Description, Addon;
             /// <summary>Repository file -> game folder path (forward slashes).</summary>
             public KeyValuePair<string, string>[] Files;
+            /// <summary>The players have a switch for it in the AFK Client; without one it is a plain add-on of the pack.</summary>
+            public bool Switch;
+            /// <summary>Files built into AFK Realm (resource name prefix) in place of a repository with tags.</summary>
+            public string Embedded;
         }
 
         // The launcher's own list (client/Updater.cs HbSwitch) names the same game folder paths.
         internal static readonly Entry Hearthbound = new Entry
         {
-            Id = "hearthbound-ui", Name = "Hearthbound UI", Repo = "aspollon/hearthbound-ui", Addon = "HearthboundUI",
+            Id = "hearthbound-ui", Name = "Hearthbound UI", Repo = "aspollon/hearthbound-ui", Addon = "HearthboundUI", Switch = true,
             Description = L.N("A cozy interface in wood and brass, from the login screen to the game. Completely optional: none of the modules needs it and the server stays as it is. Players switch it on themselves in the AFK Client; without it everyone keeps the normal CoA interface."),
             Files = new[]
             {
@@ -43,7 +47,14 @@ namespace CoAInstaller
             }
         };
 
-        public static Entry[] All { get { return new[] { Hearthbound }; } }
+        internal static readonly Entry Satchel = new Entry
+        {
+            Id = "addon-satchel", Name = "Addon Satchel", Repo = "aspollon/AFK-Realm", Addon = "AddonSatchel", Embedded = "CoAInstaller.satchel.",
+            Description = L.N("One bag on the minimap for the buttons of all add-ons. A click opens it, Alt-click keeps a button on the map, /satchel off puts everything back."),
+            Files = new KeyValuePair<string, string>[0]
+        };
+
+        public static Entry[] All { get { return new[] { Hearthbound, Satchel }; } }
 
         public static Entry ById(string id) { return All.FirstOrDefault(e => e.Id.Equals(id ?? "", StringComparison.OrdinalIgnoreCase)); }
 
@@ -57,8 +68,8 @@ namespace CoAInstaller
         public static bool IsOptional(string path)
         {
             string p = (path ?? "").Replace('\\', '/').TrimStart('/');
-            return All.Any(e => e.Files.Any(f => f.Value.Equals(p, StringComparison.OrdinalIgnoreCase)) ||
-                p.StartsWith("Interface/AddOns/" + e.Addon + "/", StringComparison.OrdinalIgnoreCase));
+            return All.Any(e => e.Switch && (e.Files.Any(f => f.Value.Equals(p, StringComparison.OrdinalIgnoreCase)) ||
+                p.StartsWith("Interface/AddOns/" + e.Addon + "/", StringComparison.OrdinalIgnoreCase)));
         }
 
         // ------------------------------------------------------------------------------------ the owner's choice
@@ -101,6 +112,7 @@ namespace CoAInstaller
         /// <summary>The newest "vX.Y.Z" tag of the repository; null while there is none (or GitHub cannot be reached).</summary>
         public static string LatestTag(Entry e)
         {
+            if (e.Embedded != null) return "v" + Product.Version;
             lock (tagCache)
             {
                 KeyValuePair<DateTime, string> hit;
@@ -141,6 +153,7 @@ namespace CoAInstaller
             if (tag == null) return null;
             string dir = Path.Combine(CacheRoot(e), tag);
             if (File.Exists(Path.Combine(dir, ".complete"))) return dir;
+            if (e.Embedded != null) return Unpack(e, dir, tag);
             status(L.F("Downloading {0} {1} ...", e.Name, tag));
             string zip = dir + ".zip";
             Directory.CreateDirectory(CacheRoot(e));
@@ -166,6 +179,21 @@ namespace CoAInstaller
                 return dir;
             }
             finally { try { File.Delete(zip); } catch { } }
+        }
+
+        /// <summary>Writes a built-in add-on to the cache, laid out like a repository's.</summary>
+        static string Unpack(Entry e, string dir, string tag)
+        {
+            string addon = Path.Combine(dir, "AddOns", e.Addon);
+            Directory.CreateDirectory(addon);
+            var assembly = typeof(AfkAddons).Assembly;
+            foreach (string name in assembly.GetManifestResourceNames().Where(n => n.StartsWith(e.Embedded, StringComparison.Ordinal)))
+                using (var input = assembly.GetManifestResourceStream(name))
+                using (var output = File.Create(Path.Combine(addon, name.Substring(e.Embedded.Length)))) input.CopyTo(output);
+            File.WriteAllText(Path.Combine(dir, ".complete"), tag);
+            foreach (string old in Directory.GetDirectories(CacheRoot(e)).Where(d => !Path.GetFileName(d).Equals(tag, StringComparison.OrdinalIgnoreCase)))
+                try { Directory.Delete(old, true); } catch { }
+            return dir;
         }
 
         /// <summary>Repository file -> game folder path, the add-on's folder included.</summary>
@@ -200,7 +228,7 @@ namespace CoAInstaller
                 else if (RemoveFrom(client, e) > 0) done = L.F("{0} is removed from your game.", e.Name);
                 if (done.Length > 0) ClearCache(client);
             }
-            string players = offer ? L.T("Your players find it as a switch in the AFK Client after the next player pack (Client build).")
+            string players = offer && !e.Switch ? L.T("Your players get it with the next player pack (Client build).") : offer ? L.T("Your players find it as a switch in the AFK Client after the next player pack (Client build).")
                 : L.T("It is not offered to your players.");
             return (done.Length > 0 ? done + " " : "") + players;
         }

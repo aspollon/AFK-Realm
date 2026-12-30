@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.128
+
+- Add-ons by AFK Realm: Addon Satchel, one bag on the minimap for the buttons of all add-ons. Built into AFK Realm, offered to the players and used in the owner's own game by choice.
+
 ## 1.3.127
 
 - Modules: mod-everember in the list (veiled relics and the Everember Reliquary: items invented by the language model, a recipe tree; requires mod-ollama-chat-coa).

@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Addon Satchel
+## Notes: One bag on the minimap for the buttons of all add-ons. Alt-click a button to keep it on the map. /satchel
+## Author: PNUTS (AFK Realm)
+## Version: 1.0
+## SavedVariables: AddonSatchelDB
+AddonSatchel.lua
