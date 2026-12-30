@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.127
+
+- Modules: mod-everember in the list (veiled relics and the Everember Reliquary: items invented by the language model, a recipe tree; requires mod-ollama-chat-coa).
+
 ## 1.3.126
 
 - Hearthbound UI brings the Living Inn (1.1.0, needs the new AFK64.exe): `InnCast.cfg` and `InnWalk.cfg` go into the game folder with it, are optional in the player pack and come and go with the Hearthbound switch in the AFK Client.

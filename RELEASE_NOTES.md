@@ -1,3 +1,7 @@
+# AFK Realm 1.3.127
+
+- **New module: Everember.** Items that never existed before. Slain foes sometimes leave a veiled relic, and every character has the *Everember Reliquary* (the new button on the minimap): lay in two to four things, and a language model decides what they become, from a sad little ring to a staff with a wolf at its side. What you find goes into a recipe tree, and the same things make the same item for everyone on your server. It needs the Ollama chat module with a working language model. Tick it under *Modules*, rebuild, then build the client pack again.
+
 # AFK Realm 1.3.126
 
 - **The Living Inn.** With Hearthbound UI your characters now spend the evening in the Goldshire inn on the character select: they walk in, sit down, drink and stand together. Look around with the right mouse button, move with W A S D, and click *Inn* above *AddOns* to choose who is there. The inn is by Zachary Kaiser (Kalibros, Esteria). To hand it to your players, build the client pack again; they need Hearthbound UI switched on.
