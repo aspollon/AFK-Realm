@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.129
+
+- Modules: mod-hearthcraft in the list (cooking by hand as a small game over the fire, a cookbook, invented dishes; works without a language model, too).
+
 ## 1.3.128
 
 - Add-ons by AFK Realm: Addon Satchel, one bag on the minimap for the buttons of all add-ons. Built into AFK Realm, offered to the players and used in the owner's own game by choice.

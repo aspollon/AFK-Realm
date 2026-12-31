@@ -1,3 +1,7 @@
+# AFK Realm 1.3.129
+
+- **New module: Hearthcraft.** Cook by hand, over your own fire: keep the heat with the bellows, drop each ingredient in when its ring closes, stir, and take the pot off in time. A dish turns out burnt, simple, fine or masterful, and the better it is, the more it does. It works with every recipe from the trainers, for 1 to 20 portions at once, and with a language model you can invent dishes nobody ever cooked; they go into your cookbook. The first round explains itself. The ordinary cooking window stays. Tick it under *Modules*, rebuild, then build the client pack again.
+
 # AFK Realm 1.3.128
 
 - **One bag for all minimap buttons.** The new *Addon Satchel* collects the minimap buttons of your add-ons in one small bag. Click it to open, Alt-click a button to keep it on the map, `/satchel off` puts everything back. Tick it under *Add-ons by AFK Realm* for your own game, for your players, or both; players get it with the next client pack.
