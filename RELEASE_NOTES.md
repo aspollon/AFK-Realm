@@ -1,3 +1,12 @@
+# AFK Realm 1.3.130
+
+- **Hearthcraft: cooking without the mini-game.** Lay one to four things into the pot, press *Prepare*, and watch them simmer until the dish is done. Dishes you invent are now common, uncommon, rare, epic or, once in a blue moon, legendary; the quality is found out once and stays with the recipe. A new mixture can burn at the first try, what you know never fails. Anything one can eat or drink is an ingredient, and a single one is enough. Cooking opens this window straight away, and one click leads back to the ordinary one.
+- **Everember.** What you wear can be dragged straight into the reliquary, and the places show which of them have to be filled.
+- **Hearth & Home.** You can remove any room, not only the newest. The Front Door mat of the Westfall barns and the Grimtide Manse lies at the door, where one can reach it. A plot grows as far as the land around it is free, and says what is in the way.
+- **Fits today's CoA core.** The core changed its Reaper and Runemaster code on 1 January. Without the new versions of Subclass and Custom Races, Subclass would be left out of the next build and second forms would not be saved. Update both before you rebuild.
+- All of this comes with the modules: update them all, rebuild the server, then build the client pack again. The add-ons and the server belong together, so players need the new pack.
+- German is complete again, Freeborn and Seamless Sea included.
+
 # AFK Realm 1.3.129
 
 - **New module: Hearthcraft.** Cook by hand, over your own fire: keep the heat with the bellows, drop each ingredient in when its ring closes, stir, and take the pot off in time. A dish turns out burnt, simple, fine or masterful, and the better it is, the more it does. It works with every recipe from the trainers, for 1 to 20 portions at once, and with a language model you can invent dishes nobody ever cooked; they go into your cookbook. The first round explains itself. The ordinary cooking window stays. Tick it under *Modules*, rebuild, then build the client pack again.

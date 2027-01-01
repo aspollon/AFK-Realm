@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.130
+
+- Modules: new description of mod-hearthcraft (0.2: no mini-game, qualities from common to legendary, opens in place of the cooking window).
+- German: the 39 texts that were still English (Freeborn, Seamless Sea).
+- Needs mod-subclass and mod-custom-races of 1 January 2027 for CoA core 89aecd3; the older core patches no longer apply there.
+
 ## 1.3.129
 
 - Modules: mod-hearthcraft in the list (cooking by hand as a small game over the fire, a cookbook, invented dishes; works without a language model, too).
