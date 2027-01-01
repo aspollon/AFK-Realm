@@ -1,3 +1,11 @@
+# AFK Realm 1.3.132
+
+- **Bots live in Outland and Northrend again.** With World Journey both continents belong to the journey up to level 60, but newer versions of Playerbots keep random bots off them unless a setting allows it. World Journey now turns that setting on by itself (`AiPlayerbot.CoaLive.FarMaps.Allow`).
+- **Bots keep the custom races.** The setting `CoACustomRaces.BotsEnable` is now on by default, and an interrupted CoA Custom install no longer resets your race settings. If it is 0 on your server now, switch it on once.
+- **Everember and Hearthcraft.** Dungeons no longer fill the whole box with embers, `.everember reset confirm` covers invented dishes too, and made things no longer show a question mark.
+- **Personal Journey.** Dungeon tasks only choose bosses who are there on every visit.
+- Update the modules and rebuild the server.
+
 # AFK Realm 1.3.131
 
 - **A compiler crash no longer ends the build.** Visual C++ sometimes breaks down by itself ("internal compiler error" C1001, D8040), mostly when memory is short. AFK Realm now builds again with one project at a time. If a build fails all the same, the old server goes on running, so new add-ons can meet an old server: then rebuild first.

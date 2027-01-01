@@ -451,10 +451,21 @@ namespace CoAInstaller
             if (Directory.Exists(sqlSource)) VerifyCopied(sqlSource, Path.Combine(inst.Root, "CoA-Custom", "sql"), "*.sql");
 
             Console.WriteLine(L.T("Writing client settings ..."));
+            string raceConf = Path.Combine(inst.ConfigDir, "modules", "mod_custom_races.conf");
+            byte[] raceSettings = File.Exists(raceConf) ? File.ReadAllBytes(raceConf) : null;
             var carried = ResetRaceConfig(inst);
-            WriteRaceDefaults(inst, files);
-            ApplyCarried(inst, carried);
-            WriteClientSettings(inst, clientRoot, clientSource);
+            try
+            {
+                WriteRaceDefaults(inst, files);
+                ApplyCarried(inst, carried);
+                WriteClientSettings(inst, clientRoot, clientSource);
+            }
+            catch
+            {
+                // stopped halfway, the template would stay, and the next install would take its values for the user's own
+                if (raceSettings != null) try { File.WriteAllBytes(raceConf, raceSettings); } catch { }
+                throw;
+            }
             // the racials, the racial rows and the paths of this computer, from the new settings (AFK Realm's races page)
             if (AfterRaceSettings != null) try { AfterRaceSettings(inst); } catch { }
             // every playable race of the package must be on after the install, whatever changed the settings on the way
@@ -1238,8 +1249,8 @@ namespace CoAInstaller
             Set(conf, "CustomRaces.UseCoAUI", "1");
             string patch = Path.Combine(clientSource, "dinput8.dll");
             if (File.Exists(patch)) Set(conf, "CustomRaces.MoreRacesFile", Quote(patch));
-            // off on a first install only: the user's choice (or the one carried into new settings) stays
-            if (!Has(conf, "CoACustomRaces.BotsEnable") && !conf.Pending.ContainsKey("CoACustomRaces.BotsEnable")) Set(conf, "CoACustomRaces.BotsEnable", "0");
+            // the user's choice (or the one carried into new settings) stays; without one the bots use the races
+            if (!Has(conf, "CoACustomRaces.BotsEnable") && !conf.Pending.ContainsKey("CoACustomRaces.BotsEnable")) Set(conf, "CoACustomRaces.BotsEnable", "1");
             conf.Save();
         }
 

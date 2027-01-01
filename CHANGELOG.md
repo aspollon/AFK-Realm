@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.132
+
+- CoA Custom > Install / update: if it stops while the race settings are made anew, the settings from before come back. The template stayed until now, and the next install took its values ("bots use custom races" off) for the user's own.
+- "Bots use custom races" is on for new servers (with mod-custom-races of 1 January 2027).
+
 ## 1.3.131
 
 - Server build: when Visual C++ itself crashes (C1001, D8040), AFK Realm builds once more, one project at a time, instead of giving up.
