@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.131
+
+- Server build: when Visual C++ itself crashes (C1001, D8040), AFK Realm builds once more, one project at a time, instead of giving up.
+
 ## 1.3.130
 
 - Modules: new description of mod-hearthcraft (0.2: no mini-game, qualities from common to legendary, opens in place of the cooking window).

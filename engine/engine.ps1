@@ -1741,6 +1741,12 @@ function Invoke-Compile([string]$CMake) {
         [void](Invoke-Program $CMake ($arguments + "$jobs"))
         return
     }
+    # MSVC now and then breaks down by itself (C1001, D8040), mostly when memory is short; the same file compiles the next time.
+    if ($tail -match 'C1001|D8040') {
+        Write-Log 'The compiler itself crashed (C1001/D8040). Building once more, one project at a time (finished parts are kept).' Yellow
+        [void](Invoke-Program $CMake ($arguments + '1'))
+        return
+    }
     if ($jobs -gt 1 -and $tail -match 'C1076|C3859|C1060|C1002|out of heap|heap limit|Heapgrenze|virtuellen Speichers|virtual memory exhausted|Killed signal terminated|cannot allocate memory|out of memory') {
         Write-Log 'The compiler ran out of memory. Retrying one project at a time (finished parts are kept). Closing games and browsers helps.' Yellow
         [void](Invoke-Program $CMake ($arguments + '1'))

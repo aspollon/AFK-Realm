@@ -1,3 +1,11 @@
+# AFK Realm 1.3.131
+
+- **A compiler crash no longer ends the build.** Visual C++ sometimes breaks down by itself ("internal compiler error" C1001, D8040), mostly when memory is short. AFK Realm now builds again with one project at a time. If a build fails all the same, the old server goes on running, so new add-ons can meet an old server: then rebuild first.
+- **Hearth & Home.** *Expand* works on realms where it costs nothing, *Travel* comes back by itself when the wait is over, and a plot without a house uses the plot's waiting time instead of the camp's. Messages of the house editor are shown in full.
+- **Seamless Sea.** The crossing between the Eastern Kingdoms and Kalimdor is half as long (about 24,000 yards, due west from Stormwind). `SeamlessSea.ShortCrossing = 0` brings the long way back.
+- **The client (AFK64).** In the houses lamps and fires light the rooms by day, too; a crash while textures load is fixed; a missing texture no longer paints a character bright green.
+- Update the modules, rebuild the server, then build the client pack again.
+
 # AFK Realm 1.3.130
 
 - **Hearthcraft: cooking without the mini-game.** Lay one to four things into the pot, press *Prepare*, and watch them simmer until the dish is done. Dishes you invent are now common, uncommon, rare, epic or, once in a blue moon, legendary; the quality is found out once and stays with the recipe. A new mixture can burn at the first try, what you know never fails. Anything one can eat or drink is an ingredient, and a single one is enough. Cooking opens this window straight away, and one click leads back to the ordinary one.
