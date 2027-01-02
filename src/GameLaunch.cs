@@ -98,13 +98,33 @@ namespace CoAInstaller
             return true;
         }
 
-        /// <summary>Sets the realm list to this PC and starts the game. Returns the exe that was started.</summary>
+        /// <summary>The game keeps what the server once told it about items, creatures and quests in its Cache and would
+        /// show the old values after an update of the server or a module. File by file, so that one write-protected or
+        /// locked file does not keep all the others.</summary>
+        public static void ClearCache(string client)
+        {
+            try
+            {
+                string cache = Os.Resolve(client, "Cache");
+                if (!Directory.Exists(cache)) return;
+                foreach (string file in Directory.GetFiles(cache, "*", SearchOption.AllDirectories))
+                {
+                    try { File.SetAttributes(file, FileAttributes.Normal); File.Delete(file); }
+                    catch { }
+                }
+                Directory.Delete(cache, true);
+            }
+            catch { }
+        }
+
+        /// <summary>Sets the realm list to this PC, empties the game's Cache and starts the game. Returns the exe that was started.</summary>
         public static string Play(string client)
         {
             string exe = GameExe(client);
             if (exe == null) throw new InvalidOperationException(L.F("The game folder {0} has no CoA64.exe, Ascension.exe or Wow.exe.", client));
             if (ClientAddons.ClientRunning(client)) throw new InvalidOperationException(L.T("The game is already running."));
             SetRealmlist(client, LocalAddress);
+            ClearCache(client);
             var start = new ProcessStartInfo(exe) { WorkingDirectory = client, UseShellExecute = true };
             using (Process.Start(start)) { }
             return exe;

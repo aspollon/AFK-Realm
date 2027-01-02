@@ -1,3 +1,11 @@
+# AFK Realm 1.3.133
+
+- **The game's cache really goes.** *Play* in AFK Realm now empties the game's `Cache` folder before the start, as AFK Client does. AFK Client deletes it file by file, so that a single locked file no longer keeps the whole folder, and tells you if something stayed. Players need the new AFK Client: build the launcher package again.
+- **The client (AFK64), now really included.** The client announced with 1.3.131 was missing in the download. It fixes a crash while textures load (often when entering the world inside a house), lets lamps and fires light the houses by day, too, and no longer paints a character green when a texture is missing.
+- **Hearth & Home.** The doormats of the Blood Elf houses and the two treehouses lie in front of their doors.
+- **Parked Mounts.** If you cannot get off high in the air, your mount no longer disappears under you.
+- Update the modules, rebuild the server, then update the client files.
+
 # AFK Realm 1.3.132
 
 - **Bots live in Outland and Northrend again.** With World Journey both continents belong to the journey up to level 60, but newer versions of Playerbots keep random bots off them unless a setting allows it. World Journey now turns that setting on by itself (`AiPlayerbot.CoaLive.FarMaps.Allow`).

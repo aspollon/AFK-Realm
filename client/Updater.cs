@@ -156,13 +156,9 @@ internal static class Updater
         if (result.Downloaded > 0 || result.Removed > 0 || serverChanged || newPackage)
         {
             string cache = Path.Combine(gameFolder, "Cache");
-            try
-            {
-                if (Directory.Exists(cache)) { Directory.Delete(cache, true); result.CacheCleared = true; }
-            }
-            catch { }
+            if (Directory.Exists(cache) && Game.ClearCache(gameFolder) == 0) result.CacheCleared = true;
             // A cache that could not go (a file still locked) is tried again on the next start.
-            if (state != null && !Directory.Exists(cache)) state.ServerRevision = manifest.ServerRevision ?? "";
+            if (state != null && (result.CacheCleared || !Directory.Exists(cache))) state.ServerRevision = manifest.ServerRevision ?? "";
         }
         else if (state != null && string.IsNullOrEmpty(state.ServerRevision)) state.ServerRevision = manifest.ServerRevision ?? "";
 

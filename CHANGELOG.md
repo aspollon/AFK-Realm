@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.133
+
+- Play in AFK Realm empties the game's Cache first; until now only AFK Client did.
+- AFK Client deletes the Cache file by file: one write-protected or locked file stopped the whole deletion without a word. The line under Play says whether it worked.
+
 ## 1.3.132
 
 - CoA Custom > Install / update: if it stops while the race settings are made anew, the settings from before come back. The template stayed until now, and the next install took its values ("bots use custom races" off) for the user's own.

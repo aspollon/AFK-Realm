@@ -302,8 +302,10 @@ internal sealed class MainForm : Form
             _progress = 100;
             SetStatus("Starting the game ...", "ok");
             SendState();
-            Game.Launch(_state.GameFolder);
-            _detail = result.Shaders != null ? "Game started. " + result.Shaders : "Game started.";
+            int left = Game.Launch(_state.GameFolder);
+            string cache = left == 0 ? "Game started, its cache was emptied first."
+                : "Game started, but " + left + " file(s) in its Cache folder could not be deleted: another program holds them.";
+            _detail = result.Shaders != null ? cache + " " + result.Shaders : cache;
         }
         catch (Exception ex)
         {
@@ -344,7 +346,7 @@ internal sealed class MainForm : Form
                 if (hb)
                 {
                     // a different interface: the game's cached layout and data go with it
-                    try { string cache = Path.Combine(_state.GameFolder, "Cache"); if (Directory.Exists(cache)) Directory.Delete(cache, true); } catch { }
+                    Game.ClearCache(_state.GameFolder);
                     SetStatus(on ? "Hearthbound UI on. Press Play: its files are downloaded first." : "Hearthbound UI off. The game starts with the normal interface again.", "ok");
                 }
                 else SetStatus(on ? "HD pack on. Press Play: its files (about 8.8 GB) are downloaded first." : "HD pack off. Its files are kept aside and no longer downloaded.", "ok");

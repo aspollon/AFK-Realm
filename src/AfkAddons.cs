@@ -266,7 +266,7 @@ namespace CoAInstaller
         // A new interface needs the game's cached data gone, as after every client package.
         static void ClearCache(string client)
         {
-            try { string cache = Path.Combine(client, "Cache"); if (Directory.Exists(cache)) Directory.Delete(cache, true); } catch { }
+            GameLaunch.ClearCache(client);
         }
 
         /// <summary>Puts the offered add-ons into the players' client pack; the launcher lists them as optional.</summary>
